@@ -66,6 +66,8 @@ The exact path/hash entries in `native/source-package-public-inputs.json` permit
 
 MAME’s `upstream/scripts/build/` directory contains Python source for layout, driver and resource generation. Play! also builds Zstandard from CMake sources under its dependency’s `build/cmake/` directory. The per-core inventories and public input list include these source files. The native host uses the shared `native/cores/verify-source.cmake` helper to check the files at configure time.
 
+GitHub Actions builds the seven independent Android native bundles on separate Windows runners. Each uses the same Gradle task as a local build. The Android verification job collects the bundles from its own workflow run, builds the remaining libraries and checks every ABI and core listed in the packaged manifest. A cache hit requires an exact fingerprint of the native source tree, build scripts, Android build configuration, catalogues and workflow toolchain.
+
 Inside the APK's notices only, `.cache` directory components are named `dependency-cache` and other dot-directory names use a `dot-` prefix so Android's asset packager does not omit their licences. Notice bytes remain unchanged; the package audit verifies this mapping against every source notice.
 
 ## Produce and verify the archive

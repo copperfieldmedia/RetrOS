@@ -7,14 +7,29 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  verify:
+  native:
+    name: Native • ${{ matrix.bundle }}
     runs-on: windows-2025
-    timeout-minutes: 180
+    timeout-minutes: 270
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {bundle: arcade-core, task: buildEmbeddedArcade}
+          - {bundle: eden-core, task: buildEmbeddedSwitch}
+          - {bundle: expanded-cores, task: buildExpandedNativeCores}
+          - {bundle: armsx2, task: buildEmbeddedArmsx2}
+          - {bundle: azahar-core, task: buildEmbeddedAzahar}
+          - {bundle: cemu-core, task: buildEmbeddedCemu}
+          - {bundle: dolphin, task: buildEmbeddedDolphin}
     env:
       CMAKE_BUILD_PARALLEL_LEVEL: '2'
       RETROS_NATIVE_JOBS: '2'
+      BUNDLE: ${{ matrix.bundle }}
+      CORE_TASK: ${{ matrix.task }}
     steps:
-      - name: Preserve byte-exact native sources on Windows
+      - &exact-checkout
+        name: Preserve byte-exact native sources on Windows
         shell: pwsh
         run: |
           git config --global core.longpaths true
@@ -25,20 +40,39 @@ jobs:
           New-Item -ItemType Directory -Force (Join-Path $template 'info') | Out-Null
           Set-Content (Join-Path $template 'info/attributes') 'native/cores/** -text -eol -filter -ident -working-tree-encoding' -Encoding ascii
           git config --global init.templateDir $template
-      - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-java@v6.3.0
+      - &checkout
+        uses: actions/checkout@v7.0.1
+      - &java
+        uses: actions/setup-java@v6.3.0
         with: {distribution: temurin, java-version: '21'}
-      - uses: actions/setup-python@v6
+      - &python
+        uses: actions/setup-python@v6
         with: {python-version: '3.10.11'}
-      - name: Use the pinned Python for native builds
+      - &python-env
+        name: Use the pinned Python for native builds
         run: '"RETROS_PYTHON=$((Get-Command python).Source)" >> $env:GITHUB_ENV'
-      - name: Check links in the public documentation
-        run: python scripts/check-public-links.py
-      - uses: android-actions/setup-android@v4.0.4
+      - &android
+        uses: android-actions/setup-android@v4.0.4
         with: {packages: 'platform-tools'}
-      - name: Install the pinned Android native toolchain
+      - &sdk
+        name: Install the pinned Android native toolchain
         run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+      - name: Identify exact native build inputs
+        id: inputs
+        shell: pwsh
+        run: |
+          $objects = git rev-parse HEAD:native HEAD:scripts HEAD:gradle HEAD:app/build.gradle.kts HEAD:gradle.properties HEAD:build.gradle.kts HEAD:settings.gradle.kts HEAD:app/src/main/assets/core-manifest.json HEAD:app/src/main/assets/arcade-catalog.json HEAD:.github/workflows/android.yml
+          if ($LASTEXITCODE -ne 0) { throw 'Incomplete native input fingerprint' }
+          $key = [Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($objects -join ",")))
+          "key=$([Convert]::ToHexString($key))" >> $env:GITHUB_OUTPUT
+      - name: Restore this exact native build
+        id: binaries
+        uses: actions/cache@v6.1.0
+        with:
+          path: artifacts/ci-native/${{ matrix.bundle }}.tar
+          key: native-windows-2025-${{ matrix.bundle }}-${{ steps.inputs.outputs.key }}
       - name: Install pinned native host tools
+        if: steps.binaries.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           python -m pip install --target local-tools/cmake-python cmake==3.31.6
@@ -59,8 +93,52 @@ jobs:
           "RETROS_DOLPHIN_CMAKE=$cmake" >> $env:GITHUB_ENV
           "RETROS_CORE_CMAKE=$cmake" >> $env:GITHUB_ENV
       - name: Build GENie and glslang from source
+        if: steps.binaries.outputs.cache-hit != 'true' && (matrix.bundle == 'arcade-core' || matrix.bundle == 'eden-core')
         run: scripts/build-host-tools.cmd
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - &gradle
+        uses: gradle/actions/setup-gradle@v6.4.1
+      - name: Build the native bundle
+        if: steps.binaries.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          ./gradlew.bat ":app:$env:CORE_TASK" --max-workers=2 --console=plain
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $inputDir = "app/build/generated/$env:BUNDLE"
+          if (!(Get-ChildItem "$inputDir/jniLibs/arm64-v8a/*.so")) { throw "No library in $inputDir" }
+          $inputs = @($inputDir)
+          if ($env:BUNDLE -eq 'expanded-cores') { $inputs += 'native/cores/flycast/upstream/core/version.h' }
+          New-Item artifacts/ci-native -ItemType Directory -Force | Out-Null
+          tar -cf "artifacts/ci-native/$env:BUNDLE.tar" @inputs
+      - name: Supply the bundle to Android verification
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: compiled-${{ matrix.bundle }}
+          path: artifacts/ci-native/${{ matrix.bundle }}.tar
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 1
+  verify:
+    needs: native
+    runs-on: windows-2025
+    timeout-minutes: 180
+    steps:
+      - *exact-checkout
+      - *checkout
+      - *java
+      - *python
+      - *python-env
+      - *android
+      - *sdk
+      - *gradle
+      - name: Check links in the public documentation
+        run: python scripts/check-public-links.py
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: compiled-*
+          path: artifacts/ci-native
+          merge-multiple: true
+      - name: Restore compiled native outputs
+        run: python scripts/ci-native-outputs.py restore
       - name: Verify vendored sources and licensed bootstraps without artifact caches
         shell: pwsh
         run: |
@@ -71,11 +149,14 @@ jobs:
         run: python testing/native/generate-diagnostic.py
       - name: Build and verify debug
         run: |
-          ./gradlew.bat -I scripts/dependency-inventory.gradle assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug writeDebugRuntimeInventory --max-workers=2 --console=plain
+          $prebuilt = @(Get-Content artifacts/ci-native/gradle-exclusions.txt)
+          ./gradlew.bat -I scripts/dependency-inventory.gradle assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug writeDebugRuntimeInventory --max-workers=2 --console=plain @prebuilt
+      - name: Check packaged libraries against the core manifest
+        run: python scripts/ci-native-outputs.py check-apk app/build/outputs/apk/debug/app-debug.apk
       - name: Prepare matching corresponding source
         run: |
           python scripts/collect-runtime-sources.py --additional-inventory artifacts/runtime-debug-dependencies.json
-          python scripts/package-corresponding-source.py create --apk app/build/outputs/apk/debug/app-debug.apk
+          python scripts/package-corresponding-source.py create --compress --apk app/build/outputs/apk/debug/app-debug.apk
           python scripts/package-corresponding-source.py verify artifacts/source-compliance/retros-corresponding-source.zip --check-workspace --apk app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v7.0.2
         with:
