@@ -192,6 +192,8 @@ public partial class MainWindow : Window
         DropArea.Padding = new Thickness(compact ? 8 : 16);
         var columns = Workspace.ColumnDefinitions;
         if (compact) {
+            var current = CompactTabs.Children.OfType<RadioButton>().First(tab => Equals(tab.Tag, activePane.ToString()));
+            if (current.IsChecked != true) current.IsChecked = true;
             for (int i=0; i<columns.Count; i++) columns[i].Width = i==activePane ? new GridLength(1,GridUnitType.Star) : new GridLength(0);
         } else {
             columns[0].Width=new GridLength(width<1130?180:216); columns[1].Width=new GridLength(14);

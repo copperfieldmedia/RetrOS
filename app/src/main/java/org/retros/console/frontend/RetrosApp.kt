@@ -92,6 +92,7 @@ private val mainPages=listOf("Home" to Icons.Outlined.Home,"Library" to Icons.Ou
     var guideTarget by rememberSaveable { mutableStateOf("") }
     var guideOrigin by rememberSaveable { mutableStateOf("") }
     var guideVisit by rememberSaveable { mutableIntStateOf(0) }
+    val savedGuideStep = settings.values["setup_guide_step"]?.toIntOrNull() ?: 0
     LaunchedEffect(ready) {
         if (ready && !routedStartup) {
             if (!settings.onboarded || settings.values.containsKey("setup_guide_step")) {
@@ -165,7 +166,7 @@ private val mainPages=listOf("Home" to Icons.Outlined.Home,"Library" to Icons.Ou
     val snackbar=remember { SnackbarHostState() }
     LaunchedEffect(message) { message?.let { snackbar.showSnackbar(it,withDismissAction=true,duration=SnackbarDuration.Long); if(vm.message.value==it) vm.message.value=null } }
     fun navigate(to: String) { if(to=="Display" && page!="Display")displayReturnPage=page; if(to=="Touch controls" && page!="Touch controls")touchReturnPage=page; if(to=="Emulators" && page!="Emulators")emulatorReturnPage=page;page=to }
-    fun startGuide() { guideVisit++; vm.guideStep(0); page = "Setup guide" }
+    fun startGuide() { guideVisit++; vm.guideStep(savedGuideStep); page = "Setup guide" }
     fun finishGuide() { vm.guideStep(null); page = "Home"; guideOrigin = ""; guideTarget = "" }
     fun guideAction(to: String) { guideOrigin = page; guideTarget = to; navigate(to) }
     fun openTab(to: String) {
@@ -282,7 +283,7 @@ private val mainPages=listOf("Home" to Icons.Outlined.Home,"Library" to Icons.Ou
                                         runCatching {corePicker.launch(vm.emulators.cores.initialFolder(ProviderCatalog.all.first {it.id==coreSetupProvider}))}.onFailure {vm.notify("The core folder picker could not be opened. Initialise RetroArch first.")}
                                     },{launchSelected(coreSetupProvider)})
                                     "Help", "Setup guide" -> GuideScreen(page == "Setup guide",
-                                        if(guideVisit>0) 0 else settings.values["setup_guide_step"]?.toIntOrNull() ?: 0,
+                                        savedGuideStep,
                                         vm::guideStep, ::finishGuide, ::startGuide, ::guideAction,
                                         {createRomLibrary=true;romLibraryPicker.launch(null)}, {folderPicker.launch(null)},
                                         if (libraryCount==0 && !sampleLibrary) ({vm.onboard(true);finishGuide()}) else null)

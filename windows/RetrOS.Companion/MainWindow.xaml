@@ -20,7 +20,7 @@
     <Grid Grid.Row="1"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
       <WrapPanel x:Name="CompactTabs" Visibility="Collapsed" Margin="0,0,0,10">
         <RadioButton Content="Folders" Tag="0" GroupName="Workspace" Style="{StaticResource ViewChoice}" Checked="ChangePane"/>
-        <RadioButton Content="Transfers" Tag="2" GroupName="Workspace" Style="{StaticResource ViewChoice}" Checked="ChangePane" IsChecked="True" Margin="6,0"/>
+        <RadioButton Content="Transfers" Tag="2" GroupName="Workspace" Style="{StaticResource ViewChoice}" Checked="ChangePane" Margin="6,0"/>
         <RadioButton Content="Connection" Tag="4" GroupName="Workspace" Style="{StaticResource ViewChoice}" Checked="ChangePane"/>
       </WrapPanel><Grid x:Name="Workspace" Grid.Row="1">
       <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="282"/></Grid.ColumnDefinitions>

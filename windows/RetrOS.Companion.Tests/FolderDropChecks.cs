@@ -61,6 +61,8 @@ static class FolderDropChecks
             Check(((Border)window.FindName("DropArea")).ActualHeight>=72,"compact workspace has room for the complete drop prompt");
             var panes=(WrapPanel)window.FindName("CompactTabs");
             Check(panes.Visibility==Visibility.Visible,"compact layout exposes the workspace switcher");
+            Check(panes.Children.OfType<RadioButton>().SingleOrDefault(c=>c.IsChecked==true)?.Tag.ToString()=="2",
+                "the visible Transfers workspace is marked as selected on entry");
             foreach(var choice in panes.Children.OfType<RadioButton>()) {
                 choice.IsChecked=true;
                 var expected=choice.Tag.ToString() switch { "0"=>"FolderPane", "2"=>"TransferPane", _=>"ConnectionPane" };

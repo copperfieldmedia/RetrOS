@@ -56,7 +56,7 @@ class FrontendTest {
         }
     }
     @Test fun everySettingsDestinationOpensWithItsOwnContentAndTheOriginalTabBar() {
-        val routes=listOf("Console mode","Appearance","Background Studio","Display","Folders","Transfers","Emulation",
+        val routes=listOf("Help","Console mode","Appearance","Background Studio","Display","Folders","Transfers","Emulation",
             "Accounts","Batch artwork","Backups","Pause controls","PC & Android games","Controllers","Diagnostics","About")
         for (route in routes) {
             compose.onNodeWithContentDescription("Settings").performClick()

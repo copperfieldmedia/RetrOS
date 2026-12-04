@@ -15,7 +15,9 @@ class DeviceJourneyTest {
     @get:Rule val compose=createAndroidComposeRule<MainActivity>()
     @Before fun setup() {
         runBlocking {val k=GlobalContext.get();k.get<SettingsRepository>().theme(ThemeSpec(reducedMotion=true));k.get<LibraryRepository>().demo(true);k.get<SettingsRepository>().onboard(true)}
-        compose.waitUntil(90000) {compose.onAllNodesWithText("Explore game  →").fetchSemanticsNodes().isNotEmpty()}
+        compose.waitUntil(90_000) { compose.onAllNodesWithContentDescription("Home").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Home").performClick()
+        compose.waitUntil(90_000) { compose.onAllNodesWithText("Game details").fetchSemanticsNodes().isNotEmpty() }
     }
     @Test fun libraryDetailAndReturn() {
         compose.onNodeWithContentDescription("Library").performClick()

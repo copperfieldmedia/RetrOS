@@ -114,7 +114,7 @@ internal object HelpCatalog {
             PageLazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 item { ConsoleTextField(query, { query = it.take(120) }, label = { Text("Search help") },
                     singleLine = true, modifier = Modifier.fillMaxWidth().consoleTextNavigation()) }
-                item { ConsoleButton("First-time setup guide", replay, primary = query.isEmpty()) }
+                item { ConsoleButton(if (initialStep > 0) "Resume setup" else "First-time setup guide", replay, primary = query.isEmpty()) }
                 if (results.isEmpty()) item { Text("No matching guides. Try a feature or a menu name."); ConsoleButton("Clear search", { query = "" }) }
                 results.forEach { (section, entries) -> item(section) {
                     Panel(Modifier.fillMaxWidth()) {
