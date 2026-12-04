@@ -42,10 +42,15 @@ def main():
     dependency=next(v for v in info["dependencies"] if v["path"]=="dependencies/vcpkg")
     manager=source/dependency["path"]
     if not (manager/".git").exists():
-        run("git","clone","--filter=blob:none","--no-checkout",dependency["upstream"],manager)
+        # vcpkg reads historical port trees in its isolated build environment.
+        run("git","clone","--no-checkout","--no-tags","--single-branch",dependency["upstream"],manager)
         run("git","-C",manager,"checkout","--detach",dependency["commit"])
     actual=subprocess.check_output(["git","-C",str(manager),"rev-parse","HEAD"],text=True).strip()
     if actual!=dependency["commit"]:raise ValueError("Unexpected Cemu vcpkg revision")
+    git=["git","-C",str(manager)]
+    if subprocess.run([*git,"config","--get","remote.origin.partialclonefilter"],stdout=subprocess.DEVNULL).returncode==0:
+        run(*git,"fetch","--refetch","--no-filter","--no-tags","origin",actual)
+        run(*git,"config","--unset-all","remote.origin.partialclonefilter")
     ndk=args.sdk/"ndk/28.2.13676358";env=os.environ.copy()
     env.update(ANDROID_NDK_HOME=str(ndk),VCPKG_DISABLE_METRICS="1")
     env.setdefault("VCPKG_MAX_CONCURRENCY","9")

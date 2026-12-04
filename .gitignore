@@ -32,3 +32,4 @@ native/cores/dolphin/upstream/.FetchContent/
 *.dpapi
 *.p12
 *.pfx
+/app/src/debug/assets/native/retros-diagnostic.gb
