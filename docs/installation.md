@@ -20,7 +20,7 @@ If Android reports an incompatible device or an installation restriction, read t
 ## 2. Install the Windows companion
 
 1. On the Windows PC, click **RetrOS Companion setup** above. When the download finishes, open File Explorer, choose **Downloads**, then double-click **RetrOS-Companion-Setup-x64.exe**.
-2. This preview has an unsigned installer. If Windows shows a publisher or reputation prompt, check that your download came from the **copperfieldmedia/RetrOS** GitHub release. **More info** shows the filename and publisher. On your own PC, proceed only if you trust the download. A managed PC may require your administrator. [Official release and checksums](https://github.com/copperfieldmedia/RetrOS/releases/latest)
+2. This preview has an unsigned installer. If Windows says **Windows protected your PC**, select **More info** to see the filename and publisher. Check the filename against the official release and, if you wish, compare its checksum using the steps below. On your own PC, select **Run anyway** if you trust the file and want to install it. A managed PC may require your administrator. [Official release and checksums](https://github.com/copperfieldmedia/RetrOS/releases/latest)
 3. Follow the setup wizard. The default location installs for your Windows account. You can choose a desktop shortcut. Click **Install**, leave **Open RetrOS Companion** ticked, and click **Finish**. The app includes .NET.
 4. To open it again, press the Windows key, type **RetrOS Companion**, then press Enter. The first-time guide opens on a new setup. Press **F1** or select **Help** to return to it later.
 

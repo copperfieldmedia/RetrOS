@@ -10,7 +10,8 @@ $setup = (Resolve-Path -LiteralPath $Installer).Path
 $uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{638FDF98-361B-4A48-B8E5-E60F5A92C855}_is1'
 if (Test-Path -LiteralPath $uninstallKey) { throw 'RetrOS Companion is already installed for this Windows user. Run this install/uninstall check in a clean user profile.' }
 $link = Join-Path ([Environment]::GetFolderPath('Programs')) 'RetrOS/RetrOS Companion.lnk'
-if (Test-Path -LiteralPath $link) { throw 'A RetrOS Start menu shortcut already exists in this profile.' }
+$desktopLink = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'RetrOS Companion.lnk'
+if ((Test-Path -LiteralPath $link) -or (Test-Path -LiteralPath $desktopLink)) { throw 'An existing RetrOS shortcut in this profile would be affected by the install check.' }
 
 $id = [Guid]::NewGuid().ToString('N')
 $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
@@ -41,6 +42,7 @@ try {
         if ((Get-FileHash -LiteralPath (Join-Path $target $name)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $PublishedDirectory $name)).Hash) { throw "Installed payload differs: $name" }
     }
     if (-not (Test-Path -LiteralPath $link)) { throw 'Start menu shortcut missing.' }
+    if (Test-Path -LiteralPath $desktopLink) { throw 'Setup created a desktop shortcut without the option being selected.' }
     $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
     if ($shortcut.TargetPath -ne $program) { throw 'Start menu shortcut points to the wrong application.' }
     Write-Output 'Passed installation, payload hashes, Start menu and Installed apps registration.'
@@ -48,15 +50,16 @@ try {
     # Only this uniquely named marker is touched in the real settings directory.
     [IO.Directory]::CreateDirectory($settings) | Out-Null
     [IO.File]::WriteAllText($marker, $id)
-    Run-Program $setup $quiet
+    Run-Program $setup ($quiet + '/TASKS=desktopicon')
     if ((Get-ItemProperty -LiteralPath $uninstallKey).InstallLocation.TrimEnd('\') -ne $target -or -not (Test-Path -LiteralPath $link)) { throw 'The second install lost the selected location or shortcut.' }
+    if (-not (Test-Path -LiteralPath $desktopLink) -or (New-Object -ComObject WScript.Shell).CreateShortcut($desktopLink).TargetPath -ne $program) { throw 'The optional desktop shortcut did not point to the installed companion.' }
     $render = Join-Path $scratch 'launch.png'
     Run-Program $program @('--render', $render)
     if ((Get-Item -LiteralPath $render).Length -lt 1024) { throw 'The installed companion did not render its main window.' }
-    Write-Output 'Passed in-place reinstall and launch of the installed companion.'
+    Write-Output 'Passed in-place reinstall, optional desktop shortcut and launch of the installed companion.'
     Run-Program $uninstaller $quiet
     for ($n=0; $n -lt 50 -and (Test-Path -LiteralPath $uninstallKey); $n++) { Start-Sleep -Milliseconds 150 }
-    if ((Test-Path -LiteralPath $uninstallKey) -or (Test-Path -LiteralPath $program) -or (Test-Path -LiteralPath $link)) { throw 'Uninstall left an application, registration or shortcut.' }
+    if ((Test-Path -LiteralPath $uninstallKey) -or (Test-Path -LiteralPath $program) -or (Test-Path -LiteralPath $link) -or (Test-Path -LiteralPath $desktopLink)) { throw 'Uninstall left an application, registration or shortcut.' }
     if ([IO.File]::ReadAllText($marker) -ne $id) { throw 'Uninstall removed user data.' }
     Write-Output 'Passed uninstall and preservation of user data.'
 } finally {

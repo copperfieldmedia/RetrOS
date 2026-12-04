@@ -21,9 +21,37 @@ The Windows installer is unsigned. The installation guide explains publisher pro
 
 </details>
 
-**[Installation help](docs/installation.md) · [User guide](docs/user-guide.md#index) · [Native systems](#native-systems) · [Release notes and checksums](https://github.com/copperfieldmedia/RetrOS/releases/latest)**
+**[Installation help](docs/installation.md) · [Screenshots](#screenshots-from-the-oppo) · [User guide](docs/user-guide.md#index) · [Native systems](#native-systems) · [Release notes and checksums](https://github.com/copperfieldmedia/RetrOS/releases/latest)**
 
-![RetrOS Home on Android with the built-in sample library](docs/images/console.png)
+[![The OPPO’s Home tab with Pokémon Ruby, its latest save snapshot and covers from Recently played](docs/images/oppo-home.webp)](docs/images/oppo-home.webp)
+
+## Screenshots from the OPPO
+
+These are captures from a configured OPPO with a 5,674-game library. Select any picture to see it at full size.
+
+| Library | Systems |
+|---|---|
+| [![Nintendo 64 search results with box art for Mario Kart, Mario Party and Dr. Mario, plus achievement trophy icons](docs/images/oppo-library.webp)](docs/images/oppo-library.webp) | [![System cards on the OPPO with original console logos, release years and game counts](docs/images/oppo-systems.webp)](docs/images/oppo-systems.webp) |
+| Filter by console, title and achievement support. | Open a system to browse the games on the device. |
+| **Game details** | **Settings** |
+| [![F-Zero X with cover art, gameplay preview, manual, back cover and two save slots](docs/images/oppo-game-details.webp)](docs/images/oppo-game-details.webp) | [![RetrOS Settings with Display, Transfers, Accounts, Backups and controller options](docs/images/oppo-settings.webp)](docs/images/oppo-settings.webp) |
+| Play, resume a snapshot or open the manual from the same page. | Set up the console, storage, appearance and controllers. |
+
+### RetroAchievements
+
+| Profile and matched games | Individual achievement badges |
+|---|---|
+| [![RetroAchievements on the OPPO showing points and each recently played game’s achievement progress](docs/images/oppo-achievements.webp)](docs/images/oppo-achievements.webp) | [![F-Zero X achievement cards with badge artwork, descriptions, point values and earned or locked status](docs/images/oppo-achievement-badges.webp)](docs/images/oppo-achievement-badges.webp) |
+
+“Player One” replaces the account name in the profile picture. The points, game progress and badges are from the device. The trophy on a library card marks a matched game. During supported native play, a connection capsule confirms the active set and an unlock capsule shows the badge and description. [See the live connection capsule on F-Zero X](docs/images/oppo-achievement-connection.webp) · [Set up RetroAchievements](docs/user-guide.md#ra)
+
+### Games with touch controls
+
+| F-Zero X · Nintendo 64 | Pokémon Ruby · Game Boy Advance |
+|---|---|
+| [![F-Zero X mid-race in Mupen64Plus-Next, with the analogue stick, C buttons, triggers and Start visible](docs/images/oppo-f-zero-x.webp)](docs/images/oppo-f-zero-x.webp) | [![A wild Poochyena encounter in Pokémon Ruby on mGBA, with the GBA directional pad, shoulder and face buttons visible](docs/images/oppo-pokemon-ruby.webp)](docs/images/oppo-pokemon-ruby.webp) |
+
+The controls follow the emulated console. Game artwork and footage shown here belong to their respective owners.
 
 ## Two apps, one library
 
@@ -78,11 +106,9 @@ The ARM64 catalogue has **23 current core providers**, plus an older SameBoy for
 
 The Android project targets Android 8 or later. The complete native build uses a Windows-tested toolchain with JDK 21, the Android SDK and pinned NDK, CMake, Ninja and native host tools. Follow the source instructions before running Gradle. Wii U needs compatible 64-bit ARM hardware, Android 9 or later and Vulkan 1.1. [Source and toolchain instructions](docs/source-distribution.md)
 
-The repository includes the native source trees. On Windows, clone into a short path and enable long filenames for this checkout.
+The repository includes the native source trees. On Windows, use the source package attached to the release or follow the checkout instructions to preserve the upstream file hashes. From the extracted or checked-out project directory, run the following commands. [Windows source checkout](docs/source-distribution.md#check-out-the-source-on-windows)
 
 ```powershell
-git clone -c core.longpaths=true https://github.com/copperfieldmedia/RetrOS.git
-cd RetrOS
 python testing/native/generate-diagnostic.py
 .\scripts\build.ps1
 ```

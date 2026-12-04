@@ -2,7 +2,18 @@
 
 This repository prepares a source distribution for the combined RetrOS APK, including its host, UI, build scripts and the bundled native core implementations. RetrOS-authored files keep their Apache-2.0 licence. The GPL-covered combined APK must be distributed under GPLv3-compatible conditions, with the obligations of GPL-3.0-only met because the selected Mesen dependencies and bsnes include GPLv3-only code. Each upstream file keeps its original licence; the root Apache licence is not a claim that every vendored file is Apache-licensed. The full GPLv3 text is in `licenses/GPL-3.0.txt`.
 
-The development source is available in the [RetrOS repository](https://github.com/copperfieldmedia/RetrOS). For a binary release, bind its source archive to the signed APK, check build provenance, and deliver the matching archive and hash alongside the APK.
+Each release includes a corresponding-source ZIP bound to its signed APK, with checksums in the same release. The ZIP preserves the original bytes of the vendored cores and includes the runtime dependency sources. [Public releases](https://github.com/copperfieldmedia/RetrOS/releases) · [Development source](https://github.com/copperfieldmedia/RetrOS)
+
+### Check out the source on Windows
+
+The attached `retros-corresponding-source.zip` can be extracted directly. For a Git checkout, use a short path. Set the checkout rules before the first checkout so Git preserves the byte hashes in the native inventories. Some nested upstream projects supply their own line-ending and keyword-expansion rules.
+
+```powershell
+git clone --no-checkout -c core.longpaths=true -c core.autocrlf=false -c core.eol=lf https://github.com/copperfieldmedia/RetrOS.git
+cd RetrOS
+Add-Content -LiteralPath .git/info/attributes -Encoding ascii -Value 'native/cores/** -text -ident'
+git checkout main
+```
 
 ## Included material
 

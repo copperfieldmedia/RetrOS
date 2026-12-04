@@ -93,6 +93,7 @@ def publish(args):
                 raise ValueError("GitHub did not confirm all four release files")
         if release["isDraft"]:
             run("gh", "release", "edit", args.tag, "--repo", args.repo, "--draft=false", "--prerelease=false", "--latest")
+            release = json.loads(run(*view))
         print(release["url"], flush=True)
 
 

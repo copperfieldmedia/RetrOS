@@ -128,7 +128,11 @@ def source_paths(root):
                         raise ValueError(f"Symlink is not a source-package input: {name}")
                     paths.add(path)
     paths.update(root / "docs" / name for name in DOCS if (root / "docs" / name).is_file())
-    paths.update(root / "docs/images" / name for name in ("companion.png", "console.png"))
+    images = root / "docs/images"
+    paths.update(images / name for name in ("companion.png", "console.png"))
+    gallery = ("home", "library", "systems", "settings", "achievements", "achievement-badges",
+               "game-details", "f-zero-x", "pokemon-ruby", "achievement-connection")
+    paths.update(path for name in gallery if (path := images / f"oppo-{name}.webp").is_file())
     paths.add(root / "testing/native/generate-diagnostic.py")
     public=json.loads((root/PUBLIC_INPUTS).read_bytes())
     for record in public['inputs']:

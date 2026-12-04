@@ -7,11 +7,12 @@ gradlew text eol=lf
 *.java text eol=lf
 *.cs text eol=lf
 *.png binary
+*.webp binary
 *.jar binary
 *.nes binary
 *.bin binary
 *.wav binary
 # Audited source/notice hashes must survive checkout on every host unchanged.
-native/cores/** -text
+native/cores/** -text -ident
 app/src/main/assets/licenses/** -text
 app/src/main/assets/native-supplies/** -text

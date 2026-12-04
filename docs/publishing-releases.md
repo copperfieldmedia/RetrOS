@@ -4,6 +4,10 @@ Each public version has one Git tag and one GitHub Release. The README’s two d
 
 ## Build and test
 
+On Windows, start with the byte-preserving Git checkout described in the source guide. Its local Git rules prevent nested upstream settings from changing audited native files during checkout. [Windows source checkout](source-distribution.md#check-out-the-source-on-windows)
+
+For a new companion version, update `Version` in `windows/RetrOS.Companion/RetrOS.Companion.csproj` before building. Setup reads this version from the published EXE. Keep the installer's existing `AppId` so Windows recognises an upgrade.
+
 1. Use a clean checkout of the public repository on Windows, with PowerShell 7, Python 3.10 or newer, Git, the .NET 10 SDK and Inno Setup 6.7. The Android build also needs the project’s native toolchain and the maintainer’s existing release-signing credentials. Keep signing material outside the checkout. [Inno Setup](https://jrsoftware.org/isdl.php) · [Android build and corresponding source](source-distribution.md) · [Release signing](release-signing.md)
 2. Run the Android release build and the Windows packaging script. The Windows script runs the offline companion tests, publishes a self-contained x64 app and builds the per-user installer. If the compiler is in a custom location, pass its path with `-Compiler`.
 
