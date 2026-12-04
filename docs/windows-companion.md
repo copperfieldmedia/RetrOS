@@ -1,5 +1,7 @@
 # Windows companion
 
+On Windows 10 or 11 with x64 app support, run the per-user setup wizard to install RetrOS Companion. It includes the .NET runtime, creates a Start menu shortcut and supports upgrades and uninstall through Windows Settings. [Download the installer](https://github.com/copperfieldmedia/RetrOS/releases/latest/download/RetrOS-Companion-Setup-x64.exe) · [First-time installation and pairing](installation.md) · [Build and publish the installer](publishing-releases.md)
+
 The WPF/.NET 10 companion discovers Android RetrOS receivers on the local IPv4 network and sends queued files/folders to a user-selected **internal-storage** SAF tree. Android Settings → Transfers provides the destination, receiver switch, identity and expiring pairing code. The receiver is optional and has a stop notification; automatic startup occurs only while opening RetrOS after the user enables it.
 
 Build on Windows with a .NET 10 SDK:

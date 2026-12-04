@@ -4,7 +4,24 @@
 
 Turn an Android phone or tablet into a controller-operated retro console. Play from its screen or a TV, resume a snapshot from Home, and manage the same library from a Windows PC.
 
-**[First-time setup](docs/user-guide.md#first-time-setup) · [User guide](docs/user-guide.md#index) · [Native systems](#native-systems) · [Build from source](#build-from-source)**
+**[⬇ Download RetrOS for Android (.apk)](https://github.com/copperfieldmedia/RetrOS/releases/latest/download/RetrOS.apk)　·　[⬇ Download the Windows installer (.exe)](https://github.com/copperfieldmedia/RetrOS/releases/latest/download/RetrOS-Companion-Setup-x64.exe)**
+
+Install the APK on an Android 8 or newer phone or tablet. The optional companion runs on a Windows 10 or 11 PC that supports x64 apps. This is a public preview.
+
+<details>
+<summary><strong>New to RetrOS? Install both apps and send your first game</strong></summary>
+
+1. **On Android**, tap the Android download above. Open the downloaded `RetrOS.apk` from the notification or **Files → Downloads**. If Android asks, tap **Settings**, allow this browser or file manager to install apps, then go back and select **Install → Open**.
+2. In the RetrOS setup guide select **Create ROM library**, choose a writable folder such as **Documents**, then **Use this folder → Allow**. The app creates the system folders for your games.
+3. **On the PC**, click the Windows download above. Open `RetrOS-Companion-Setup-x64.exe` from **Downloads**, follow the wizard and select **Install → Finish**. Find **RetrOS Companion** in Start. The installer includes the required .NET runtime.
+4. Put both devices on the same home network. In Android RetrOS open **Settings → Transfers**, choose your receiving folder if prompted, and select **Start receiving**. In Windows choose **Find consoles**, select the device, compare the identities, tick **Identity matches Android**, enter the six-digit code and click **Pair this computer**.
+5. Drop a game or a whole system folder onto its destination in the companion and choose **Send missing**. When the transfer and scan finish, open **Library** on Android, select the game and choose **Play game**.
+
+The Windows installer is unsigned. The installation guide explains publisher prompts, updates, removing the apps and what to do if pairing fails. [Full installation guide](docs/installation.md)
+
+</details>
+
+**[Installation help](docs/installation.md) · [User guide](docs/user-guide.md#index) · [Native systems](#native-systems) · [Release notes and checksums](https://github.com/copperfieldmedia/RetrOS/releases/latest)**
 
 ![RetrOS Home on Android with the built-in sample library](docs/images/console.png)
 
@@ -76,6 +93,8 @@ For the **Windows x64 companion**, install the .NET 10 SDK. From the repository 
 dotnet run --project windows/RetrOS.Companion.Tests --configuration Release -- --offline
 dotnet publish windows/RetrOS.Companion/RetrOS.Companion.csproj -c Release -o artifacts/windows
 ```
+
+To build the Windows setup wizard or publish a new GitHub release with both downloads and matching source, follow the [maintainer release procedure](docs/publishing-releases.md).
 
 The APK and companion are separate applications. Games, proprietary BIOS, personal keys and service accounts come from the user. [Windows companion](docs/windows-companion.md) · [Security](SECURITY.md)
 

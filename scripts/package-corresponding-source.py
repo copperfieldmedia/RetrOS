@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
@@ -30,6 +31,7 @@ DOCS = {
     "architecture.md", "adr-unified-emulation.md", "unified-emulation-audit.md", "core-licensing.md",
     "core-licensing-expansion-nes-snes.md", "source-distribution.md", "backup-export-audit.md", "release-signing.md",
     "native-compatibility-matrix.md", "native-release-checklist.md", "user-guide.md",
+    "installation.md", "publishing-releases.md", "pc-subsystem.md",
     "controller-touch-controls.md", "external-display-manager.md", "gaming-background.md",
     "native-3d-integration.md", "native-3ds.md", "native-sega-wiiu.md", "native-polish-phase-review.md", "critic-native-polish-final-20261126.md",
     "managed-library-controllers.md", "manual-test-matrix.md", "windows-companion.md", "phase-two-launcher.md",
@@ -50,6 +52,19 @@ MANIFEST = "source-manifest.json"
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+def file_digest(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(4 * 1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+def checkout_root(path):
+    root = str(path.resolve())
+    if os.name == "nt" and not root.startswith("\\\\?\\"):
+        root = "\\\\?\\UNC\\" + root[2:] if root.startswith("\\\\") else "\\\\?\\" + root
+    return Path(root)
 
 
 def source_data(paths, transform=lambda data: data):
@@ -231,7 +246,7 @@ def check_files(files):
     return check_core_sources(files), check_runtime_sources(files)
 
 def create(args):
-    root = args.root.resolve()
+    root = checkout_root(args.root)
     source_map = {path.relative_to(root).as_posix(): path for path in source_paths(root)}
     print(f"Reading {len(source_map)} source inputs…", flush=True)
     files = dict(source_data(source_map))
@@ -247,7 +262,7 @@ def create(args):
     cores, dependencies = check_files(files)
     apk = None
     if args.apk:
-        apk = {"sha256": sha(args.apk.read_bytes()), "bytes": args.apk.stat().st_size,
+        apk = {"sha256": file_digest(args.apk), "bytes": args.apk.stat().st_size,
                "binding": "Publisher supplied APK hash. Confirm build provenance and unchanged source using --check-workspace before distribution."}
     gradle = files["app/build.gradle.kts"].decode()
     version = re.search(r'versionName\s*=\s*"([^"\n]+)"', gradle).group(1)
@@ -266,14 +281,15 @@ def create(args):
             raise ValueError(f"Workspace changed during snapshot; rerun: {name}")
     files[MANIFEST] = json_bytes(manifest)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(args.output, "w", compression=zipfile.ZIP_STORED) as archive:
+    compression = zipfile.ZIP_DEFLATED if args.compress else zipfile.ZIP_STORED
+    with zipfile.ZipFile(args.output, "w") as archive:
         for name, data in sorted(files.items()):
             info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
             info.create_system = 3
             mode = 0o755 if name == "gradlew" else 0o644
             info.external_attr = (stat.S_IFREG | mode) << 16
-            archive.writestr(info, data)
-    digest = sha(args.output.read_bytes())
+            archive.writestr(info, data, compress_type=compression, compresslevel=5 if args.compress else None)
+    digest = file_digest(args.output)
     args.output.with_suffix(args.output.suffix + ".sha256").write_text(f"{digest}  {args.output.name}\n", encoding="ascii")
     args.output.with_suffix(".manifest.json").write_bytes(files[MANIFEST])
     print(f"Created {args.output.name}: {len(manifest['files'])} source inputs, {dependencies} runtime artifacts, SHA256 {digest}")
@@ -287,7 +303,7 @@ def verify(args):
             if entry.filename in files or entry.is_dir() or stat.S_ISLNK(entry.external_attr >> 16):
                 raise ValueError("Duplicate, directory or symlink archive entry")
             total += entry.file_size
-            if entry.file_size > 64 * 1024 * 1024 or total > 3 * 1024 * 1024 * 1024:
+            if entry.file_size > 64 * 1024 * 1024 or total > 5 * 1024 * 1024 * 1024:
                 raise ValueError("Source archive exceeds its verification limit")
             files[entry.filename] = archive.read(entry)
     manifest = json.loads(files.pop(MANIFEST))
@@ -301,10 +317,10 @@ def verify(args):
     cores, dependencies = check_files(files)
     if cores != manifest["cores"] or dependencies != manifest["runtimeSourceArtifacts"]:
         raise ValueError("Core/runtime metadata differs from the source manifest")
-    if args.apk and (not manifest["apk"] or sha(args.apk.read_bytes()) != manifest["apk"]["sha256"]):
+    if args.apk and (not manifest["apk"] or file_digest(args.apk) != manifest["apk"]["sha256"]):
         raise ValueError("APK does not match the recorded release candidate")
     if args.check_workspace:
-        root = args.root.resolve()
+        root = checkout_root(args.root)
         current = {path.relative_to(root).as_posix(): path for path in source_paths(root)}
         if current.keys() != {name for name in files if not name.startswith("dependency-sources/")}:
             raise ValueError("Workspace source paths changed since packaging")
@@ -322,6 +338,7 @@ def main():
     package.add_argument("--runtime-sources", type=Path)
     package.add_argument("--output", type=Path, default=ROOT / "artifacts/source-compliance/retros-corresponding-source.zip")
     package.add_argument("--apk", type=Path)
+    package.add_argument("--compress", action="store_true", help="Deflate the source ZIP for a downloadable release.")
     audit = sub.add_parser("verify")
     audit.add_argument("archive", type=Path)
     audit.add_argument("--root", type=Path, default=ROOT)
