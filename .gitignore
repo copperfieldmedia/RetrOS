@@ -9,6 +9,9 @@ __pycache__/
 **/.cxx/
 **/build/
 !native/cores/mame/upstream/scripts/build/
+!native/cores/play/upstream/deps/Dependencies/zstd/build/
+native/cores/play/upstream/deps/Dependencies/zstd/build/*
+!native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/
 local.properties
 .idea/
 *.iml

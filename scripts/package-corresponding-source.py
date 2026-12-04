@@ -90,6 +90,8 @@ def allowed_source(name,public=()):
     path = safe_name(name)
     if name == "native/cores/cemu/turnip/arm64-v8a/libretros_turnip.so":
         return True
+    if name == "native/cores/verify-source.cmake":
+        return True
     if len(path.parts)>2 and path.parts[:2]==('native','cores') and path.parts[2] not in CORE_NAMES:
         return False
     if name.startswith('native/cores/stella2023/upstream/test/roms/'):
@@ -190,6 +192,8 @@ def check_runtime_sources(files):
     return len(expected)
 
 def check_core_sources(files):
+    if "native/cores/verify-source.cmake" not in files:
+        raise ValueError("Missing shared CMake source-verification helper")
     cores = []
     for core in CORE_NAMES:
         base = f"native/cores/{core}/"

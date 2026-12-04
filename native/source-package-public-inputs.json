@@ -4409,6 +4409,71 @@
       "path": "native/cores/mame/upstream/scripts/build/verinfo.py",
       "sha256": "1712edc89ae1f211e3787eb231a8cafe47a2a0a9b0a27bfbcd58c59bf2d052bf",
       "reason": "Pinned MAME generator for layouts, driver lists and resources."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/CMakeLists.txt",
+      "sha256": "d48e97f730e3aff782a37d1c85e22ecfda68dbfcd58596e7588e3cd2627f3650",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/CMakeModules/AddZstdCompilationFlags.cmake",
+      "sha256": "0a937cc18b1881fabf6add1c36869e7f993b05b30d3b5fa1e2c0264cfd9e9ccf",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/CMakeModules/FindLibLZ4.cmake",
+      "sha256": "4d50bed0ccbd391e8e1115ee2f26782583e111530bdc4a0292bdc006136f1c5b",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/CMakeModules/GetZstdLibraryVersion.cmake",
+      "sha256": "f4fb42fc824549b8533d6f4c8c8a09667f97da59219cd1ed3f75959b818c15d7",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/CMakeModules/JoinPaths.cmake",
+      "sha256": "794b0d8fa62a3b798c7df12d50114580d1a47a234bfb6b4d83092eb646a6ecc4",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/contrib/CMakeLists.txt",
+      "sha256": "ed21440aba993577a07bd7d282f36478dbfd12cd71d4081047cc436dfc236faa",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/contrib/gen_html/CMakeLists.txt",
+      "sha256": "9976591a42202c74aeaeec978310c917726b177e64b28675614b10e696c35d65",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/contrib/pzstd/CMakeLists.txt",
+      "sha256": "a94865088e6e8e1d5b86c77d66dbe1c3005bd06032002a09c79e3632adf6fc8f",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/lib/cmake_uninstall.cmake.in",
+      "sha256": "17a754e4e5e079b630f54bbdeff98acd7fb54b78b7f4ba12121f12fcb5db8c6e",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/lib/CMakeLists.txt",
+      "sha256": "f8263b092b1c02b2cfd4f7028f62bbcf3ee73b4b97ccf9929f0be500e43fb110",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/programs/CMakeLists.txt",
+      "sha256": "7311f91181b12cfbc699101044125c4e63e276663380f8e44b3d1c49ff08beb3",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/tests/CMakeLists.txt",
+      "sha256": "d9da18ade8cca627604604d6fcf0b0d40ab94b464db66349cb014c17ee33e5da",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
+    },
+    {
+      "path": "native/cores/play/upstream/deps/Dependencies/zstd/build/cmake/zstdConfig.cmake.in",
+      "sha256": "d5ff43ecbdfbeb35a82719f7e0baed410b9c80f9d99ffca180e29f916599b608",
+      "reason": "Pinned Play! Zstandard CMake source used to build the core."
     }
   ]
 }

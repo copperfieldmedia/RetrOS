@@ -64,7 +64,7 @@ No user ROM, proprietary firmware dump, save, account credential, signing key, p
 
 The exact path/hash entries in `native/source-package-public-inputs.json` permit legitimate upstream build inputs, resources and test fixtures which otherwise match conservative archive exclusions. Public upstream cryptographic test-key/header literals are explicitly identified and hash-locked, not blanket exemptions for secrets. Unused desktop executables/libraries and protocol dumps are removed with hashes and reasons in provenance. Generated diagnostic game binaries are excluded and recreated from their original source when needed.
 
-MAME’s `upstream/scripts/build/` directory contains Python source for layout, driver and resource generation. These files appear in both the MAME inventory and the public input list so a fresh checkout can regenerate the core.
+MAME’s `upstream/scripts/build/` directory contains Python source for layout, driver and resource generation. Play! also builds Zstandard from CMake sources under its dependency’s `build/cmake/` directory. The per-core inventories and public input list include these source files. The native host uses the shared `native/cores/verify-source.cmake` helper to check the files at configure time.
 
 Inside the APK's notices only, `.cache` directory components are named `dependency-cache` and other dot-directory names use a `dot-` prefix so Android's asset packager does not omit their licences. Notice bytes remain unchanged; the package audit verifies this mapping against every source notice.
 
