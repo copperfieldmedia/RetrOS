@@ -1,0 +1,108 @@
+sceNetAdhocInit: 00000000
+Role: client
+sceNetAdhocctlInit: 00000000
+sceWlanGetEtherAddr: 00000000, switch 1
+Scan: found the group
+  Scan info: channel 1/6/11, mode 0, bssid low bits 2
+Join: 00000000, event 1 (error 00000000), state 1
+  BSSID is the scanned one: yes
+Peers: 1
+
+PDP:
+  PDP    16, blocking recv (0 lost)            n= 30 min     4077 med     4174 avg     4719 max     9548 us
+  PDP   256, blocking recv (0 lost)            n= 30 min     4835 med     4927 avg     6307 max    17953 us
+  PDP  1024, blocking recv (0 lost)            n= 30 min     7875 med     8018 avg     9914 max    23065 us
+  PDP  1444, blocking recv (0 lost)            n= 30 min     9296 med     9457 avg    10544 max    15972 us
+  PDP  4096, blocking recv (0 lost)            n= 30 min    17765 med    18136 avg    18930 max    22502 us
+  PDP  8192, blocking recv (0 lost)            n= 30 min    30896 med    32675 avg    35306 max    57982 us
+  PDP    16, polled, DelayThread(0) (1 lost)   n= 29 min     4292 med     4348 avg     4773 max     6519 us
+  PDP   256, polled, DelayThread(0) (0 lost)   n= 30 min     5013 med     5085 avg     5490 max     7910 us
+  PDP  1024, polled, DelayThread(0) (0 lost)   n= 30 min     7945 med     8188 avg     9960 max    21153 us
+  PDP  1444, polled, DelayThread(0) (0 lost)   n= 30 min     9395 med     9581 avg    10932 max    22025 us
+  PDP  4096, polled, DelayThread(0) (0 lost)   n= 30 min    17895 med    20276 avg    21820 max    35785 us
+  PDP  8192, polled, DelayThread(0) (0 lost)   n= 30 min    30926 med    34466 avg    36842 max    57859 us
+  PDP    16, polled, DelayThread(100) (0 lost) n= 30 min     4258 med     4301 avg     4868 max    11234 us
+  PDP   256, polled, DelayThread(100) (1 lost) n= 29 min     4981 med     5084 avg     6188 max    11293 us
+  PDP  1024, polled, DelayThread(100) (0 lost) n= 30 min     7935 med     8055 avg     9394 max    21746 us
+  PDP  1444, polled, DelayThread(100) (1 lost) n= 29 min     9407 med     9653 avg    11178 max    20244 us
+  PDP  4096, polled, DelayThread(100) (0 lost) n= 30 min    18042 med    18483 avg    19798 max    29036 us
+  PDP  8192, polled, DelayThread(100) (0 lost) n= 30 min    31364 med    34647 avg    35822 max    47875 us
+
+PTP:
+  PtpOpen returns                              n= 10 min      108 med      111 avg      114 max      147 us
+  PtpOpen -> blocking PtpConnect returns       n= 10 min     4224 med     7530 avg    28516 max   204249 us
+  PTP    16 bytes round trip (0 short)         n= 30 min     6095 med     6389 avg     7083 max    15941 us
+  PTP  1024 bytes round trip (0 short)         n= 30 min     9725 med     9857 avg    10429 max    14659 us
+  PTP  8192 bytes round trip (0 short)         n= 30 min    38110 med    41775 avg    43355 max    59304 us
+  PtpFlush after sending 8192                  n= 10 min    37321 med    40963 avg    40448 max    44927 us
+
+Matching:
+  Client context: ok
+  Interval between hellos, hello_int 200000    n= 18 min   197793 med   200943 avg   212110 max   401997 us
+  Client SelectTarget 00000000, ESTABLISHED: yes
+  Client: SelectTarget -> ESTABLISHED             30728 us
+  SendData failed 0 times
+  SendData returns                             n= 20 min      141 med      157 avg      157 max      164 us
+  SendData -> DATA_ACK                         n= 20 min     4288 med     4545 avg     5513 max    17888 us
+  SendData -> the host's reply DATA            n= 19 min     5764 med     5871 avg    17364 max   205841 us
+(sync 53 timed out)
+  Client context: ok
+  Interval between hellos, hello_int 500000    n=  7 min   500937 med   500965 avg   501644 max   504671 us
+
+Game mode:
+Leave group: 00000000, event 2, state 0
+  JoinEnterGameMode -> GAMEMODE event           3407911 us
+  UpdateMaster                                       62.67 us each (100 calls)
+  UpdateReplica                                       6.89 us each (100 calls)
+  Replica changes (285, 3048 master updates skipped) n=200 min     9867 med    12366 avg    12960 max    24695 us
+  Own master updates in 4s: 3696
+  ExitGameMode -> event                          638905 us
+
+Scanning and joining:
+  Round 0: found the group after 1 scan(s), 1025894 us
+  Scan -> SCAN event                           n=  1 min  1025813 med  1025813 avg  1025813 max  1025813 us
+  Join -> CONNECT event                          531658 us
+  Join -> host in the peer list                 1232594 us
+  Round 1: found the group after 2 scan(s), 2016767 us
+  Scan -> SCAN event                           n=  2 min   991336 med  1025094 avg  1008215 max  1025094 us
+  Join -> CONNECT event                          531436 us
+  Join -> host in the peer list                 1229600 us
+  Round 2: found the group after 2 scan(s), 2019328 us
+  Scan -> SCAN event                           n=  2 min   991382 med  1027831 avg  1009606 max  1027831 us
+  Join -> CONNECT event                          531443 us
+  Join -> host in the peer list                 1224881 us
+  Round 3: found the group after 2 scan(s), 2024243 us
+  Scan -> SCAN event                           n=  2 min   991384 med  1032741 avg  1012062 max  1032741 us
+  Connect to the group -> CONNECT event         3532596 us
+  Round 3: Connect's BSSID is the scanned one: yes
+  Connect -> host in the peer list              4221373 us
+  Round 4: found the group after 2 scan(s), 1998108 us
+  Scan -> SCAN event                           n=  2 min   991460 med  1006535 avg   998997 max  1006535 us
+  Connect to the group -> CONNECT event         3312838 us
+  Round 4: Connect's BSSID is the scanned one: yes
+  Connect -> host in the peer list              4219253 us
+  Round 5: found the group after 2 scan(s), 2000236 us
+  Scan -> SCAN event                           n=  2 min   991405 med  1008719 avg  1000062 max  1008719 us
+  Connect to the group -> CONNECT event         3642698 us
+  Round 5: Connect's BSSID is the scanned one: yes
+  Connect -> host in the peer list              4215351 us
+  Round 6: found the group after 2 scan(s), 2004052 us
+  Scan -> SCAN event                           n=  2 min   991345 med  1012568 avg  1001956 max  1012568 us
+  Connect to the group -> CONNECT event         3423059 us
+  Round 6: Connect's BSSID is the scanned one: yes
+  Connect -> host in the peer list              4209805 us
+  Round 7: found the group after 2 scan(s), 2009955 us
+  Scan -> SCAN event                           n=  2 min   991338 med  1018282 avg  1004810 max  1018282 us
+  Connect to the group -> CONNECT event         3313053 us
+  Round 7: Connect's BSSID is the scanned one: yes
+  Connect -> host in the peer list              4202431 us
+  Round 8: found the group after 2 scan(s), 2016914 us
+  Scan -> SCAN event                           n=  2 min   991357 med  1025444 avg  1008400 max  1025444 us
+  Connect to the group -> CONNECT event         3532671 us
+  Round 8: Connect's BSSID is the scanned one: yes
+  Connect -> host in the peer list              4197820 us
+  Round 9: found the group after 2 scan(s), 2021749 us
+  Scan -> SCAN event                           n=  2 min   991361 med  1030277 avg  1010819 max  1030277 us
+  Connect to the group -> CONNECT event         3642726 us
+  Round 9: Connect's BSSID is the scanned one: yes
+  Connect -> host in the peer list              4193074 us

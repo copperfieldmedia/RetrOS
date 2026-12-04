@@ -1,0 +1,1571 @@
+{
+  "schemaVersion": 1,
+  "id": "ppsspp",
+  "version": "1.20.4+96a3b91",
+  "commit": "96a3b9134c58dc2760afe3b9f7fe12bd8efe0580",
+  "upstream": "https://github.com/hrydgard/ppsspp",
+  "license": "GPL-2.0-or-later",
+  "sourceArchive": {
+    "method": "git archive --format=tar 96a3b9134c58dc2760afe3b9f7fe12bd8efe0580",
+    "sha256": "2bdf1a55307947ffe18b93b124ff2a88f2d63c20d360899734c8cc2f3fff01f5"
+  },
+  "submodules": [
+    {
+      "path": "assets/debugger",
+      "commit": "9776332f720c854ef26f325a0cf9e32c02115a9c",
+      "archiveSha256": "660e981865ddf1ce416f14a0e12532e329a76fdf89fd6957c3e24dc9779e340b"
+    },
+    {
+      "path": "ext/OpenXR-SDK",
+      "commit": "be392bf6949adeeabad5082aa79d12aacbda781f",
+      "archiveSha256": "fd1a46526abc70ff6caef4c646f14f9d42bda1cb3e96a1fc723b979441cf7fc8"
+    },
+    {
+      "path": "ext/SPIRV-Cross",
+      "commit": "f11ba9f0b21ba8fc15153d50a2a1ae31ab1cf8f7",
+      "archiveSha256": "e7ad697ead141723ae0b4cc5f09d9812a3e9b9b2371df5f699f0ab10dd649aca"
+    },
+    {
+      "path": "ext/aemu_postoffice",
+      "commit": "5605688fa5b5c8d44934b726a01e0a4cb938bb50",
+      "archiveSha256": "38afece72188007ffcf7682d44ccded52ee4fa4ff4c6517f1ac7d9976ddfe778"
+    },
+    {
+      "path": "ext/armips",
+      "commit": "62adab4ef30da765f5cf22a451eb08a59c54dc8b",
+      "archiveSha256": "2098ef6837d61215f084f1ca311ed197ab3ff305a8d8826367fb2ad48a387df2"
+    },
+    {
+      "path": "ext/armips/ext/filesystem",
+      "commit": "3f1c185ab414e764c694b8171d1c4d8c5c437517",
+      "archiveSha256": "3e6474cff74f522aaa98715cf0b4dcbcc2acabb8ccca184a4086d36b4b77d02d"
+    },
+    {
+      "path": "ext/cpu_features",
+      "commit": "fd4ffc1632db7b4e763bd28ffa6fc9d761cf3587",
+      "archiveSha256": "98d5d1be580501af41a69b50c836b2ffc411bbed56753e4bc7a99b70e23f266b"
+    },
+    {
+      "path": "ext/discord-rpc",
+      "commit": "963aa9f3e5ce81a4682c6ca3d136cddda614db33",
+      "archiveSha256": "6c493c3046e3d1ebf3afa899c0d1c6ed43c37d5bdb366513af4ec2c92770e059"
+    },
+    {
+      "path": "ext/freetype",
+      "commit": "063ed27f481f0bcd3962fd468e1546739d7d285a",
+      "archiveSha256": "dd8cb3f52439f3c4806789205479e8cde76155c863b16d3c60a7ec9529003072"
+    },
+    {
+      "path": "ext/freetype/subprojects/dlg",
+      "commit": "395ccad2c1e0daae535c4d20bb0a3f2424648e17",
+      "archiveSha256": "425abc718a243fa35964b6d26e5b19b93ef870c2d5bbf0e7be8209f66d1cd7d1"
+    },
+    {
+      "path": "ext/glslang",
+      "commit": "50e0708ec3a5c16020c4f845c654b80b8edb80bd",
+      "archiveSha256": "400782b681e55eaea939c825c396f6037d6e0afc0f3282bbc0e6909d6978f25b"
+    },
+    {
+      "path": "ext/libadrenotools",
+      "commit": "8e71ddf1370719d814fb795666ac747ac9f77149",
+      "archiveSha256": "23b19d1834a24aa2ce30ed8247aaa0580d8ec5427bc33e878ddc171f70d40fde"
+    },
+    {
+      "path": "ext/libadrenotools/lib/linkernsbypass",
+      "commit": "6b3451824a4cc7a2859f3b2306661987d522c5e6",
+      "archiveSha256": "9e31eb8fdf8a877b261d7cb8937c3aefdc0eaccdc36c5605bb9f9a12214027df"
+    },
+    {
+      "path": "ext/libchdr",
+      "commit": "47d794151b2b64f6aba60304e6480f4f5a2bc24b",
+      "archiveSha256": "5007593b164961f0a632d69f59f1968f3282cb15911ec82433172bd7e6c9d035"
+    },
+    {
+      "path": "ext/lua",
+      "commit": "7648485f14e8e5ee45e8e39b1eb4d3206dbd405a",
+      "archiveSha256": "3ffd1a83ce08032211806805ad9bacfce253adda7da3ce5eedabb99131ec46d1"
+    },
+    {
+      "path": "ext/miniupnp",
+      "commit": "27d13ca9beeb5541f5fbf11959dced03dac39972",
+      "archiveSha256": "5531ae15d088f51e1ffbfaf05cbf5ec51a61687a0753d57deb0b1a8e5fa6854c"
+    },
+    {
+      "path": "ext/nanosvg",
+      "commit": "478dbb8f7ed11c3d9b20b3986a8ee2283f483ef7",
+      "archiveSha256": "b4baaefacd0415ebd1a1c7a2534d341d9246dfb9fb6ad2bf07e6cf89010ecfb2"
+    },
+    {
+      "path": "ext/oboe",
+      "commit": "b115f47593969fd67a21e9f63640ffef749b5067",
+      "archiveSha256": "53f938e3a5a26642d1aa5d5c76dee96b48d2cf3c0c3f4203c1bd2cb6d14a25c0"
+    },
+    {
+      "path": "ext/rapidjson",
+      "commit": "73063f5002612c6bf64fe24f851cd5cc0d83eef9",
+      "archiveSha256": "fe7f93278dfb1f0f7f885f65caa5c4771dd2bee9d17b468514d6aaa1a03eae9e"
+    },
+    {
+      "path": "ext/rapidjson/thirdparty/gtest",
+      "commit": "0a439623f75c029912728d80cb7f1b8b48739ca4",
+      "archiveSha256": "59e694e363e2f6f7cbd66250771f0f124cbe6d113b3a4d4aaf6b6afd3b710c08"
+    },
+    {
+      "path": "ext/rcheevos",
+      "commit": "eea6461f172d37d36b0d56568f13a505e0a9fd86",
+      "archiveSha256": "46fffb930b80e3e4ce2f58b53c1a978dd22aedeacea1e7b04366ea31d6bdbc8e"
+    },
+    {
+      "path": "ext/zstd",
+      "commit": "916e8e70b33317d469a41ee837e47317807815c8",
+      "archiveSha256": "716a71a0b1bec22568307fb551dff409c288503bbf1b857727d8dba8230b3a12"
+    },
+    {
+      "path": "frametests",
+      "commit": "1e75daa95397a0fded0f9df568688f4202aaa7a0",
+      "archiveSha256": "312fa43158ed33c9436d68fa99a5f40954b0067754b5f9ccd8a86b47baf04011"
+    },
+    {
+      "path": "libretro/libretro-common",
+      "commit": "4ed412f88fedd38750c898f75178b4f7d15274fb",
+      "archiveSha256": "90d9721eec3da318e1d3a703264c842fbb3d1dfcc8a775b43e2251801ac384f8"
+    },
+    {
+      "path": "pspautotests",
+      "commit": "513c6fff1fb3143ba72f0ce2f5f5451796a25919",
+      "archiveSha256": "4103f1a5c5acd5ca85a65dbbd3b90dcaa5b6e954d94194aa6c281d245d721eb5"
+    },
+    {
+      "path": "pspautotests/common/ext/zstd",
+      "commit": "e47e674cd09583ff0503f0f6defd6d23d8b718d3",
+      "archiveSha256": "7307f0c9e3f3dcb91ff0f54bbfcadc9d667a11f400dc3d106283ab9b4d00e533"
+    }
+  ],
+  "sourceModifications": [
+    "Pin generated core version to the archived commit.",
+    "Disable Vulkan availability probing: the embedded host exposes EGL/GLES only.",
+    "Set the Android library/SONAME to libretros_psp.so.",
+    "Append checkout-preservation attributes to nested .gitattributes; emulator source bytes are not normalized or filtered.",
+    "Export only the libretro API to prevent core symbols interposing Android drivers."
+  ],
+  "buildAdapter": "Source-built ARM64 libretro target with static libc++, 16 KiB ELF alignment",
+  "auditedDate": "2026-11-26",
+  "testedDevices": [],
+  "omittedUnusedBinaries": [
+    {
+      "path": "upstream/ext/oboe/apps/fxlab/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "381dff8aa434499aa93bc25572b049c8c586a67faff2c02f375e4f23e17e49de",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/apps/OboeTester/app/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "381dff8aa434499aa93bc25572b049c8c586a67faff2c02f375e4f23e17e49de",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/apps/OboeTester/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "16caeaf66d57a0d1d2087fef6a97efa62de8da69afa5b908f40db35afc4342da",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/tests/UnitTestRunner/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "381dff8aa434499aa93bc25572b049c8c586a67faff2c02f375e4f23e17e49de",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/reference/opt/shaders/asm/lib/global-array.asm.lib",
+      "sha256": "a60b8304c905651facf4578fd93cb34bb61aa429a0de64be3199bbd23ba43697",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/reference/opt/shaders/asm/lib/multi-export.asm.lib",
+      "sha256": "91498a0ad531821e406da2328a1e7d722ca7ffda7e05bd1132f762a0f5e571ab",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/reference/opt/shaders-hlsl/asm/lib/export-calls-export.asm.lib",
+      "sha256": "77a437eba1dfc3b0329a874a652043f2a2d0fc3da65548649d2a6d7cddea9d83",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/reference/opt/shaders-hlsl/asm/lib/global-array.asm.lib",
+      "sha256": "d1bf4d6ea8a668387f099c644ca0d6134ef995ef752f53aa2d4510a695f02db2",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/reference/opt/shaders-hlsl/asm/lib/multi-export.asm.lib",
+      "sha256": "8553702b2c00296cd45dc34bdb7778b340b51a8839028313fddcddd0523e6a09",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/reference/shaders/asm/lib/global-array.asm.lib",
+      "sha256": "a60b8304c905651facf4578fd93cb34bb61aa429a0de64be3199bbd23ba43697",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/reference/shaders/asm/lib/multi-export.asm.lib",
+      "sha256": "4a96f0ca9b9a707aac1eb1e3c506ded6e3aa958478acd8f9d5d7996c6321e7d5",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/reference/shaders-hlsl/asm/lib/export-calls-export.asm.lib",
+      "sha256": "9abecfc755442a3e9faf6413a8aeacfa43d4da7cfaa70a85f8f6c8e5f7d58c48",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/reference/shaders-hlsl/asm/lib/global-array.asm.lib",
+      "sha256": "d1bf4d6ea8a668387f099c644ca0d6134ef995ef752f53aa2d4510a695f02db2",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/reference/shaders-hlsl/asm/lib/multi-export.asm.lib",
+      "sha256": "622d7b103f689e980f6bc6acf0e905df26e67b4530b9acc722eff462b91acca4",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/shaders/asm/lib/global-array.asm.lib",
+      "sha256": "218f6bee29b1c653caf7683306abe4ce0a5db6a119467233ebee87ff6876d4f1",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/shaders/asm/lib/multi-export.asm.lib",
+      "sha256": "97cdb4cb95d508c8359651736a5dda684c15bfcc544abe6ef65a20459622e836",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/shaders-hlsl/asm/lib/export-calls-export.asm.lib",
+      "sha256": "f03f3b62f48cb04262f449356e631660781c70dee0bd12adaf74fe49128f9d7c",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/shaders-hlsl/asm/lib/global-array.asm.lib",
+      "sha256": "218f6bee29b1c653caf7683306abe4ce0a5db6a119467233ebee87ff6876d4f1",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/shaders-hlsl/asm/lib/multi-export.asm.lib",
+      "sha256": "97cdb4cb95d508c8359651736a5dda684c15bfcc544abe6ef65a20459622e836",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/pspautotests/utils/win32/php.exe",
+      "sha256": "62371e5907b68d462b77fd97aabbcf1182fe0752189871568aa50155a30606ff",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/UWP/PPSSPP_UWP_TemporaryKey.pfx",
+      "sha256": "8a81c07290d15cc22e19b3711477d39204dd7660792bd0e5d9e6d643c8dd615d",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/android/debug.keystore",
+      "sha256": "5d5923fc361d7df3e9818a99232ff2d7100bee52e1e025bf6188fbcdad46bfef",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/assets/sfx_achievement_unlocked.wav",
+      "sha256": "c95f53b1279684c8db5f2b518a63675db3713b3c097c65fd2ff280baf29ffd34",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/assets/sfx_back.wav",
+      "sha256": "b103d90ef6ac94fde9aa93a1d463c4bb1d0cc127b83607e2531ea4d767dc62cd",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/assets/sfx_confirm.wav",
+      "sha256": "597379efda72e2f38324422bb1982c386057515160aa50e9812d84a4d9449dda",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/assets/sfx_leaderbord_submitted.wav",
+      "sha256": "61e780e220798f49d15e6d9eb85634a6e21f05765ed2a7aec682e196f4edda7d",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/assets/sfx_select.wav",
+      "sha256": "04341f0e71ec7d4f16a161a8c31363a827ed2da981e65ec7ec9b62513fa7a0b3",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/assets/sfx_toggle_off.wav",
+      "sha256": "0bb97878b1e7cc583604c83591740e9898d21c897ce9b95c140d63a37e20c661",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/assets/sfx_toggle_on.wav",
+      "sha256": "4792fca5b828490da8909808657f7a4c2aa235f9a6a82f08835eb2563fafbfda",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/tests-other/c_api_test.spv",
+      "sha256": "fac061f6af9c58a9f9fcd2871ce2501dda656854470366bce179f5d5498c0e35",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/tests-other/debug-info.spv",
+      "sha256": "fb74d59d7d9c928e671624c6443409d24a3e765621f9310f82871a041773c117",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/tests-other/debug-lines.spv",
+      "sha256": "4fa9299c965664a790848d0ae473bf7ab7e12ab82f0e042527aa4db2150ae5a9",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/tests-other/hlsl_resource_binding.spv",
+      "sha256": "e2fca5011cac2b366551263134439aa27008af04af18d21cc2895a86c513a655",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/tests-other/msl_constexpr_test.spv",
+      "sha256": "629a2870125eb1ab784c552662eeb56eb4d7831515492624e77dec8946302754",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/tests-other/msl_resource_binding.spv",
+      "sha256": "02855df3646c8595e4cde2c88e671dae83bdd67df1a057191698a3fce82211b3",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/tests-other/msl_ycbcr_conversion_test.spv",
+      "sha256": "12d6c42016fa6cb6ed59805ee9291be5954fe6c897042b23b731e05d93061dda",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/SPIRV-Cross/tests-other/msl_ycbcr_conversion_test_2.spv",
+      "sha256": "72fd3f831cdc84928476543bc4e249e65d6bbf8564fede017218a901be50f310",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/ARM/Immediates/expected.bin",
+      "sha256": "c9b6dba9cd4fede6d1ff790e4a071978f42f17250fd99f7262f698c334fb49f6",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/ARM/Nocash/expected.bin",
+      "sha256": "9be3e5b3ad86ae7557a2c703251f9bc13b655233b4135a7215aeef620f8bc047",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/ARM/Pool/expected.bin",
+      "sha256": "3ce93c0ee3001c5c8d292bc5a856889e67e64493a086580d1c27e5cecb468192",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/ARM/Shift/expected.bin",
+      "sha256": "59d6456a2dad1ce53ac76a307b69ea636d5e028ce1f6d8de3e06da26c0ffc801",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/AlignFill/Functionality/expected.bin",
+      "sha256": "7516b69aedb216843f99ef8ecbf83ca8dc8c7f6907c53e56ad7723c6492c8654",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Area/Fill/expected.bin",
+      "sha256": "ae8c239f34653b2a98f0d4caba57e479e5382dbca35c4d16dd408ecc0967fe6f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Conditions/expected.bin",
+      "sha256": "097111a68848dbf0612a30c9c32ba619596092914bfbe865a97103a76d4448ef",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Core/EncodingTable/expected.bin",
+      "sha256": "c39739ae0b058a7e8ab988886af21c55278988bea5d49ea03c43030576101cdc",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Core/ExpressionFunctions/file.bin",
+      "sha256": "f7ecbaa50f6fb3d3f99cfd8e817f78b45a6d1b1146db198fbdfe5f8ff5555a5e",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Core/Macros/expected.bin",
+      "sha256": "88bf95f5f047a72d80fd3d41102448423d45e32c3da8494dc7fc0a5d8191ef9e",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Core/Open/expected.bin",
+      "sha256": "bfa0fa054d1352642f43548e67b1ad8f1e3a65f354a63621e899621495ca4581",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Core/Open/input.bin",
+      "sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Core/OpenCopySame/input.bin",
+      "sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Core/equ/expected.bin",
+      "sha256": "e2b946c35a36247e48d9bbbe81fa49c6b084d1fc0dcb4d8a7df19d9a7253ed41",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/MIPS/Macros/expected.bin",
+      "sha256": "16d7e02e085ea81a8ab46d8c3442cedb6eab154bee8006dd561342dd73f64c50",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/MIPS/PS2 Opcodes/expected.bin",
+      "sha256": "998a3c481cfc12d1cba55d5955668f608748a55b4656b4c6592835bc5b7cf10d",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/MIPS/PSP Opcodes/expected.bin",
+      "sha256": "41a4dcc3a2ba0a03881a4983a3414639893237720de93559321d27f6ee2610d5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/MIPS/RSP Opcodes/expected.bin",
+      "sha256": "8b01fd1ab4fad4294f7b574bbb7c92f45787d0aa9a20fa5a021c5fb15378e693",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/MIPS/Registers/expected.bin",
+      "sha256": "d140f1498d20b422baf64524453bcb75919a5e23ab91f3f9269f4626bda63cfe",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/MIPS/Relocation/HI16+LO16/expected.bin",
+      "sha256": "7b80a5c9d48aba24e015b77c6825c358687f258572a86e12e715400bd6a1d5c5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/MIPS/Relocation/HI16+LO16/object_code.o",
+      "sha256": "a267fb5cf5ef542a66e5886bc5eaf0a8fe398b446a81659be291bf01a41086de",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Region/Auto/expected.bin",
+      "sha256": "8b4b2444e57aed8c2d05a1293255da1b048c63224317d4666230760935fa4a18",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Region/AutoRange/expected.bin",
+      "sha256": "cab5dd4bfd12b25aa7b66f2d4c531dcc24f103626986d6f77ec9e3816195c55d",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Region/Define/expected.bin",
+      "sha256": "72cd6e8422c407fb6d098690f1130b7ded7ec2f7f5e1d30bd9d521f015363793",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/Region/Shifting/expected.bin",
+      "sha256": "63d68a828aa71ba7d2f47f01b6434e533754eaa426cd0dd4efe9186b9c636826",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/SuperH/Immediates/expected.bin",
+      "sha256": "c722ad05ff7ac4c8dc056fed4ccbb130bb5da5bd3c6d5bb6139948d9a8cac3c8",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/armips/Tests/SuperH/Opcodes/expected.bin",
+      "sha256": "2381cc0ae3f586d2dc3d6b4340aa5d131218f76b529ed12db053cf1ec5dcf08c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/glslang/Test/remap.invalid-spirv-1.spv",
+      "sha256": "7fc23af98864fa8681c3d1f1276500e47f7dc390fc2b80a1c93f9cf1e385236f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/glslang/Test/remap.invalid-spirv-2.spv",
+      "sha256": "e4ec8125287777d4331e114d90375c8a3bade6cdc16fa08a608e9b415ec2005c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/glslang/Test/remap.literal64.everything.spv",
+      "sha256": "2a9f1310f97200c01b8127d075f829032ddb2279e6e00dfb6587ab438dc030ee",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/glslang/Test/remap.literal64.none.spv",
+      "sha256": "2a9f1310f97200c01b8127d075f829032ddb2279e6e00dfb6587ab438dc030ee",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/drumthumper/src/main/assets/CrashCymbal.wav",
+      "sha256": "f977782073b8019f8a3504ab5533693f86070026844bf45f81752c8972b73264",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/drumthumper/src/main/assets/HiHat_Closed.wav",
+      "sha256": "d0b6240627d05b077e1f4cd98797e7a1ef2887d8574b8c139f9458c1213a0d67",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/drumthumper/src/main/assets/HiHat_Open.wav",
+      "sha256": "6a9cfafe68d07100ca009b1f96504d824be16be3f58d77f47c6c70855ee3d335",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/drumthumper/src/main/assets/KickDrum.wav",
+      "sha256": "830572ed402d2afc50c48ba2a399ace8a81012e09091e44debb956cae37e70b1",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/drumthumper/src/main/assets/LowTom.wav",
+      "sha256": "3dc596278edbf06d29668ed11966f805d115e9889b3fab0464882f3e153da70b",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/drumthumper/src/main/assets/MidTom.wav",
+      "sha256": "9562b069c062d303115b3e8111b7b55d50b574b3550857b118e6ab3eb2130bc4",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/drumthumper/src/main/assets/RideCymbal.wav",
+      "sha256": "e366690631f2b650d0b2e552fd93579535440d653b6a24472dde931d95ccb12c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/drumthumper/src/main/assets/SnareDrum.wav",
+      "sha256": "e369c6291b1bf33c9d17c78c402d986852348047992cf6fdd5d889c927b707bd",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/shared/src/main/assets/song1.wav",
+      "sha256": "b216f5d07f5f124604755600c6dfd3acaa5ca90140cd473124d998d195113cd9",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/shared/src/main/assets/song2.wav",
+      "sha256": "75e51aaf318045258bcad334fa14bab55b2141c001ab0e7a42bf27b8f3bb6766",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/oboe/samples/shared/src/main/assets/song3.wav",
+      "sha256": "e3313fb111092b6a873ac4101af3abe025380aeb8db20ccb0ead69089534abb4",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/vulkan/libvulkan.so",
+      "sha256": "947940a9d5578745c8a68562173a299380fbc5c65ec1c613d116022953a28e70",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/vulkan/macOS/Frameworks/libMoltenVK.dylib",
+      "sha256": "aef00b13bcc808adf15b85bef9ae67393d92be7ed5dfe41cad16fa809e4a4c5f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/ext/zstd/tests/gzip/hufts-segv.gz",
+      "sha256": "f17d507a54c6816698890022e7684ac8800a417959e1a243ce296a29659a291d",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/10755 Locoroco 2 Muimui house 2 UCUS98731_0001.ppdmp.zip",
+      "sha256": "61a4f6ec273494bb076f3907e0596e74a03c0aea0d27c8f5da77ea01ece7d1c2",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/10914 Sengoku Cannon issue DUMP.ZIP",
+      "sha256": "020be628241c0d4bfcb550666b761f85ecbd8cec0b09d6488697ee5e690068b4",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/10928 Project Diva teardrops DUMP.zip",
+      "sha256": "018517b815f8108f094e08658f2dc85fde047e18971be28d6d1e7c4ae2a2a475",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/11216 Pursuit Force UCUS98703.ppdmp.zip",
+      "sha256": "1453192aa3a36ba7c6abaec7e93273973113b6df452c861dd91c331f5eb4e13a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/11376 Flatout Water ULES00968dump.zip",
+      "sha256": "067ddfc568634cd8eae8ddb7a892b56a31220db45863ca4bb874ff499d2c1ab9",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/11399 Pursuit Force UCES00019.zip",
+      "sha256": "9c708c319d3534a14b1e7ba945311dd8e90feca26e2fda484c3830d33bafef8e",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/11578 Virtua Tennis pause menu ULES00126_0002.zip",
+      "sha256": "2b4481818022fdfb77e937618998a7a341b6ed955b7f0ce9f5cd57e532b77087",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/11928 ULUS10471_0001 OutRun 2006 Coast 2 Coast USA missing water.zip",
+      "sha256": "06abe6f68d52d108c393038e822912009afdc3acab0807c3880671fddadb24f0",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/12058 LocoRoco Tropuca issue UCES01059_0001.zip",
+      "sha256": "437218685bbf2aa37dcfcd7e084363d0d26f46fda656c938306fdcdc69aba102",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/13462 ULUS10515_0001 Elements missing when scoping in Valkyria Chronicles II.zip",
+      "sha256": "8d14b21727c1254dd70093a1ea9e081254f8132ec65a723ca0425e240e5926e4",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/13462 Valkyria Chronicles recording.zip",
+      "sha256": "8d602c7e2eb41ac24f50d80ded97ab57016e0e35f4dd3a2e8c9c9bf4f57afd3a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/14146 GachiTora NPJH50409_0001.zip",
+      "sha256": "ffb6104657cf27dc361247f112658f01986d8f29682efc4af1e4b88b0c7d7e79",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/14168 WALL-E ULUS10350_0001.ppdmp.zip",
+      "sha256": "3e87947a1fbcb9a3217a616ad129cff51e355183de3306f6f4a59c46b5bfa681",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/14746 ULES00276_0001 Street Riders Graphics flickering and other issues.zip",
+      "sha256": "49f418aef69c148b7001b03307a2700cbe4a2a26afb7b6cc05f5ba4b00036140",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/15005 ULUS10537_0001 Dragon ball z tenkiachi Tag team outline vulkan bug.zip",
+      "sha256": "610f4aadc12fce2de709b38feb9fe51e7933cb854126a0237e40dcf10c08949d",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/15071 UCUS98649_0002 SOCOM U.S Navy SEALs Tactical Strike NVG not work in the night.zip",
+      "sha256": "15266fa38edd98ae934f3c9a83f8e8d7adc1bffe6b909d83dbdb7b074dc36f29",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/15799 ULUS10582_0001 Simulate Block Transfer Effects is broken in the latest build.zip",
+      "sha256": "84111fc5f1996b2d978f8d7fab4bf066f764072be4ad551d0054d825985620c9",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/15816 Boku no Natsuyasumi 4 issue UCJS10095.zip",
+      "sha256": "20d3ce9ffa3a6186874e963d5c0eea160010e4ef79911a8ae30babda3292c216",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/15826 hot pixel ULUS10298.zip",
+      "sha256": "611dc7664dd17e6a680ea4506dcb4d8f2530d06e56de49dc9d0100fb1111a43f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/15875 IL-2 Sturmovik - Birds of Prey ULUS10476.zip",
+      "sha256": "9db5b587d641c563588389d5390b51e89929b9733b23c6691506e31d62fba467",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/15923 UCES01184_0001 Lens flare effects.zip",
+      "sha256": "b09d04f6c61e8fce8fc913d81cf74c9c966c9ae7325c67cbc346e05c81045742",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/16131 Shinsengumi Bakumatsuden ULJM05561.zip",
+      "sha256": "de4e320565c6232383d971c598547c0a510b0ee0c0dc189d4a2de9c0e7c9f827",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/16131 UCUS98668_0002 Resistance Retribution software renderer issues.zip",
+      "sha256": "57565d10c55f096b8bdc4ee0f3aec9a899355e60fe5be64e5d0bab26f5901115",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/16625 ULUS10450_0001 Silent Hill O SM missing lens flares in HW.zip",
+      "sha256": "31bac98172ba5a300f832215127a26f1d6e482fd3866683b3ce3cbc094ed2e4c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/16866 NBA 2K13 ULUS10598_0001.zip",
+      "sha256": "60b00497d155ecdaa50b098b5ba50bd71d90445c106d06c97f2cf5e9a8fa4ccd",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/17033 NPJH50832_0001 Gods Eater Burst and God Eater 2 brightness issue in hardware.zip",
+      "sha256": "8adbf2d934f302822ee702db8c33976586ab5cdcbe09f479d6917c04074cd83b",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/17061 Kidou Keisatsu Patlabor ULJS00026-BAD2.zip",
+      "sha256": "f71a4add8a6fb3d6554868cfb8f522bdee0c2611ecffd7ab7d61ce521fa727a9",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/17397 Nova NPUZ00179_nova_culling.zip",
+      "sha256": "c0f0305db7f3c6ca1c5094b0ead642b8185cc9ba37304f51e6ff3477bf5ef591",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/18941 ULJM05058_0001 Puyo Puyo Fever 2 broken image.zip",
+      "sha256": "b05ce31b5cbc4273ccd93f73b4956b2574833fa19e3e47baa4c281f9ab86873f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/19245 UCUS98716_0001 SOCOM Fireteam Bravo 3 Z-buffer glitch on character.zip",
+      "sha256": "f3c08105cac4d442fd46ef4ff87a91acd40736bdfea8ebd3157336255f3d1ef2",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/19318 ULUS10285_0001 silent hill origin torch issue and gliches.zip",
+      "sha256": "f3396755bba32d1c87dc2d0287285f59877b4674508d91914e65ef2910999be8",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/19960 GTA clipping issue from issue ULET00417_0001.zip",
+      "sha256": "e134593a8bdec3f47aa3d389dfac727ac0cdc183e26e81378b437c0009377e4b",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/20104 Final Fantasy Zero NPJH50443_0001.zip",
+      "sha256": "8adcb46d7b718db4a8a557f45e22693fe206d67f77f90def03605f9a1af3c323",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/20204 Beam 'em up NPUZ00087_0001.zip",
+      "sha256": "3c55c827fb22e77a270c393af92d903e2b761c837f081e7ba5278f38552fba24",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/21283 UCUS98716_0001 SOCOM U.S Navy SEALS Fireteam Bravo 3 full screen effect issue.zip",
+      "sha256": "5dd6a74c12ac75032794b5504c50c3344a6532a0b50388214a3a67746eab02ae",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/21391 Coded arms ULUS10019_0001.zip",
+      "sha256": "1a6957fce86b1f58e747c6c7e3ef647c6e264402875e612e9eb4fd3be045fd12",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/21763 Test Drive ULUS10249_0002.ppdmp.zip",
+      "sha256": "72724e2d58e0a63ce2fb9774d1a86c17781461f8b243b4567b63fd58e0270609",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/21776 Monster Hunter 3rd NPJB40001_0001.zip",
+      "sha256": "73fa99dd3037f119601e018894ff74b06a703e2a1830eec1542bab79134a41ad",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/21780 Need for Speed Carbon ULUS10114_0001.zip",
+      "sha256": "8c6d0718df06294c256f74da57e17a8e31198c204809080e1fb43f35c297a6ca",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/21797 Taiko no Tatsujin NPJH50426_0002.zip",
+      "sha256": "d4d148eaf16cc85a1c358003f6c11117b932bd7497bcf00ad0fe49635fec15bc",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/23129 ULES01352_0003 Silent Hill Shattered Memories black flashlight shadows.zip",
+      "sha256": "bd8af9cc1506ed307db039f099f30df2439054e74e9335464fe8d39463f171bc",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/23129 ULES01352_0005 Silent Hill Shattered Memories black flashlight shadows.zip",
+      "sha256": "73f489d0606745a672ea66da6e63122675e7333a7c85a24a567e2caaff5c60a4",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/6265 ULUS10450_0001 silent hill shattered memories the torch does not shine the road.zip",
+      "sha256": "54579bd2e392f6b02c024f7bfebb291506e6721ea8c89e2fbd54297afa56a082",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/6265 ULUS10450_0005 silent hill shattered memories the torch does not shine the road.zip",
+      "sha256": "a312e7ea231b82b51a6572b7f62799bc9080f76cc1d65c7e419ee46d05f57ce3",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/6531 Frontier Gate Boost  NPJH50721_0001_D3D9.zip",
+      "sha256": "032dc4e766d765f4e79ef38606b2ddfaafbe52a80e1b35e8c605075741018fd2",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/7663 ULUS10419_0002 Tenchu shadow assasins black screen on Android.zip",
+      "sha256": "b892649870dc44913419fe0e9fc2b6129f51262fe5abb70a619a2c52c452b43e",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/7932 Hokuto no Ken Raoh Gaiden Ten ULJM05404_0001.zip",
+      "sha256": "fff4b0ce9df9e70c27dc3e6d8b7d45610bcf48ff9e48a608c99c682c813e219d",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/9545 Shadow of destiny issue ULUS10459_0001.zip",
+      "sha256": "da8aba4f145f56af7dc8eaa11f80ee7946c92daf429cd5463f5835e26a6353f2",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/NBA 2K12 ULUS10585_0001.zip",
+      "sha256": "95e3c7df659737013467fce4478ae95ce875c9de2a6f32b37e415eea575048bc",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/ULES00869_0001 Silent Hill Origins red otherworld 1.zip",
+      "sha256": "ecf963970f9ba48e62a54e869651d9b010a8ea88932088880faf19bd2a9f6a55",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/ULES00869_0015 Silent Hill Origins ladder shadow.zip",
+      "sha256": "d6d669be164d1bb5c9ad0358720b4235f4412fa9e83e5f84baca73f9e2baaf9b",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/frametests/dumps/Depth/ULES00869_0016 Silent Hill Origins elevator door shadow flicker.zip",
+      "sha256": "e77bc1847274c44c804a60cd13491b8bfde4487f25d048a580d344c0d780f909",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/libretro/libretro-common/samples/formats/rrar/archives/compress_best.rar",
+      "sha256": "7005b3c6e169ae559f0183c5f0640fdd201b329cf61838c1ca45725949fe0e06",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/libretro/libretro-common/samples/formats/rrar/archives/filter.rar",
+      "sha256": "b058412adcd3329a868cb66561a224eb0acf22ad2d380ef5d9e17e432a47d6a8",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/libretro/libretro-common/samples/formats/rrar/archives/lowdist_reset.rar",
+      "sha256": "45ca17d52b91a6f24c48fe5d79b04cb26052f7e1d732d8bf8e459c433540f916",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/libretro/libretro-common/samples/formats/rrar/archives/ppmd_lzss_conversion.rar",
+      "sha256": "1c75b4b35d0f381b46918b4ff26b6579cbfc18b8e3c78d39ce3b5a97af606183",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/libretro/libretro-common/samples/formats/rrar/archives/rar5_arm.rar",
+      "sha256": "c5b149097c4f3e17239d80d6c9897c1a5aa98608d4f2e74e711bea5ef8ca85dd",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/libretro/libretro-common/samples/formats/rrar/archives/rar5_blake2.rar",
+      "sha256": "e2889c7498cb8065b9fd2338b142a135b906576a30d24acaf44850cca6fb845a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/libretro/libretro-common/samples/formats/rrar/archives/rar5_compressed.rar",
+      "sha256": "68f9d7e2662cd5bc5607ba9c6bf1edbf121cf3b08011a7d8643091791750a7c8",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/libretro/libretro-common/samples/formats/rrar/archives/rar5_multiple_files_solid.rar",
+      "sha256": "0aa2c652c06304dedd93019663c1d52d5e85055d5fdb8045bfcc4345b90b4a0f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/libretro/libretro-common/samples/formats/rrar/archives/rar5_stored.rar",
+      "sha256": "35d75e315d164d2e329afc28f7d844f013271b4fcffd4ddd78efcdd114a383a7",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/libretro/libretro-common/samples/formats/rrar/archives/unicode.rar",
+      "sha256": "3dc3d2a8f3f6cbfeeb6f45b3bb09fa7b2bf4b52e10e80df29217fdeaa9dbda45",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/libretro/libretro-common/test/fuzz/corpus_x509/ca.pem",
+      "sha256": "2c78d9ff4f21a705754aed4df659aa2fc4a2f5a4842fd05c98ab96c016c1dc94",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/common/EBOOT.PBP",
+      "sha256": "960ffb7eac7f9c7cec010e09f8a4fba53be25db3ca9a931a816062272a1aa361",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/common/ext/zstd/tests/gzip/hufts-segv.gz",
+      "sha256": "f17d507a54c6816698890022e7684ac8800a417959e1a243ce296a29659a291d",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/035_ReadUMD.pbp",
+      "sha256": "fe78b383da77d23929433abe84c35eefb188f80de36f1f821ad949c0d4ce7f70",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/HelloJpcsp.pbp",
+      "sha256": "a0f2ec0e08d5ad3704421fcfeeba78b878aa33205dc70fb79491d5d180a04a30",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/HelloWorldPSP.pbp",
+      "sha256": "6fe04431ccec95d97d4cb7be022955b38757e3c8f5df2275bf5fd4de317d001f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/ObjC.elf",
+      "sha256": "7fc0af5950b9f7ea00388c29ea96c6e0102bba35e784c62426671b43f951df39",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/alsample.elf",
+      "sha256": "77ac57b859c92066f1468a397d655a5869f4f804a8a9203415170901aa0d8902",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/beginobject.elf",
+      "sha256": "89f038a6b299491cffaf889f5a2aa0f83254f570450a886e5d153b228f1a1aab",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/blend.pbp",
+      "sha256": "edfc21548591e2ec2c4aa2693d8b0b47ff5635294d7ad58e02af65c0c65b91a2",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/blit.elf",
+      "sha256": "b731057f7a247ceba027fffb9fa96a9cbe8cf82137fc8edde03cfba5b877eaac",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/blit.pbp",
+      "sha256": "69395ef8fca4adecb24831a3b934f5e34b0d7cf9c785c8c24b85ecc0ca00d171",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/celshading.elf",
+      "sha256": "94bc2b2f4b89b56d1aa50689c931a5860b71b3a1119247e40944152d88096af5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/celshading.pbp",
+      "sha256": "6724e6c6aa9ccf9f28314bae97098ad999f5b0c5b1d6fa581dcd3b8bca3af3aa",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/clut.pbp",
+      "sha256": "433d39e61d8ad1837e793b59011fa567c8a9931b9a4cc5cbb623614f499f47fd",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/compilerPerf.pbp",
+      "sha256": "1d42dff7a120a03387dc78f943c65695a808db353819c2353b7bbf61c7c7ecc5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/controller.elf",
+      "sha256": "fbb31db8db87cf8881aee7339a359f56f42344cc1273b3a7fa35624511161924",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/controller.pbp",
+      "sha256": "e7db4c58cf37ddda482652af90501f647d8d2e45bf19da1f5bd5d5d0c2263041",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/copy.elf",
+      "sha256": "a43a1b8644cb567f650b927260584ec849ce63ab89804bcc8e426cf8b0a56f9b",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/copy.pbp",
+      "sha256": "030ec44ef0d4fad2b3274e51b9d7d3dc13a2f249c6a9ea2ac392f7dcce258e1b",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/counter.elf",
+      "sha256": "53b884fd2f1bb5e95d64c2520d361a64fad4747d84d2c6d15007d36a93152a85",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/counter.pbp",
+      "sha256": "5ab475c9089dfe69c418bf5cff70bfa0b4c067e11d80bd540786e31d3f4822af",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/cube.iso",
+      "sha256": "24d3aeaaa9b8af83cf0e7767c2dafd10a4ac52369e7f4b9aac084d2c82d413af",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/cube.pbp",
+      "sha256": "4018ec0da8a88a1600380661bcd4461c09c4c69bc45139ec626a754f0eec3fc0",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/cwd.elf",
+      "sha256": "0d7fed5b922b05dc464ef79a73f9b5a905bca51e9818cde84445c3a1f2733719",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/dumper.elf",
+      "sha256": "b881d2a3f0b1f500879607b6b841351e3525e896b35f9e3dc462e997bd27f28f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/dumpipl.elf",
+      "sha256": "d9a4188b8b3ff464f818e89ee9c11dbd06f097df6088fe212798a1d797a44d68",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/envmap.elf",
+      "sha256": "62ecca8ac21851e23ff4e55b5aa3aa8aa7449a136e1f90db42d489c664c58e5a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/envmap.pbp",
+      "sha256": "2e433cbfd4b63398b26224b12e5bd1292e8c5cfe256afc62f144a7387b6ef985",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/fileio.pbp",
+      "sha256": "996f9e8658361d3d73a61bacdf8e91e4581496065944e42ca379dc34f0e1ba6f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/fileiotest.pbp",
+      "sha256": "8b4f1f6b9ac697c57f855a612cec6fbcdd796091f0b4d3dded0c297814244bb5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/fputest.pbp",
+      "sha256": "60b4670188f1abf3a622868082a07c640ce2a3388759cd48a1561ab254bf2622",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/gelist.pbp",
+      "sha256": "9d651e6dc37af1807956bf549b4d29ce213d9d81feb2570c1631c1734b8a6b79",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/getest.pbp",
+      "sha256": "2393d25fe1624d8c4455c4499ccb8fee239b327412f581137ef517e62265a6e2",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/idstorage.elf",
+      "sha256": "3376ea41197b4da20c403e445b0fdd59734d008f2538e862387bfc6b3dd8928a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/integerdrawing.elf",
+      "sha256": "66c6685cfa6e504783909a3bbfa736b213a49c1f900ee1796b4f84872aec43f5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/intraFontTest.elf",
+      "sha256": "5d6c1ee407e06cd8e8bad00c307cfae7f260052c8f2c48ba51697f06227aa3d1",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/iotest.pbp",
+      "sha256": "3598f26283b9432a868d13df48cc90600cf581a786d1159679b9c2ae50a18ffd",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/lights.pbp",
+      "sha256": "9a57e7c7d165ffb0c5b6a71cc70ac6f27ecd05de327dcad5e366ea475380f593",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/lines.pbp",
+      "sha256": "c64561858268aa4b86e2295144f181724206dc0574a41363665fe9e033b6bebd",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/loadmodule.elf",
+      "sha256": "55970d2f8ba1dfa96ff6b9efc1febfe210a62a8d8cd23e3538eadb0d7dc5d6d4",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/logic.pbp",
+      "sha256": "273d7cf850e5021a214151aa08bd9c6248d327aecf006f541f00ceea9703898f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/malloctest.pbp",
+      "sha256": "75fc804234974e48633f4e8c7483da14fde3f3acdfda6fd9eb3eb36e31eb9fe4",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/memory.pbp",
+      "sha256": "1b8942d4a14f9b410c9f78f87fa8cd20d8a66ec360fbb693419306fa88b2428b",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/memory64mb.pbp",
+      "sha256": "828b0a32d8fc7a081c6cb72e951548b00b66eeb80e9922ba065cb71e42ae6aae",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/messagebox.elf",
+      "sha256": "8e8dd3d82f4beb2954934cf70486e6116f290767eabe5d8cd93218f1ae6b149b",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/microphone/EBOOT.PBP",
+      "sha256": "a923e71e71c8e2f3f2fc715a23a911d3dca249ec8a1ace720978adabc0fe402c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/minifire.elf",
+      "sha256": "a8bb761fb0f82f5845dbb49b9b4fb51df1fd1a11074dbf3cecad50f510b3c61a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/minifire.pbp",
+      "sha256": "a8bb761fb0f82f5845dbb49b9b4fb51df1fd1a11074dbf3cecad50f510b3c61a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/morph.elf",
+      "sha256": "01da7d65b94952aa669493cf160563c25c12572352c93e5253e714be75c97341",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/morph.pbp",
+      "sha256": "b1480be5ac1b2f197e94586ee645ace31841657214fdb36fd7901b5ad6756f82",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/morphskin.elf",
+      "sha256": "e4ec2f851c8ed7a215f7d70a30e03e1fa4844ccf4bd8207294a3526ea77b94b6",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/morphskin.pbp",
+      "sha256": "8d1167ec1685664b1263cd39936a63cd3a1654894a0110cb7712737d0bc5166c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/mp3sample.elf",
+      "sha256": "598bb5c497302b8fb1a024aa4986866a6fbad351a907fd0a11ae274209e6d40c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/mscm.elf",
+      "sha256": "684f42f1fcc032cce4e62595ba760711f183c8a4c45bc50160c3e5cfd030c169",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/mstest.pbp",
+      "sha256": "71bd88d5ee5337dfbddfdc627013d5b9ef977e21d2738c425d855ddc437d8b2a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/mstick.pbp",
+      "sha256": "c10414bb44403c9370230a438c22a38a22048f73bbf77f12f04f43e2b49a59f7",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/mytest.elf",
+      "sha256": "bb57bb31cad02b813ead2c59d5792394d19aa312974e9f4a05ac6d37439e3275",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/mytest.pbp",
+      "sha256": "5ff9f4ba8e3a6bfcf8d527187227dfa54b3810a59d96ac19198270aa6fe814d9",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/01/EBOOT.PBP",
+      "sha256": "2fbef0f764f418746f73c7111f93121b0852c587e04d7f50ed24c9404812841b",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/02/EBOOT.PBP",
+      "sha256": "2fa1195555a414b7b39dc9d4336d508bde14603e62b6e2fd20fbe7d165e6c34a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/03/EBOOT.PBP",
+      "sha256": "1527c7ccb63ae5c3898a3630591e61bf483bf8fc3c489c21bec5be31cb899fb1",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/04/EBOOT.PBP",
+      "sha256": "8f2f8b16a1a29821d278eb5e203ecf1dca85302119b3649995875d47def3ddcd",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/05/EBOOT.PBP",
+      "sha256": "a925d97f1504b70a87603afd3ca3e1f66cc9c7718b9bc1b2b8007eb413edbac3",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/06/EBOOT.PBP",
+      "sha256": "42cac430dca570b6f4143e1218d2236cb42f5dafe9cb8eafd682fd8f82590382",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/07/EBOOT.PBP",
+      "sha256": "d27a2b8cd1e57811e65a921bebdcfb64bcf59677d4d5e50a48fd18cc124f17d5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/08/EBOOT.PBP",
+      "sha256": "598bacbbeeca7557850c91371cc57360105abcf37994449443dfaa88f45451b5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/09/EBOOT.PBP",
+      "sha256": "2e90136bd705617d6c268cbaab899adec54c0ceab5179082e96a4ac7acacd414",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/10/EBOOT.PBP",
+      "sha256": "4b982ab380ad49e4decf4bab9ff72b287c41d6aa3f829f3b380bdde66b96b4c9",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/vfpu_nehe01.pbp",
+      "sha256": "2fbef0f764f418746f73c7111f93121b0852c587e04d7f50ed24c9404812841b",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/vfpu_nehe02.pbp",
+      "sha256": "2fa1195555a414b7b39dc9d4336d508bde14603e62b6e2fd20fbe7d165e6c34a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/vfpu_nehe03.pbp",
+      "sha256": "1527c7ccb63ae5c3898a3630591e61bf483bf8fc3c489c21bec5be31cb899fb1",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/vfpu_nehe04.pbp",
+      "sha256": "8f2f8b16a1a29821d278eb5e203ecf1dca85302119b3649995875d47def3ddcd",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/vfpu_nehe05.pbp",
+      "sha256": "a925d97f1504b70a87603afd3ca3e1f66cc9c7718b9bc1b2b8007eb413edbac3",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/vfpu_nehe06.pbp",
+      "sha256": "42cac430dca570b6f4143e1218d2236cb42f5dafe9cb8eafd682fd8f82590382",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/vfpu_nehe07.pbp",
+      "sha256": "d27a2b8cd1e57811e65a921bebdcfb64bcf59677d4d5e50a48fd18cc124f17d5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/vfpu_nehe08.pbp",
+      "sha256": "598bacbbeeca7557850c91371cc57360105abcf37994449443dfaa88f45451b5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/vfpu_nehe09.pbp",
+      "sha256": "2e90136bd705617d6c268cbaab899adec54c0ceab5179082e96a4ac7acacd414",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehe/vfpu_nehe10.pbp",
+      "sha256": "4b982ab380ad49e4decf4bab9ff72b287c41d6aa3f829f3b380bdde66b96b4c9",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehetutorial02.pbp",
+      "sha256": "9ee21725ac4470155ff5167a967fc45b1bccb4b26203304be70e2d0b7dd9eb71",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehetutorial03.pbp",
+      "sha256": "6ebe3c18303ad889307a4075d5fc3fb246e5afab5ae6c73ef2e25eb34d041679",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehetutorial04.pbp",
+      "sha256": "3eab8b5c7d8121357033ff079f9e3966ab2137f79659c10b397195e1676cbaee",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehetutorial05.pbp",
+      "sha256": "bafd2828f87217e86f00fc9773dd9d9eb0b36550e3bddafd66a35a7fb1cd706a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehetutorial06.pbp",
+      "sha256": "d7196b42f1800e4894ac3ce97aa39a229f70d6eeea8978f0ec9dc2ee6dada517",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehetutorial07.pbp",
+      "sha256": "1a6d1d4c4185bba8b1aa57ff81353216332e587ff0cf1b90cd60ab0b9137b48c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehetutorial08.pbp",
+      "sha256": "973775487d9cfe1f6efb583ddfd6e122a38972699e0fe46548976903edb6c5d3",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehetutorial09.pbp",
+      "sha256": "b987780cbe56fb056987863bbd7f7f6b6aa3d5ee6ee4150a46228954b3e8dc6a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehetutorial10.elf",
+      "sha256": "99269a003a60aa9bfa86ab7b0548498b55a50fdb871f0aabcd12f1b54c730618",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/nehetutorial10.pbp",
+      "sha256": "5253c8cb416ea50c7cde3c178857b7045be9347031df2b98d7a28cd0fb2b705a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/net.pbp",
+      "sha256": "e0987fb99949a2a8daae6ca243959cb72f021e8806cfc258633aeadddd79cf79",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/netsample.elf",
+      "sha256": "9154ff9876c713b292e1ba2d8585b141818c0bde77d4471a420e191e62ec3206",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/ortho.pbp",
+      "sha256": "687235d987675b66418d85f7a9ee65002af10c9b962b60c603297e7d73ba5f8e",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/polyphonic.elf",
+      "sha256": "c8b33c1e9e89be9c4b82a946d7d8120cc0a4472793dd0b7f2fc924e6e569b963",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/power.pbp",
+      "sha256": "be6a6bc5cf8b732b333341fba38c39209cbfea85604cec3efce0283e83a6d42f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/powersample.elf",
+      "sha256": "b4208105d5402bb27d6a1d9cd6a733ffafc1f19f6f6924ea755568b1ae5dc5b4",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/pspctrl.PBP",
+      "sha256": "f14f6c6691e66d368a1a1333e06f457dc1815202dc8b3c311d5ccbaa368cf14f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/reflection.pbp",
+      "sha256": "fb039b5f86f09d82f0b2371ac9a3367a33c67bafb61a98a9d86b99c07350d0bb",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/regsample.elf",
+      "sha256": "d84af25be71a030866cbb5c036077d6af47a9edf0f7bdc59cdc083d24be6035c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/regsh.elf",
+      "sha256": "b2e4066f5cdf1adf3416e4b8c528058bb4cfa92264dde83a7fac39a251798f6a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/rendertarget.elf",
+      "sha256": "322b58b2fcf0d7193fdee9dadee7eb59242fe7f7ce15c8b0d5922e7f4ab6620f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/resolver.elf",
+      "sha256": "0dfeab629bb78590bf7a0d678892fa3a4537ea61562402f08ab5dd1bdb5a5e0e",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/rtctest.pbp",
+      "sha256": "ad3aae66b13ab393c34eb79c4733991a0ecf37b828a0538b7b325a7840950e37",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/sample.elf",
+      "sha256": "44744e4e9020323df83e0b27b58a34f4e0be509c84314765cc6a39f025bca3f2",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/save_decrypt.elf",
+      "sha256": "5e4c19cbf58814d1d4329e9976e926bf5a73379be7c7d223b1fb20f7907ea76c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/save_encrypt.elf",
+      "sha256": "c1271af38ca4eeeb174a4af305f308528c7fcc223551fdcbca38f497779863bb",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/savedata.elf",
+      "sha256": "800179a56dd5ca12be861b3f6749428ce76df71436e6da7ec69bc38750c0be5a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/shadowprojection.elf",
+      "sha256": "a7773e255afba0d08f286439b883cc57532a1bd9963a840ab2d15d34a0bbafd5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/signals.elf",
+      "sha256": "1ffe5c9c379cecd70af8137873f72f7104298d96238f55d44dd2c8f3b99cb034",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/skinning.pbp",
+      "sha256": "fac74263214e005a2587e832674612c6480bac74d7270e808e69f85dcae8ba62",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/speed.elf",
+      "sha256": "8cc8d0362969457240f95043fd3366389b2c7f6b8ba2319b3dd492d5028296f3",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/spharm.elf",
+      "sha256": "f43a75c283186f2c6447c0f39a306b0111d8196c626b8dc09ea9e7696b0f5cd9",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/splinesurface.elf",
+      "sha256": "63bb3b813e19c5e4b20eca1f9cd457bf07aea5b9e9302d1f017773a33bf406c7",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/splinesurface.pbp",
+      "sha256": "123f62eddd834cc348339aead416fbd345b59aaa334e2fa47ea90df3e6667e29",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/sprite.pbp",
+      "sha256": "e5c45874414b79a34690af7622ec3b3e198e82b83e95a6e83e6af0dca6176e98",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/sysevent.elf",
+      "sha256": "62c9de7941744014ed0ed81ae7b7283eff3871f03a9a03d6a86cfe1c0cad8e30",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/systimer.elf",
+      "sha256": "793e4cab952ab0c9729467fe5c23508d0b17ae1f2765213b80b4cd67d4dc0232",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/text.elf",
+      "sha256": "265bdeccdd262edb9963da25b1c7077545cf482c385120fe89354e141d5b9cdc",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/text.pbp",
+      "sha256": "bd3fa77dfce1d7d1adbebe07dcf01b214e90a67733de4bedc0b7303abe8d32b4",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/threadstatus.elf",
+      "sha256": "019f94353615e5d4b94e28748a0296be840ff65deb57c658b18f61b6c1a264bc",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/threadstatus.pbp",
+      "sha256": "85e99758ecff10d5a5521800cf36bf2a9551b7ff728c9556e4cc7fc747eb139c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/timing.elf",
+      "sha256": "b4bdd7f09ef55996ab5af3f398543db805305f7d198f0534a5f9bdbfe31a338c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/usbstorage.elf",
+      "sha256": "607a49199e5c81d93b2830b76e63ce2fca54426e1d9f08f088294c08e395765e",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/vertex.pbp",
+      "sha256": "00142f205c97c7c2291d8cd6a378dae36453f64316ba35bc3ccfadca7f5b9c21",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/vfputest.pbp",
+      "sha256": "cb50533f2e323839072f4a323538408c1308ad71714b823f67c5808e125a718e",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/wlansample.elf",
+      "sha256": "ea77de1b66dbb7c012435e03fe7fbcf7caa9778a951f40bf4051f89499b7ae6a",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/wlanscan.elf",
+      "sha256": "2c82850b9ed7d20ac3c0252c549c6165d2f574c7e4447fe6433d921238e0c183",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos/zbufferfog.elf",
+      "sha256": "d44788af8766ac4999fc7e956389e53df3c60802af01353f90698fb1077c190d",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/demos_ex/sdl/main.elf",
+      "sha256": "f94b6f7256cdd4855bbaf1a73a1d3cfb4ac2fcf34359a5a450838b09ebaf242d",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/input/cube.cso",
+      "sha256": "c61a33afc7e39e1c499db676d48dfadebee79561f296b7f2f883f2ad31af61e6",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/input/iotest.iso",
+      "sha256": "0426a8e9b6953e3072e297e5b8c7d0b7b78bf84085131c13e9d6bcdc84656e8e",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/input/test.cso",
+      "sha256": "37e490fc4f183c2415d4dfef097526be3afc1fd4110568252eab92fc48dd73e4",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/tests/ccc/jis2ucs.bin",
+      "sha256": "d1c0f65ac91bc52cb58dcba7d5d7b21452301b18106ecb2e10f8c26e88f3bdfb",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/tests/ccc/ucs2jis.bin",
+      "sha256": "349e34b8841c6429a4c973c43545ac32496a50cf08a5ad5fd03b3cd27c1e11b0",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/tests/io/directory/folder/largefile.bin",
+      "sha256": "365ec0dd03de24d95d93a5aacb87eaeb5b78e17868455f1d129b78f48d892d80",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/tests/umd/raw_access/raw_access.iso",
+      "sha256": "6300fa25e16d3930f7e1e31995a4417013bf066ba2ebbc2342b1cfbd3bfaa5b5",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/pspautotests/utils/win32/php5ts.dll",
+      "sha256": "81ed95b95c1b9d7f2ae3f1aaf2c684e4b06f519230d4423e48ab142b2be1dd20",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/source_assets/ziptest.zip",
+      "sha256": "87c513f202190ebe66fe583970f5f9f20adb2c3d448d6a66d2446efa67e9d436",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    }
+  ]
+}

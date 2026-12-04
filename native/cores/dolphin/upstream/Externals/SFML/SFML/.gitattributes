@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+extlibs/**/* -text -eol linguist-vendored
+
+*.png -text -eol
+*.jpg -text -eol
+*.wav -text -eol
+*.ogg -text -eol
+*.flac -text -eol
+*.ttf -text -eol
+*.icns -text -eol
+*.rtf -text -eol
+
+# RetrOS: preserve the inventoried source bytes on every checkout.
+* -text -eol -filter -ident -working-tree-encoding

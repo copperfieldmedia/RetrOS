@@ -1,0 +1,7 @@
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+*zip -text -diff
+
+
+# RetrOS: preserve the inventoried source bytes on every checkout.
+* -text -eol -filter -ident -working-tree-encoding

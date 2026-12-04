@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "melonds-ds",
+  "version": "1.4.0+f394adb",
+  "commit": "f394adbacb5722ee97c1b37c8064da9a25818310",
+  "upstream": "https://github.com/JesseTG/melonds-ds",
+  "license": "GPL-3.0-or-later",
+  "sourceArchive": {
+    "method": "git archive --format=tar f394adbacb5722ee97c1b37c8064da9a25818310",
+    "sha256": "c554f8a413c49370e18d3ae3a05b6a779cbac176478039efcac309f2acacceab"
+  },
+  "submodules": [
+    {
+      "path": "dependencies/melonds",
+      "commit": "16f127dbb587a73371827ce79689c5d237c4b59b",
+      "upstream": "https://github.com/JesseTG/melonDS",
+      "archiveSha256": "e3156c4a6ca572084a99191952eda6c115ca35006f321a3140318ea33fa09d5d"
+    },
+    {
+      "path": "dependencies/libretro-common",
+      "commit": "fa8a1b572a444fcb552007019f8caf68281108aa",
+      "upstream": "https://github.com/libretro/libretro-common",
+      "archiveSha256": "120414683d0e5fca55581d040f82031bd51a2e5d5b9711353606c9290daa328f"
+    },
+    {
+      "path": "dependencies/embed-binaries",
+      "commit": "078b62beba97e8192c99bfb16d5e17220cfc7598",
+      "upstream": "https://github.com/andoalon/embed-binaries",
+      "archiveSha256": "1d1e4f71b1cca9dd833987b4eb4d1b68c23a7c5fec3f3b7408ad643805d2a840"
+    },
+    {
+      "path": "dependencies/glm",
+      "commit": "6f14f4792a0cde5d0cf2c910506724d61cb95834",
+      "upstream": "https://github.com/g-truc/glm",
+      "archiveSha256": "57b4b514312f88a519392a89d91f0f26ee0efc2ddbaf3da1c90dedaf527bde1e"
+    },
+    {
+      "path": "dependencies/libslirp",
+      "commit": "e61dbd459c8c06607b3a84694489427e8ec60f17",
+      "upstream": "https://github.com/JesseTG/libslirp-mirror",
+      "archiveSha256": "b0adf661fb69162c57ce96d7dfd1c2db588522f92377b4b175d247695f52e53a"
+    },
+    {
+      "path": "dependencies/pntr",
+      "commit": "a47fe167703b0ac3bfad00785b20b0dce6712509",
+      "upstream": "https://github.com/robloach/pntr",
+      "archiveSha256": "171228667c5db9302080ec1a6c78c3164b3820aa8236bf3e349152a38f174203"
+    },
+    {
+      "path": "dependencies/fmt",
+      "commit": "1be298e1bd68957e4cd352e1f676f00e07dcfb57",
+      "upstream": "https://github.com/fmtlib/fmt",
+      "archiveSha256": "8d7d4beffc0e36e85307a214a385109d3571f1bc4977c2bb9b556a6a87e4473f"
+    },
+    {
+      "path": "dependencies/yamc",
+      "commit": "4e015a7e8eb0d61c34e6928676c8c78881a72d73",
+      "upstream": "https://github.com/yohhoy/yamc",
+      "archiveSha256": "789d73c14333797c1c86272d1313645f2212bdcb9ddfe6167020898ed1ae1668"
+    },
+    {
+      "path": "dependencies/span-lite",
+      "commit": "f63fe2974943b5f555b928b10d910e457fbb93d4",
+      "upstream": "https://github.com/martinmoene/span-lite",
+      "archiveSha256": "97b34526b88dd629f6a83106b147d8899f3639b33013515d0b6ce99d0f889188"
+    },
+    {
+      "path": "dependencies/date",
+      "commit": "179a6b921ccd6179b5b04dce812a89f71a51b4df",
+      "upstream": "https://github.com/HowardHinnant/date",
+      "archiveSha256": "e2a7052757ff4854b21de4f7409c19069ea1996410f820c7e7c4c7f374d07d8b"
+    },
+    {
+      "path": "dependencies/zlib",
+      "commit": "da607da739fa6047df13e66a2af6b8bec7c2a498",
+      "upstream": "https://github.com/madler/zlib",
+      "archiveSha256": "efba8685c5a26698b62bba31c803d91c774e183f8238297f0a001d72b357e370"
+    }
+  ],
+  "sourceModifications": [
+    "Materialize internal source symlinks for Windows builds.",
+    "Vendor every FetchContent dependency at its resolved commit and use local source paths only.",
+    "Pin generated core revision to the archived commit.",
+    "Set the Android library/SONAME to libretros_nds.so.",
+    "Append checkout-preservation attributes to nested .gitattributes; emulator source bytes are not normalized or filtered."
+  ],
+  "buildAdapter": "Source-built ARM64 libretro target with static libc++, 16 KiB ELF alignment",
+  "auditedDate": "2026-11-26",
+  "testedDevices": [],
+  "omittedUnusedBinaries": [
+    {
+      "path": "upstream/dependencies/date/test/tz_test/tzdata2015e.txt.zip",
+      "sha256": "0d47cd1606c8adfad212c5a8d537c3e33e9537b509c02213bf3be3e5273f6520",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/dependencies/date/test/tz_test/tzdata2015f.txt.zip",
+      "sha256": "dacb1780d73fe42344365e3a611dd3faa6c90266bb7b4921ae1ad34019ff5819",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/dependencies/date/test/tz_test/tzdata2016c.txt.zip",
+      "sha256": "6d5ec8f45f565320de256906220d1c2565c07c81642cf3f875c7aabd80a6fb9c",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/dependencies/date/test/tz_test/tzdata2016d.txt.zip",
+      "sha256": "1112fc1e9d7f79f96a4b603b5009e6fb13f9fdd519899b9d1ca358fc889ad885",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/dependencies/date/test/tz_test/tzdata2016e.txt.zip",
+      "sha256": "3b0d58ce90e7be26a0119bffef113a6aa745606db2e2e83bb768e88a211ca230",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/dependencies/date/test/tz_test/tzdata2016f.txt.zip",
+      "sha256": "97dd3ece07704ce1f248e605957f3f134924724b7a5449725cdfc035efb6a56f",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    },
+    {
+      "path": "upstream/dependencies/fmt/support/llvm-snapshot.gpg.key",
+      "sha256": "0f7accc4fab3f348b03099116c1b299910e344a16368b3b450a93d9db49aa2d8",
+      "reason": "Unused upstream sample/test binary, desktop helper, certificate fixture or archive; not part of the embedded Android build."
+    }
+  ]
+}

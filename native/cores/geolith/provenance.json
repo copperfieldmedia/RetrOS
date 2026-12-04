@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "geolith",
+  "commit": "f91bfdee1e821c4078cea68187f72d7ee0f59d1b",
+  "upstream": "https://github.com/libretro/geolith-libretro",
+  "license": "BSD-3-Clause",
+  "auditedDate": "2026-11-26",
+  "sourcePolicy": "Pinned Git source with per-file SHA-256 inventory; no binaries downloaded.",
+  "build": "Android NDK r28c, ARM64, API 26, 16 KiB ELF alignment; see scripts/build-expanded-cores.py or CMakeLists.txt.",
+  "version": "0.5.0+f91bfde.retros1",
+  "sourceArchive": {
+    "method": "git archive --format=tar f91bfdee1e821c4078cea68187f72d7ee0f59d1b",
+    "sha256": "bcd19ff56c544b9e1a7c42f351948c5841b5cb4f68b1de04dafb2cd3c9600c62"
+  },
+  "submodules": [],
+  "patches": [
+    "retros.patch"
+  ]
+}

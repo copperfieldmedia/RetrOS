@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "blastem",
+  "version": "1.0.1-pre-ec73825",
+  "commit": "ec73825ece2a134beb7825a5fd6fd21a398ff12e",
+  "upstream": "https://github.com/libretro/blastem",
+  "license": "GPL-3.0-or-later AND BSD-3-Clause AND MIT AND MIT-0 AND Zlib AND LicenseRef-Public-Domain",
+  "sourceArchive": {
+    "url": "https://codeload.github.com/libretro/blastem/zip/ec73825ece2a134beb7825a5fd6fd21a398ff12e",
+    "sha256": "919f695eb4a8fba23690a70561d9e7c7fe325d764c0f5bb10c527a031e4ffac5"
+  },
+  "sourceModifications": [
+    {
+      "input": "upstream/system.c",
+      "output": "generated/system.c",
+      "reason": "Remove LaserActive allocator and include; reject this unadvertised system. Its separately derived OSD font has no sufficient redistribution grant in the source archive and is excluded entirely.",
+      "implementation": "generate.py",
+      "modifiedBy": "RetrOS contributors",
+      "modifiedDate": "2026-11-20"
+    }
+  ],
+  "excludedComponents": [
+    "LaserActive implementation and OSD font",
+    "SDL/OpenGL frontends",
+    "Nuklear",
+    "GLEW",
+    "image/artwork files",
+    "proprietary firmware"
+  ],
+  "advertisedSystems": [
+    "megadrive"
+  ],
+  "cpuBackend": "Upstream Python DSL generated portable C: m68k(call), z80(call), sh2(call); NEW_CORE and NEW_Z80 enabled on both ABIs. Z80 call dispatch is upstream-supported (WebAssembly uses it), chosen to avoid pathological computed-goto compile cost under NDK Clang19.",
+  "runtimeDependencies": [
+    "Android libc",
+    "Android libm",
+    "Android libdl"
+  ],
+  "auditedDate": "2026-11-20",
+  "testedDevices": []
+}

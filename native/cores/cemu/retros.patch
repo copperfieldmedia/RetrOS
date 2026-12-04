@@ -1,0 +1,372 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1a27a4e..f464fe1 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -14,12 +14,17 @@ set(EMULATOR_VERSION_PATCH "0" CACHE STRING "")
+ 
+ set(THREADS_PREFER_PTHREAD_FLAG true) # needs to be set before vcpkg
+ 
++if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/GIT-COMMIT")
++	file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/GIT-COMMIT" GIT_HASH LIMIT_COUNT 1)
++	string(SUBSTRING "${GIT_HASH}" 0 7 GIT_HASH)
++else()
+ execute_process(
+ 		COMMAND git log --format=%h -1
+ 		WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}
+ 		OUTPUT_VARIABLE GIT_HASH
+ 		OUTPUT_STRIP_TRAILING_WHITESPACE
+ )
++endif()
+ add_definitions(-DEMULATOR_HASH=${GIT_HASH})
+ 
+ # webOS is a Linux by CMAKE_SYSTEM_NAME with a buildroot as bare as Android's:
+diff --git a/src/Cafe/HW/Espresso/PPCTimer.cpp b/src/Cafe/HW/Espresso/PPCTimer.cpp
+index 257973a..2927096 100644
+--- a/src/Cafe/HW/Espresso/PPCTimer.cpp
++++ b/src/Cafe/HW/Espresso/PPCTimer.cpp
+@@ -77,6 +77,16 @@ int PPCTimer_initThread()
+ 
+ void PPCTimer_init()
+ {
++	#if defined(__aarch64__) && defined(__ANDROID__)
++	// CNTVCT and CNTFRQ are the architected counter and its fixed frequency.
++	// Use the same clock that __rdtsc() reads instead of calibrating for 3 s.
++	asm volatile("mrs %0, cntfrq_el0" : "=r" (_rdtscFrequency));
++	if (_rdtscFrequency != 0)
++	{
++		_rdtscLastMeasure = __rdtsc();
++		return;
++	}
++#endif
+ 	std::thread t(PPCTimer_initThread);
+ 	t.detach();
+ 	_rdtscLastMeasure = __rdtsc();
+@@ -150,7 +160,16 @@ uint64 PPCTimer_getFromRDTSC()
+ 	#endif
+ 
+ 	uint64 remainder;
+-	uint64 elapsedTick = _udiv128(_rdtscAcc.high, _rdtscAcc.low, _rdtscFrequency, &remainder);
++	uint64 elapsedTick;
++	if (_rdtscAcc.high == 0)
++	{
++		// Normal scheduler polls fit in one word. Keep the full-width operation
++		// for elapsed intervals large enough to overflow the 64-bit product.
++		elapsedTick = _rdtscAcc.low / _rdtscFrequency;
++		remainder = _rdtscAcc.low % _rdtscFrequency;
++	}
++	else
++		elapsedTick = _udiv128(_rdtscAcc.high, _rdtscAcc.low, _rdtscFrequency, &remainder);
+ 
+ 	_rdtscAcc.low = remainder;
+ 	_rdtscAcc.high = 0;
+diff --git a/src/Cafe/HW/Espresso/Recompiler/BackendAArch64/BackendAArch64.cpp b/src/Cafe/HW/Espresso/Recompiler/BackendAArch64/BackendAArch64.cpp
+index 3c676d2..ec28a34 100644
+--- a/src/Cafe/HW/Espresso/Recompiler/BackendAArch64/BackendAArch64.cpp
++++ b/src/Cafe/HW/Espresso/Recompiler/BackendAArch64/BackendAArch64.cpp
+@@ -1236,13 +1236,16 @@ bool AArch64GenContext_t::fpr_store(IMLInstruction* imlInstruction, bool indexed
+ 		else
+ 		{
+ 			// stfs truncates instead of rounding, so build the result directly
+-			Label denormal;
++			Label normal, denormal;
+ 			Label done;
+ 			fmov(TEMP_GPR2.XReg, dataDReg);
+ 			ubfx(TEMP_GPR1.XReg, TEMP_GPR2.XReg, 52, 11);
+ 			sub(TEMP_GPR1.WReg, TEMP_GPR1.WReg, 874);
+ 			cmp(TEMP_GPR1.WReg, 23);
+-			blo(denormal);
++			// A large guest function can place cold code beyond the 1 MiB conditional branch range.
++			bhs(normal);
++			b(denormal);
++			L(normal);
+ 			lsr(TEMP_GPR1.XReg, TEMP_GPR2.XReg, 62);
+ 			ubfx(TEMP_GPR2.XReg, TEMP_GPR2.XReg, 29, 30);
+ 			orr(TEMP_GPR2.WReg, TEMP_GPR2.WReg, TEMP_GPR1.WReg, ShMod::LSL, 30);
+@@ -1489,7 +1492,7 @@ void AArch64GenContext_t::call_imm(IMLInstruction* imlInstruction)
+ 	ldr(x30, AdrPostImm(sp, 16));
+ }
+ 
+-bool PPCRecompiler_generateAArch64Code(struct PPCRecFunction_t* PPCRecFunction, struct ppcImlGenContext_t* ppcImlGenContext)
++bool PPCRecompiler_generateAArch64Code(struct PPCRecFunction_t* PPCRecFunction, struct ppcImlGenContext_t* ppcImlGenContext) try
+ {
+ 	AArch64Allocator allocator;
+ 	AArch64GenContext_t aarch64GenContext{&allocator};
+@@ -1678,6 +1681,12 @@ bool PPCRecompiler_generateAArch64Code(struct PPCRecFunction_t* PPCRecFunction,
+ 	return true;
+ }
+ 
++catch (const Xbyak_aarch64::Error& error)
++{
++	// The dispatcher already interprets guest blocks the compiler cannot encode.
++	cemuLog_log(LogType::Recompiler, "ARM64 block left to interpreter: {}", error.what());
++	return false;
++}
+ void PPCRecompiler_cleanupAArch64Code(void* code, size_t size)
+ {
+ 	AArch64Allocator allocator;
+diff --git a/src/Cafe/HW/Espresso/Recompiler/PPCRecompiler.cpp b/src/Cafe/HW/Espresso/Recompiler/PPCRecompiler.cpp
+index a61cf44..7c64c4e 100644
+--- a/src/Cafe/HW/Espresso/Recompiler/PPCRecompiler.cpp
++++ b/src/Cafe/HW/Espresso/Recompiler/PPCRecompiler.cpp
+@@ -259,6 +259,7 @@ PPCRecFunction_t* PPCRecompiler_recompileFunction(PPCFunctionBoundaryTracker::PP
+ 	bool aarch64GenerationSuccess = PPCRecompiler_generateAArch64Code(ppcRecFunc, &ppcImlGenContext);
+ 	if (aarch64GenerationSuccess == false)
+ 	{
++		delete ppcRecFunc;
+ 		return nullptr;
+ 	}
+ #endif
+diff --git a/src/Cafe/HW/Latte/Core/LatteAsyncCommands.cpp b/src/Cafe/HW/Latte/Core/LatteAsyncCommands.cpp
+index 12873b0..fc04be3 100644
+--- a/src/Cafe/HW/Latte/Core/LatteAsyncCommands.cpp
++++ b/src/Cafe/HW/Latte/Core/LatteAsyncCommands.cpp
+@@ -51,6 +51,9 @@ typedef struct
+ #define ASYNC_CMD_TEXTURE_COPY					3
+ 
+ std::queue<LatteAsyncCommand_t> LatteAsyncCommandQueue;
++// Publish completion only after the GPU has actually executed the command.
++// Reading std::queue::empty() without the writer's lock races its pop operation.
++static std::atomic<unsigned> pendingCommands{0};
+ 
+ void LatteAsyncCommands_queueForceTextureReadback(MPTR physAddr, MPTR mipAddr, uint32 swizzle, sint32 format, sint32 width, sint32 height, sint32 depth, uint32 pitch, uint32 slice, sint32 dim, Latte::E_HWTILEMODE tilemode, sint32 aa, sint32 level)
+ {
+@@ -73,6 +76,7 @@ void LatteAsyncCommands_queueForceTextureReadback(MPTR physAddr, MPTR mipAddr, u
+ 	asyncCommand.forceTextureReadback.level = level;
+ 	swl_gpuAsyncCommands.LockWrite();
+ 	LatteAsyncCommandQueue.push(asyncCommand);
++	pendingCommands.fetch_add(1, std::memory_order_release);
+ 	swl_gpuAsyncCommands.UnlockWrite();
+ }
+ 
+@@ -88,6 +92,7 @@ void LatteAsyncCommands_queueDeleteShader(uint64 shaderBaseHash, uint64 shaderAu
+ 
+ 	swl_gpuAsyncCommands.LockWrite();
+ 	LatteAsyncCommandQueue.push(asyncCommand);
++	pendingCommands.fetch_add(1, std::memory_order_release);
+ 	swl_gpuAsyncCommands.UnlockWrite();
+ }
+ 
+@@ -102,15 +107,14 @@ void LatteAsyncCommand_queueTextureCopy(const LatteSurfaceCopyParam& src, const
+ 
+ 	swl_gpuAsyncCommands.LockWrite();
+ 	LatteAsyncCommandQueue.push(asyncCommand);
++	pendingCommands.fetch_add(1, std::memory_order_release);
+ 	swl_gpuAsyncCommands.UnlockWrite();
+ }
+ 
+ void LatteAsyncCommands_waitUntilAllProcessed()
+ {
+-	while (LatteAsyncCommandQueue.empty() == false)
+-	{
+-		_mm_pause();
+-	}
++	while (pendingCommands.load(std::memory_order_acquire) != 0)
++		std::this_thread::yield();
+ }
+ 
+ /*
+@@ -121,7 +125,7 @@ void LatteAsyncCommands_checkAndExecute()
+ 	// quick check if queue is empty (requires no lock)
+ 	if (Latte_GetStopSignal())
+ 		LatteThread_Exit();
+-	if (LatteAsyncCommandQueue.empty())
++	if (pendingCommands.load(std::memory_order_acquire) == 0)
+ 		return;
+ 	swl_gpuAsyncCommands.LockWrite();
+ 	while (LatteAsyncCommandQueue.empty() == false)
+@@ -160,6 +164,7 @@ void LatteAsyncCommands_checkAndExecute()
+ 		}
+ 		swl_gpuAsyncCommands.LockWrite();
+ 		LatteAsyncCommandQueue.pop();
++		pendingCommands.fetch_sub(1, std::memory_order_release);
+ 	}
+ 	swl_gpuAsyncCommands.UnlockWrite();
+ }
+diff --git a/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompilerEmitGLSL.cpp b/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompilerEmitGLSL.cpp
+index f778ede..ba3b82c 100644
+--- a/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompilerEmitGLSL.cpp
++++ b/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompilerEmitGLSL.cpp
+@@ -3787,10 +3787,16 @@ void LatteDecompiler_emitGLSLHelperFunctions(LatteDecompilerShaderContext* shade
+ 
+ 		// for "min" it used to be: float mul_nonIEEE(float a, float b){ return min(a*b,min(abs(a)*3.40282347E+38F,abs(b)*3.40282347E+38F)); }
+ 
++#ifdef __ANDROID__
++		// Both signed zeros suppress a NaN or infinity in the other operand on
++		// Latte. A mask preserves that rule without divergent mobile shader branches.
++		fCStr_shaderSource->add("float mul_nonIEEE(float a,float b){ uint keep=uint(a!=0.0)&uint(b!=0.0); return uintBitsToFloat(floatBitsToUint(a*b)&(0u-keep)); }" _CRLF);
++#else
+ 		if( LatteGPUState.glVendor == GLVENDOR_NVIDIA && !ActiveSettings::DumpShadersEnabled())
+ 			fCStr_shaderSource->add("float mul_nonIEEE(float a, float b){return mix(0.0, a*b, (a != 0.0) && (b != 0.0));}" _CRLF); // compiles faster on Nvidia and also results in lower RAM usage (OpenGL)
+ 		else
+ 			fCStr_shaderSource->add("float mul_nonIEEE(float a, float b){ if( a == 0.0 || b == 0.0 ) return 0.0; return a*b; }" _CRLF);
++#endif
+ 
+ 		// DXKV-like: fCStr_shaderSource->add("float mul_nonIEEE(float a, float b){ return (b==0.0 ? 0.0 : a) * (a==0.0 ? 0.0 : b); }" _CRLF);
+ 	}
+diff --git a/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompilerEmitGLSLHeader.hpp b/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompilerEmitGLSLHeader.hpp
+index 11a1c6e..9cfe59f 100644
+--- a/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompilerEmitGLSLHeader.hpp
++++ b/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompilerEmitGLSLHeader.hpp
+@@ -308,9 +308,7 @@ namespace LatteDecompiler
+ 		if (decompilerContext->options->spirvInstrinsics.hasRoundingModeRTEFloat32)
+ 		{
+ 			src->add("#extension GL_EXT_spirv_intrinsics: enable" _CRLF);
+-			src->add("spirv_execution_mode(capabilities = [4467], extensions = [\"SPV_KHR_float_controls\"], 4462, 16);" _CRLF);
+ 			src->add("spirv_execution_mode(capabilities = [4467], extensions = [\"SPV_KHR_float_controls\"], 4462, 32);" _CRLF);
+-			src->add("spirv_execution_mode(capabilities = [4467], extensions = [\"SPV_KHR_float_controls\"], 4462, 64);" _CRLF);
+ 		}
+ 		src->add("#else" _CRLF);
+ 		// OpenGL defines
+@@ -414,20 +412,26 @@ namespace LatteDecompiler
+ 			src->addFmt(" vec4 passParameterSem{};" _CRLF, psInputTable->import[psInputIndex].semanticId);
+ 		}
+ #ifdef __ANDROID__
+-		// Every output location written, the unused ones with zero, as the
+-		// Android ports of Cemu do: Qualcomm's driver fails to create a pipeline
+-		// whose vertex shader leaves a location unwritten - a streamout-only
+-		// vertex shader leaves them all - with VK_ERROR_UNKNOWN (#29)
+-		for (uint32 i = 0; i < 32; i++)
++		// Complete the interface actually consumed by the fragment stage. Filling all
++		// 32 vec4 slots exceeds maxVertexOutputComponents once gl_Position is counted.
++		// Keep one output for streamout-only shaders on Qualcomm's Android driver.
++		const auto inputs = std::clamp<sint32>(psInputTable->count, 1, activePassParams.size());
++		for (sint32 i = 0; i < inputs; ++i)
+ 		{
+-			if (!activePassParams[i])
+-				src->addFmt("layout(location = {0}) out vec4 dummyPassParameterSem{0};" _CRLF, i);
++			if (activePassParams[i])
++				continue;
++			src->addFmt("layout(location = {}) ", i);
++			if (i < psInputTable->count && psInputTable->import[i].isFlat)
++				src->add("flat ");
++			if (i < psInputTable->count && psInputTable->import[i].isNoPerspective)
++				src->add("noperspective ");
++			src->addFmt("out vec4 dummyPassParameterSem{};" _CRLF, i);
+ 		}
+ 		src->add("void dummyPassParamInit() {" _CRLF);
+-		for (uint32 i = 0; i < 32; i++)
++		for (sint32 i = 0; i < inputs; ++i)
+ 		{
+ 			if (!activePassParams[i])
+-				src->addFmt("dummyPassParameterSem{} = vec4(0.0, 0.0, 0.0, 0.0);" _CRLF, i);
++				src->addFmt("dummyPassParameterSem{} = vec4(0.0);" _CRLF, i);
+ 		}
+ 		src->add("}" _CRLF);
+ #endif
+diff --git a/src/Cafe/HW/Latte/Renderer/RendererShader.cpp b/src/Cafe/HW/Latte/Renderer/RendererShader.cpp
+index dde856b..339ab13 100644
+--- a/src/Cafe/HW/Latte/Renderer/RendererShader.cpp
++++ b/src/Cafe/HW/Latte/Renderer/RendererShader.cpp
+@@ -16,9 +16,8 @@ uint32 RendererShader::GeneratePrecompiledCacheId()
+ 	v += (EMULATOR_VERSION_MINOR * 10000u);
+ 	v += (EMULATOR_VERSION_PATCH * 100u);
+ #ifdef __ANDROID__
+-	// Android's vertex shaders write every output location (the dummy pass
+-	// parameters, #29), so SPIR-V cached without them must not be taken
+-	v += 29u;
++	// Bump when Android shader generation changes to discard stale SPIR-V.
++	v += 31u;
+ #endif
+ 
+ 	// settings that can influence shaders
+diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.cpp b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.cpp
+index b7dc500..abfd706 100644
+--- a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.cpp
++++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.cpp
+@@ -10,6 +10,29 @@
+ #define VULKAN_API_CPU_BENCHMARK 0	// if 1, Cemu will log the CPU time spent per Vulkan API function
+ 
+ bool g_vulkan_available = false;
++#ifdef ENABLE_LIBRETRO
++// All handles belong to the frontend's negotiated Vulkan instance. A driver
++// selected by the frontend can have different dispatch tables from Android's.
++bool InitializeFrontendVulkan(PFN_vkGetInstanceProcAddr getProc, VkInstance instance)
++{
++	if (!getProc || !instance)
++		return false;
++	vkGetInstanceProcAddr = getProc;
++	vkCreateInstance = reinterpret_cast<PFN_vkCreateInstance>(getProc(VK_NULL_HANDLE, "vkCreateInstance"));
++	vkEnumerateInstanceExtensionProperties = reinterpret_cast<PFN_vkEnumerateInstanceExtensionProperties>(getProc(VK_NULL_HANDLE, "vkEnumerateInstanceExtensionProperties"));
++	vkEnumerateInstanceVersion = reinterpret_cast<PFN_vkEnumerateInstanceVersion>(getProc(VK_NULL_HANDLE, "vkEnumerateInstanceVersion"));
++	vkGetDeviceProcAddr = reinterpret_cast<PFN_vkGetDeviceProcAddr>(getProc(instance, "vkGetDeviceProcAddr"));
++	vkEnumerateDeviceExtensionProperties = reinterpret_cast<PFN_vkEnumerateDeviceExtensionProperties>(
++		getProc(instance, "vkEnumerateDeviceExtensionProperties"));
++	if (!vkGetDeviceProcAddr || !vkEnumerateDeviceExtensionProperties)
++		return false;
++	#define VKFUNC_INSTANCE_INIT
++	#include "Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h"
++	g_vulkan_available = vkCreateDevice && vkEnumeratePhysicalDevices && vkGetPhysicalDeviceFeatures2;
++	return g_vulkan_available;
++}
++#endif
++
+ 
+ #if VULKAN_API_CPU_BENCHMARK != 0
+ uint64 s_vulkanBenchmarkLastResultsTime = 0;
+diff --git a/src/Common/CafeStaticVar.cpp b/src/Common/CafeStaticVar.cpp
+index 22bb124..7e0d637 100644
+--- a/src/Common/CafeStaticVar.cpp
++++ b/src/Common/CafeStaticVar.cpp
+@@ -13,6 +13,11 @@ namespace
+ 
+ 	std::unique_ptr<VHeap> s_iosuStaticDataHeap{};
+ 	std::set<CafeStaticData*> s_iosuStaticDataBlocks;
++	// Other translation units unregister their static variables during dlclose.
++	// Bionic destroys std::mutex; this lock must outlive every registration.
++#ifdef __ANDROID__
++	[[clang::no_destroy]]
++#endif
+ 	std::mutex s_cafeStaticDataMutex;
+ }
+ 
+@@ -114,7 +119,10 @@ void CafeStaticData::Deallocate()
+ CafeStaticData::~CafeStaticData()
+ {
+ 	std::unique_lock _l(s_cafeStaticDataMutex);
++	if (!m_vars)
++		return;
+ 	for (auto& it : *m_vars)
+ 		it->m_owner = nullptr;
+ 	delete m_vars;
+-}
+\ No newline at end of file
++	m_vars = nullptr;
++}
+diff --git a/src/libretro/CemuLibretro.cpp b/src/libretro/CemuLibretro.cpp
+index 4e6853a..15f4619 100644
+--- a/src/libretro/CemuLibretro.cpp
++++ b/src/libretro/CemuLibretro.cpp
+@@ -57,6 +57,7 @@
+ #include "Cafe/HW/Latte/Renderer/Vulkan/RendererShaderVk.h"
+ #include "Cafe/HW/Latte/Renderer/Vulkan/VulkanPipelineCompiler.h"
+ #include "Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h"
++extern bool InitializeFrontendVulkan(PFN_vkGetInstanceProcAddr, VkInstance);
+ #include "libretro_vulkan.h"
+ #endif
+ 
+@@ -1089,9 +1090,7 @@ static bool libretro_vk_create_device(
+ 	libretro_log(RETRO_LOG_INFO, "Vulkan create_device called (gpu=%p, surface=%p)\n", gpu, surface);
+ 
+ 	// Load instance functions
+-	if (!InitializeGlobalVulkan())
+-		return false;
+-	if (!InitializeInstanceVulkan(instance))
++	if (!InitializeFrontendVulkan(get_instance_proc_addr, instance))
+ 		return false;
+ 
+ 	// Find suitable physical device if not provided
+@@ -7926,6 +7925,14 @@ RETRO_API void retro_run()
+ 	// Vulkan: present via HW render interface
+ 	if (s_graphics_api == SelectedGraphicsAPI::Vulkan)
+ 	{
++		if (profTimedOut)
++		{
++			// Reuse the displayed buffer when the guest missed this refresh.
++			// Re-blitting it competes with the GPU that's still drawing the next frame.
++			video_cb(nullptr, libretro_out_width(), libretro_out_height(), 0);
++			libretro_finish_run(profStart, profWaited, true);
++			return;
++		}
+ 		if (s_vk_interface)
+ 		{
+ 			// RetroArch rebuilds its video driver behind the core's back (a

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "cps2",
+  "version": "0.174-retros1",
+  "commit": "ae07c2f88ff2482ba9f50ffc8c9e7e6fbfe97d0a",
+  "upstream": "https://github.com/libretro/mame2016-libretro",
+  "license": "GPL-2.0-or-later",
+  "sourceArchive": {
+    "method": "git archive --format=tar ae07c2f88ff2482ba9f50ffc8c9e7e6fbfe97d0a",
+    "sha256": "0a8aec0d305d0cf6687736522149cd4b39c51f16626182aff0d8e49e6f29e625"
+  },
+  "patches": [
+    "retros.patch"
+  ],
+  "build": "ARM64 NDK r28c. The source-only CMake target is generated from the upstream CPS-2 driver build. The QSound device uses the upstream stereo sample mixer."
+}

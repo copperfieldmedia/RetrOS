@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "dependencies": [
+    {
+      "name": "ffmpeg",
+      "repository": "https://github.com/FFmpeg/FFmpeg",
+      "revision": "946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+      "sourceArchiveSha256": "0aa2b1de2a5698b20a23e93d539a9a8e82ca0117496c5bdf05d198805f42bb3b"
+    },
+    {
+      "name": "openssl",
+      "repository": "https://github.com/openssl/openssl",
+      "revision": "b64f68a94e61fa2363c598c75444482b48056697",
+      "sourceArchiveSha256": "67b42c2ce0121070e41620dde38e66ba5e79925c5ed72fed0378252ee98eb169"
+    },
+    {
+      "name": "ffmpeg-recipes",
+      "repository": "https://github.com/crueter-ci/FFmpeg",
+      "revision": "9.0.2-1790726865-946fcce07b",
+      "sourceArchiveSha256": "f721e5edec17a17bf94257c89f7a16a1745c2565d2392107cde12a944a495b07"
+    },
+    {
+      "name": "openssl-recipes",
+      "repository": "https://github.com/crueter-ci/OpenSSL",
+      "revision": "4.0.1-1789774337-b64f68a94e",
+      "sourceArchiveSha256": "ff7257be38d2b996601a212006998672166d77e12a77a8706e75ca8fcc6e5c73"
+    },
+    {
+      "name": "sirit",
+      "repository": "https://github.com/eden-emulator/sirit",
+      "revision": "v1.0.7",
+      "sourceArchiveSha256": "ae688f2cd6ac2e74473c15bf90cafdfe643e405fef2705a98b66a90d4e0d47f4"
+    }
+  ]
+}

@@ -1,0 +1,1425 @@
+{
+  "name": "Flycast",
+  "version": "12a7f18",
+  "extensions": "chd|cdi|elf|cue|gdi|lst|bin|dat|zip|7z|m3u",
+  "fullpath": true,
+  "options": [
+    {
+      "key": "reicast_allow_service_buttons",
+      "label": "Allow Arcade Service Buttons",
+      "description": "Enables SERVICE button for arcade games, to enter cabinet settings.",
+      "category": "System",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_alpha_sorting",
+      "label": "Alpha Sorting",
+      "description": "Select how the transparent polygons are sorted.",
+      "category": "Video",
+      "default": "per-triangle (normal)",
+      "values": [
+        "per-strip (fast, least accurate)",
+        "per-triangle (normal)",
+        "per-pixel (accurate)"
+      ]
+    },
+    {
+      "key": "reicast_analog_stick_deadzone",
+      "label": "Analog Stick Deadzone",
+      "description": "Select how far you have to push the analog stick before it starts being processed.",
+      "category": "Input",
+      "default": "15%",
+      "values": [
+        "0%",
+        "5%",
+        "10%",
+        "15%",
+        "20%",
+        "25%",
+        "30%"
+      ]
+    },
+    {
+      "key": "reicast_anisotropic_filtering",
+      "label": "Anisotropic Filtering",
+      "description": "Enhance the quality of textures on surfaces that are at oblique viewing angles with respect to the camera. Higher values are more demanding on the GPU. Changes to this setting only apply after restarting.",
+      "category": "Video",
+      "default": "4",
+      "values": [
+        "off",
+        "2",
+        "4",
+        "8",
+        "16"
+      ]
+    },
+    {
+      "key": "reicast_auto_skip_frame",
+      "label": "Auto Skip Frame",
+      "description": "Automatically skip frames when the emulator is running slow. Note: This setting only applies when 'Threaded Rendering' is enabled.",
+      "category": "Performance",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "some",
+        "more"
+      ]
+    },
+    {
+      "key": "reicast_broadcast",
+      "label": "Broadcast Standard",
+      "description": "",
+      "category": "Video",
+      "default": "NTSC",
+      "values": [
+        "NTSC",
+        "PAL",
+        "PAL_N",
+        "PAL_M",
+        "Default"
+      ]
+    },
+    {
+      "key": "reicast_cable_type",
+      "label": "Cable Type",
+      "description": "The output signal type. 'TV (Composite)' is the most widely supported.",
+      "category": "Video",
+      "default": "TV (Composite)",
+      "values": [
+        "VGA",
+        "TV (RGB)",
+        "TV (Composite)"
+      ]
+    },
+    {
+      "key": "reicast_coin_limit",
+      "label": "Coin Limit",
+      "description": "Disable coin insertion after defined limit.",
+      "category": "System",
+      "default": "0",
+      "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "key": "reicast_custom_textures",
+      "label": "Load Custom Textures",
+      "description": "Load custom textures located in the 'system/dc/textures/<game-id>/' folder.",
+      "category": "Emulation Hacks",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_dc_32mb_mod",
+      "label": "Dreamcast 32MB RAM Mod",
+      "description": "Enables 32MB RAM Mod for Dreamcast. May affect compatibility",
+      "category": "Emulation Hacks",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_dcnet",
+      "label": "Use DCNet",
+      "description": "Use the DCNet cloud service for Dreamcast Internet access.",
+      "category": "System",
+      "default": "enabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_delay_frame_swapping",
+      "label": "Delay Frame Swapping",
+      "description": "Useful to avoid flashing screens or glitchy videos. Not recommended on slow platforms.",
+      "category": "Video",
+      "default": "enabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_detect_vsync_swap_interval",
+      "label": "Detect Frame Rate Changes",
+      "description": "Notify frontend when internal frame rate changes (e.g. from 60 fps to 30 fps). Improves frame pacing in games that run at a locked 30 fps or 20 fps, but should be disabled for games with unlocked (unstable) frame rates (e.g. Ecco the Dolphin, Unreal Tournament). Note: Unavailable when 'Auto Skip Frame' is enabled.",
+      "category": "Video",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_device_port1_slot1",
+      "label": "Device in Expansion Slot A1",
+      "description": "Select the device plugged in the expansion slot A1 (port A slot 1).",
+      "category": "Controller Expansion Slots",
+      "default": "VMU",
+      "values": [
+        "VMU",
+        "Purupuru",
+        "DreamPotato",
+        "None"
+      ]
+    },
+    {
+      "key": "reicast_device_port1_slot2",
+      "label": "Device in Expansion Slot A2",
+      "description": "Select the device plugged in the expansion slot A2 (port A slot 2).",
+      "category": "Controller Expansion Slots",
+      "default": "Purupuru",
+      "values": [
+        "VMU",
+        "Purupuru",
+        "None"
+      ]
+    },
+    {
+      "key": "reicast_device_port2_slot1",
+      "label": "Device in Expansion Slot B1",
+      "description": "Select the device plugged in the expansion slot B1 (port B slot 1).",
+      "category": "Controller Expansion Slots",
+      "default": "VMU",
+      "values": [
+        "VMU",
+        "Purupuru",
+        "DreamPotato",
+        "None"
+      ]
+    },
+    {
+      "key": "reicast_device_port2_slot2",
+      "label": "Device in Expansion Slot B2",
+      "description": "Select the device plugged in the expansion slot B2 (port B slot 2).",
+      "category": "Controller Expansion Slots",
+      "default": "Purupuru",
+      "values": [
+        "VMU",
+        "Purupuru",
+        "None"
+      ]
+    },
+    {
+      "key": "reicast_device_port3_slot1",
+      "label": "Device in Expansion Slot C1",
+      "description": "Select the device plugged in the expansion slot C1 (port C slot 1).",
+      "category": "Controller Expansion Slots",
+      "default": "VMU",
+      "values": [
+        "VMU",
+        "Purupuru",
+        "DreamPotato",
+        "None"
+      ]
+    },
+    {
+      "key": "reicast_device_port3_slot2",
+      "label": "Device in Expansion Slot C2",
+      "description": "Select the device plugged in the expansion slot C2 (port C slot 2).",
+      "category": "Controller Expansion Slots",
+      "default": "Purupuru",
+      "values": [
+        "VMU",
+        "Purupuru",
+        "None"
+      ]
+    },
+    {
+      "key": "reicast_device_port4_slot1",
+      "label": "Device in Expansion Slot D1",
+      "description": "Select the device plugged in the expansion slot D1 (port D slot 1).",
+      "category": "Controller Expansion Slots",
+      "default": "VMU",
+      "values": [
+        "VMU",
+        "Purupuru",
+        "DreamPotato",
+        "None"
+      ]
+    },
+    {
+      "key": "reicast_device_port4_slot2",
+      "label": "Device in Expansion Slot D2",
+      "description": "Select the device plugged in the expansion slot D2 (port D slot 2).",
+      "category": "Controller Expansion Slots",
+      "default": "Purupuru",
+      "values": [
+        "VMU",
+        "Purupuru",
+        "None"
+      ]
+    },
+    {
+      "key": "reicast_digital_triggers",
+      "label": "Digital Triggers",
+      "description": "When enabled the triggers will act as regular buttons, meaning they will be processed as either fully pressed or not pressed at all, with no in-between.",
+      "category": "Input",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_dump_replaced_textures",
+      "label": "Dump Replaced Textures",
+      "description": "Always dump textures that are already replaced by custom textures.",
+      "category": "Emulation Hacks",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_dump_textures",
+      "label": "Dump Textures",
+      "description": "Every time a new texture is used by the game, it will be saved as a .png file in the 'system/dc/texdump/<game-id>/' folder.",
+      "category": "Emulation Hacks",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_dump_unique_textures",
+      "label": "Discard Video and Animated Textures",
+      "description": "Skip dumping video (YUV) and already updated textures.",
+      "category": "Emulation Hacks",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_emulate_bba",
+      "label": "Broadband Adapter Emulation",
+      "description": "Emulate the Ethernet broadband adapter instead of the modem. (Restart Required)",
+      "category": "System",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_emulate_framebuffer",
+      "label": "Full framebuffer emulation",
+      "description": "Enable full framebuffer emulation in VRAM. This is useful for games that directly read or write the framebuffer in VRAM. When enabled, Internal Resolution is forced to 640x480 and performance may be severely impacted.",
+      "category": "Video",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_enable_dsp",
+      "label": "Enable DSP",
+      "description": "Enable emulation of the Dreamcast's audio DSP (digital signal processor). Improves the accuracy of generated sound, but increases performance requirements.",
+      "category": "System",
+      "default": "enabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_enable_rttb",
+      "label": "Enable RTT (Render To Texture) Buffer",
+      "description": "Copy rendered textures back from the GPU to VRAM. This option is normally enabled for games that require it. When enabled, texture rendering upscaling is disabled and performance may be impacted.",
+      "category": "Video",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_fix_upscale_bleeding_edge",
+      "label": "Fix Upscale Bleeding Edge",
+      "description": "Helps with texture bleeding case when upscaling. Disabling it can help if pixels are warping when upscaling in 2D games (MVC2, CVS, KOF, etc.)",
+      "category": "Video",
+      "default": "enabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_fog",
+      "label": "Fog Effects",
+      "description": "",
+      "category": "Video",
+      "default": "enabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_force_freeplay",
+      "label": "Set NAOMI Games to Free Play",
+      "description": "Modify to coin settings of the game to free play.",
+      "category": "System",
+      "default": "enabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_frame_skipping",
+      "label": "Frame Skipping",
+      "description": "Sets the number of frames to skip between each displayed frame.",
+      "category": "Performance",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "key": "reicast_gdrom_fast_loading",
+      "label": "GD-ROM Fast Loading (inaccurate)",
+      "description": "Speeds up GD-ROM loading.",
+      "category": "Emulation Hacks",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_hle_bios",
+      "label": "HLE BIOS (Restart Required)",
+      "description": "Force use of high-level emulation BIOS.",
+      "category": "System",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_internal_resolution",
+      "label": "Internal Resolution",
+      "description": "Modify rendering resolution.",
+      "category": "Video",
+      "default": "640x480",
+      "values": [
+        "320x240",
+        "640x480",
+        "800x600",
+        "960x720",
+        "1024x768",
+        "1280x960",
+        "1440x1080",
+        "1600x1200",
+        "1920x1440",
+        "2560x1920",
+        "2880x2160",
+        "3200x2400",
+        "3840x2880",
+        "4480x3360",
+        "5120x3840",
+        "5760x4320",
+        "6400x4800",
+        "7040x5280",
+        "7680x5760",
+        "8320x6240",
+        "8960x6720",
+        "9600x7200",
+        "10240x7680",
+        "10880x8160",
+        "11520x8640",
+        "12160x9120",
+        "12800x9600"
+      ]
+    },
+    {
+      "key": "reicast_language",
+      "label": "Language",
+      "description": "Changes the language used by the BIOS and by any games that contain multiple languages.",
+      "category": "System",
+      "default": "English",
+      "values": [
+        "Japanese",
+        "English",
+        "German",
+        "French",
+        "Spanish",
+        "Italian",
+        "Default"
+      ]
+    },
+    {
+      "key": "reicast_lightgun1_crosshair",
+      "label": "Gun Crosshair 1 Display",
+      "description": "",
+      "category": "Input",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "White",
+        "Red",
+        "Green",
+        "Blue"
+      ]
+    },
+    {
+      "key": "reicast_lightgun2_crosshair",
+      "label": "Gun Crosshair 2 Display",
+      "description": "",
+      "category": "Input",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "White",
+        "Red",
+        "Green",
+        "Blue"
+      ]
+    },
+    {
+      "key": "reicast_lightgun3_crosshair",
+      "label": "Gun Crosshair 3 Display",
+      "description": "",
+      "category": "Input",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "White",
+        "Red",
+        "Green",
+        "Blue"
+      ]
+    },
+    {
+      "key": "reicast_lightgun4_crosshair",
+      "label": "Gun Crosshair 4 Display",
+      "description": "",
+      "category": "Input",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "White",
+        "Red",
+        "Green",
+        "Blue"
+      ]
+    },
+    {
+      "key": "reicast_lightgun_crosshair_size_scaling",
+      "label": "Gun Crosshair Size Scaling",
+      "description": "",
+      "category": "Input",
+      "default": "100%",
+      "values": [
+        "50%",
+        "60%",
+        "70%",
+        "80%",
+        "90%",
+        "100%",
+        "110%",
+        "120%",
+        "130%",
+        "140%",
+        "150%",
+        "160%",
+        "170%",
+        "180%",
+        "190%",
+        "200%",
+        "210%",
+        "220%",
+        "230%",
+        "240%",
+        "250%",
+        "260%",
+        "270%",
+        "280%",
+        "290%",
+        "300%"
+      ]
+    },
+    {
+      "key": "reicast_linked_vmu_storage",
+      "label": "DreamPotato VMU storage",
+      "description": "Enable storage of VMU data on the connected DreamPotato emulator. When enabled, the local VMU save file is not used.",
+      "category": "Visual Memory Unit",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_mipmapping",
+      "label": "Mipmapping",
+      "description": "When enabled textures will use smaller version of themselves when they appear farther away, it can increase performances and reduce shimmering.",
+      "category": "Video",
+      "default": "enabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_native_depth_interpolation",
+      "label": "Native Depth Interpolation",
+      "description": "Helps with texture corruption and depth issues on AMD GPUs. Can also help Intel GPUs in some cases.",
+      "category": "Video",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_network_output",
+      "label": "Broadcast Digital Outputs",
+      "description": "Broadcast digital outputs and force-feedback state on TCP port 8000. Compatible with the \"-output network\" MAME option.",
+      "category": "Input",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_oit_abuffer_size",
+      "label": "Accumulation Pixel Buffer Size",
+      "description": "Higher values might be required for higher resolutions to output correctly.",
+      "category": "Video",
+      "default": "512MB",
+      "values": [
+        "512MB",
+        "1GB",
+        "2GB",
+        "4GB"
+      ]
+    },
+    {
+      "key": "reicast_oit_layers",
+      "label": "Maximum Transparent Layers",
+      "description": "Higher values might be required for complex scenes.",
+      "category": "Video",
+      "default": "32",
+      "values": [
+        "8",
+        "16",
+        "32",
+        "64",
+        "96",
+        "128"
+      ]
+    },
+    {
+      "key": "reicast_per_content_vmus",
+      "label": "Per-Game Visual Memory Units/Systems (VMU)",
+      "description": "When disabled, all games share up to 8 VMU save files (A1/A2/B1/B2/C1/C2/D1/D2) located in RetroArch's system folder.\nThe 'VMU A1' setting creates a unique VMU 'A1' file in RetroArch's save folder for each game that is launched.\nThe 'All VMUs' setting creates up to 8 unique VMU files (A1/A2/B1/B2/C1/C2/D1/D2) for each game that is launched.",
+      "category": "Visual Memory Unit",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "VMU A1",
+        "All VMUs"
+      ]
+    },
+    {
+      "key": "reicast_preload_custom_textures",
+      "label": "Preload Custom Textures",
+      "description": "Preload custom textures at game start. May improve performance but increases memory usage.",
+      "category": "Emulation Hacks",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_pvr2_filtering",
+      "label": "PowerVR2 Post-processing Filter",
+      "description": "Post-process the rendered image to simulate effects specific to the PowerVR2 GPU and analog video signals.",
+      "category": "Video",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_region",
+      "label": "Region",
+      "description": "",
+      "category": "System",
+      "default": "USA",
+      "values": [
+        "Japan",
+        "USA",
+        "Europe",
+        "Default"
+      ]
+    },
+    {
+      "key": "reicast_screen_rotation",
+      "label": "Screen Orientation",
+      "description": "",
+      "category": "Video",
+      "default": "horizontal",
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    {
+      "key": "reicast_sh4clock",
+      "label": "SH4 CPU under/overclock",
+      "description": "Change the SH4 main CPU clock from the default 200 MHz. Underclocking may help slow platforms. Overclocking may increase the frame rate for some games. Use with caution.",
+      "category": "Emulation Hacks",
+      "default": "200",
+      "values": [
+        "100",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "160",
+        "170",
+        "180",
+        "190",
+        "200",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "260",
+        "270",
+        "280",
+        "290",
+        "300",
+        "310",
+        "320",
+        "330",
+        "340",
+        "350",
+        "360",
+        "370",
+        "380",
+        "390",
+        "400",
+        "410",
+        "420",
+        "430",
+        "440",
+        "450",
+        "460",
+        "470",
+        "480",
+        "490",
+        "500"
+      ]
+    },
+    {
+      "key": "reicast_show_lightgun_settings",
+      "label": "Show Light Gun Settings",
+      "description": "Enable configuration of light gun crosshair display options. NOTE: Quick Menu may need to be toggled for this setting to take effect.",
+      "category": "Input",
+      "default": "disabled",
+      "values": [
+        "enabled",
+        "disabled"
+      ]
+    },
+    {
+      "key": "reicast_show_vmu_screen_settings",
+      "label": "Show Visual Memory Unit/System (VMU) Display Settings",
+      "description": "Enable configuration of emulated VMU LCD screen visibility, size, position and color. NOTE: Quick Menu may need to be toggled for this setting to take effect.",
+      "category": "Visual Memory Unit",
+      "default": "disabled",
+      "values": [
+        "enabled",
+        "disabled"
+      ]
+    },
+    {
+      "key": "reicast_texture_filtering",
+      "label": "Texture Filtering",
+      "description": "The texture filtering mode to use. This can be used to force a certain texture filtering mode on all textures to get a crisper (or smoother) appearance than Default. Values other than Default may cause various rendering issues. Changes to this setting only apply after restarting.",
+      "category": "Video",
+      "default": "0",
+      "values": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "key": "reicast_threaded_rendering",
+      "label": "Threaded Rendering",
+      "description": "Runs the GPU and CPU on different threads. Highly recommended.",
+      "category": "Performance",
+      "default": "enabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_trigger_deadzone",
+      "label": "Trigger Deadzone",
+      "description": "Select how much you have to press the trigger before it starts being processed.",
+      "category": "Input",
+      "default": "0%",
+      "values": [
+        "0%",
+        "5%",
+        "10%",
+        "15%",
+        "20%",
+        "25%",
+        "30%"
+      ]
+    },
+    {
+      "key": "reicast_upnp",
+      "label": "Enable UPnP",
+      "description": "Use UPnP to automatically configure your Internet router for online games.",
+      "category": "System",
+      "default": "enabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_vblank_pacing",
+      "label": "Vblank Pacing",
+      "description": "Each frame the frontend runs emulates exactly one vblank, whether or not the game drew. For frontends that pace the core by its frame rate rather than by blocking on audio; without it, loading screens that draw nothing run several vblanks per frame and their sound arrives in bursts. Needs Threaded Rendering disabled.",
+      "category": "Performance",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_vmu1_pixel_off_color",
+      "label": "VMU Screen 1 Pixel Off Color",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "DEFAULT_OFF 01",
+      "values": [
+        "DEFAULT_OFF 01",
+        "DEFAULT_ON 00",
+        "BLACK 02",
+        "BLUE 03",
+        "LIGHT_BLUE 04",
+        "GREEN 05",
+        "CYAN 06",
+        "CYAN_BLUE 07",
+        "LIGHT_GREEN 08",
+        "CYAN_GREEN 09",
+        "LIGHT_CYAN 10",
+        "RED 11",
+        "PURPLE 12",
+        "LIGHT_PURPLE 13",
+        "YELLOW 14",
+        "GRAY 15",
+        "LIGHT_PURPLE_2 16",
+        "LIGHT_GREEN_2 17",
+        "LIGHT_GREEN_3 18",
+        "LIGHT_CYAN_2 19",
+        "LIGHT_RED_2 20",
+        "MAGENTA 21",
+        "LIGHT_PURPLE_3 22",
+        "LIGHT_ORANGE 23",
+        "ORANGE 24",
+        "LIGHT_PURPLE_4 25",
+        "LIGHT_YELLOW 26",
+        "LIGHT_YELLOW_2 27",
+        "WHITE 28"
+      ]
+    },
+    {
+      "key": "reicast_vmu1_pixel_on_color",
+      "label": "VMU Screen 1 Pixel On Color",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "DEFAULT_ON 00",
+      "values": [
+        "DEFAULT_ON 00",
+        "DEFAULT_OFF 01",
+        "BLACK 02",
+        "BLUE 03",
+        "LIGHT_BLUE 04",
+        "GREEN 05",
+        "CYAN 06",
+        "CYAN_BLUE 07",
+        "LIGHT_GREEN 08",
+        "CYAN_GREEN 09",
+        "LIGHT_CYAN 10",
+        "RED 11",
+        "PURPLE 12",
+        "LIGHT_PURPLE 13",
+        "YELLOW 14",
+        "GRAY 15",
+        "LIGHT_PURPLE_2 16",
+        "LIGHT_GREEN_2 17",
+        "LIGHT_GREEN_3 18",
+        "LIGHT_CYAN_2 19",
+        "LIGHT_RED_2 20",
+        "MAGENTA 21",
+        "LIGHT_PURPLE_3 22",
+        "LIGHT_ORANGE 23",
+        "ORANGE 24",
+        "LIGHT_PURPLE_4 25",
+        "LIGHT_YELLOW 26",
+        "LIGHT_YELLOW_2 27",
+        "WHITE 28"
+      ]
+    },
+    {
+      "key": "reicast_vmu1_screen_display",
+      "label": "VMU Screen 1 Display",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_vmu1_screen_opacity",
+      "label": "VMU Screen 1 Opacity",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "100%",
+      "values": [
+        "10%",
+        "20%",
+        "30%",
+        "40%",
+        "50%",
+        "60%",
+        "70%",
+        "80%",
+        "90%",
+        "100%"
+      ]
+    },
+    {
+      "key": "reicast_vmu1_screen_position",
+      "label": "VMU Screen 1 Position",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "Upper Left",
+      "values": [
+        "Upper Left",
+        "Upper Right",
+        "Lower Left",
+        "Lower Right"
+      ]
+    },
+    {
+      "key": "reicast_vmu1_screen_size_mult",
+      "label": "VMU Screen 1 Size",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "1x",
+      "values": [
+        "1x",
+        "2x",
+        "3x",
+        "4x",
+        "5x"
+      ]
+    },
+    {
+      "key": "reicast_vmu2_pixel_off_color",
+      "label": "VMU Screen 2 Pixel Off Color",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "DEFAULT_OFF 01",
+      "values": [
+        "DEFAULT_OFF 01",
+        "DEFAULT_ON 00",
+        "BLACK 02",
+        "BLUE 03",
+        "LIGHT_BLUE 04",
+        "GREEN 05",
+        "CYAN 06",
+        "CYAN_BLUE 07",
+        "LIGHT_GREEN 08",
+        "CYAN_GREEN 09",
+        "LIGHT_CYAN 10",
+        "RED 11",
+        "PURPLE 12",
+        "LIGHT_PURPLE 13",
+        "YELLOW 14",
+        "GRAY 15",
+        "LIGHT_PURPLE_2 16",
+        "LIGHT_GREEN_2 17",
+        "LIGHT_GREEN_3 18",
+        "LIGHT_CYAN_2 19",
+        "LIGHT_RED_2 20",
+        "MAGENTA 21",
+        "LIGHT_PURPLE_3 22",
+        "LIGHT_ORANGE 23",
+        "ORANGE 24",
+        "LIGHT_PURPLE_4 25",
+        "LIGHT_YELLOW 26",
+        "LIGHT_YELLOW_2 27",
+        "WHITE 28"
+      ]
+    },
+    {
+      "key": "reicast_vmu2_pixel_on_color",
+      "label": "VMU Screen 2 Pixel On Color",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "DEFAULT_ON 00",
+      "values": [
+        "DEFAULT_ON 00",
+        "DEFAULT_OFF 01",
+        "BLACK 02",
+        "BLUE 03",
+        "LIGHT_BLUE 04",
+        "GREEN 05",
+        "CYAN 06",
+        "CYAN_BLUE 07",
+        "LIGHT_GREEN 08",
+        "CYAN_GREEN 09",
+        "LIGHT_CYAN 10",
+        "RED 11",
+        "PURPLE 12",
+        "LIGHT_PURPLE 13",
+        "YELLOW 14",
+        "GRAY 15",
+        "LIGHT_PURPLE_2 16",
+        "LIGHT_GREEN_2 17",
+        "LIGHT_GREEN_3 18",
+        "LIGHT_CYAN_2 19",
+        "LIGHT_RED_2 20",
+        "MAGENTA 21",
+        "LIGHT_PURPLE_3 22",
+        "LIGHT_ORANGE 23",
+        "ORANGE 24",
+        "LIGHT_PURPLE_4 25",
+        "LIGHT_YELLOW 26",
+        "LIGHT_YELLOW_2 27",
+        "WHITE 28"
+      ]
+    },
+    {
+      "key": "reicast_vmu2_screen_display",
+      "label": "VMU Screen 2 Display",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_vmu2_screen_opacity",
+      "label": "VMU Screen 2 Opacity",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "100%",
+      "values": [
+        "10%",
+        "20%",
+        "30%",
+        "40%",
+        "50%",
+        "60%",
+        "70%",
+        "80%",
+        "90%",
+        "100%"
+      ]
+    },
+    {
+      "key": "reicast_vmu2_screen_position",
+      "label": "VMU Screen 2 Position",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "Upper Right",
+      "values": [
+        "Upper Left",
+        "Upper Right",
+        "Lower Left",
+        "Lower Right"
+      ]
+    },
+    {
+      "key": "reicast_vmu2_screen_size_mult",
+      "label": "VMU Screen 2 Size",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "1x",
+      "values": [
+        "1x",
+        "2x",
+        "3x",
+        "4x",
+        "5x"
+      ]
+    },
+    {
+      "key": "reicast_vmu3_pixel_off_color",
+      "label": "VMU Screen 3 Pixel Off Color",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "DEFAULT_OFF 01",
+      "values": [
+        "DEFAULT_OFF 01",
+        "DEFAULT_ON 00",
+        "BLACK 02",
+        "BLUE 03",
+        "LIGHT_BLUE 04",
+        "GREEN 05",
+        "CYAN 06",
+        "CYAN_BLUE 07",
+        "LIGHT_GREEN 08",
+        "CYAN_GREEN 09",
+        "LIGHT_CYAN 10",
+        "RED 11",
+        "PURPLE 12",
+        "LIGHT_PURPLE 13",
+        "YELLOW 14",
+        "GRAY 15",
+        "LIGHT_PURPLE_2 16",
+        "LIGHT_GREEN_2 17",
+        "LIGHT_GREEN_3 18",
+        "LIGHT_CYAN_2 19",
+        "LIGHT_RED_2 20",
+        "MAGENTA 21",
+        "LIGHT_PURPLE_3 22",
+        "LIGHT_ORANGE 23",
+        "ORANGE 24",
+        "LIGHT_PURPLE_4 25",
+        "LIGHT_YELLOW 26",
+        "LIGHT_YELLOW_2 27",
+        "WHITE 28"
+      ]
+    },
+    {
+      "key": "reicast_vmu3_pixel_on_color",
+      "label": "VMU Screen 3 Pixel On Color",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "DEFAULT_ON 00",
+      "values": [
+        "DEFAULT_ON 00",
+        "DEFAULT_OFF 01",
+        "BLACK 02",
+        "BLUE 03",
+        "LIGHT_BLUE 04",
+        "GREEN 05",
+        "CYAN 06",
+        "CYAN_BLUE 07",
+        "LIGHT_GREEN 08",
+        "CYAN_GREEN 09",
+        "LIGHT_CYAN 10",
+        "RED 11",
+        "PURPLE 12",
+        "LIGHT_PURPLE 13",
+        "YELLOW 14",
+        "GRAY 15",
+        "LIGHT_PURPLE_2 16",
+        "LIGHT_GREEN_2 17",
+        "LIGHT_GREEN_3 18",
+        "LIGHT_CYAN_2 19",
+        "LIGHT_RED_2 20",
+        "MAGENTA 21",
+        "LIGHT_PURPLE_3 22",
+        "LIGHT_ORANGE 23",
+        "ORANGE 24",
+        "LIGHT_PURPLE_4 25",
+        "LIGHT_YELLOW 26",
+        "LIGHT_YELLOW_2 27",
+        "WHITE 28"
+      ]
+    },
+    {
+      "key": "reicast_vmu3_screen_display",
+      "label": "VMU Screen 3 Display",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_vmu3_screen_opacity",
+      "label": "VMU Screen 3 Opacity",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "100%",
+      "values": [
+        "10%",
+        "20%",
+        "30%",
+        "40%",
+        "50%",
+        "60%",
+        "70%",
+        "80%",
+        "90%",
+        "100%"
+      ]
+    },
+    {
+      "key": "reicast_vmu3_screen_position",
+      "label": "VMU Screen 3 Position",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "Lower Left",
+      "values": [
+        "Upper Left",
+        "Upper Right",
+        "Lower Left",
+        "Lower Right"
+      ]
+    },
+    {
+      "key": "reicast_vmu3_screen_size_mult",
+      "label": "VMU Screen 3 Size",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "1x",
+      "values": [
+        "1x",
+        "2x",
+        "3x",
+        "4x",
+        "5x"
+      ]
+    },
+    {
+      "key": "reicast_vmu4_pixel_off_color",
+      "label": "VMU Screen 4 Pixel Off Color",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "DEFAULT_OFF 01",
+      "values": [
+        "DEFAULT_OFF 01",
+        "DEFAULT_ON 00",
+        "BLACK 02",
+        "BLUE 03",
+        "LIGHT_BLUE 04",
+        "GREEN 05",
+        "CYAN 06",
+        "CYAN_BLUE 07",
+        "LIGHT_GREEN 08",
+        "CYAN_GREEN 09",
+        "LIGHT_CYAN 10",
+        "RED 11",
+        "PURPLE 12",
+        "LIGHT_PURPLE 13",
+        "YELLOW 14",
+        "GRAY 15",
+        "LIGHT_PURPLE_2 16",
+        "LIGHT_GREEN_2 17",
+        "LIGHT_GREEN_3 18",
+        "LIGHT_CYAN_2 19",
+        "LIGHT_RED_2 20",
+        "MAGENTA 21",
+        "LIGHT_PURPLE_3 22",
+        "LIGHT_ORANGE 23",
+        "ORANGE 24",
+        "LIGHT_PURPLE_4 25",
+        "LIGHT_YELLOW 26",
+        "LIGHT_YELLOW_2 27",
+        "WHITE 28"
+      ]
+    },
+    {
+      "key": "reicast_vmu4_pixel_on_color",
+      "label": "VMU Screen 4 Pixel On Color",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "DEFAULT_ON 00",
+      "values": [
+        "DEFAULT_ON 00",
+        "DEFAULT_OFF 01",
+        "BLACK 02",
+        "BLUE 03",
+        "LIGHT_BLUE 04",
+        "GREEN 05",
+        "CYAN 06",
+        "CYAN_BLUE 07",
+        "LIGHT_GREEN 08",
+        "CYAN_GREEN 09",
+        "LIGHT_CYAN 10",
+        "RED 11",
+        "PURPLE 12",
+        "LIGHT_PURPLE 13",
+        "YELLOW 14",
+        "GRAY 15",
+        "LIGHT_PURPLE_2 16",
+        "LIGHT_GREEN_2 17",
+        "LIGHT_GREEN_3 18",
+        "LIGHT_CYAN_2 19",
+        "LIGHT_RED_2 20",
+        "MAGENTA 21",
+        "LIGHT_PURPLE_3 22",
+        "LIGHT_ORANGE 23",
+        "ORANGE 24",
+        "LIGHT_PURPLE_4 25",
+        "LIGHT_YELLOW 26",
+        "LIGHT_YELLOW_2 27",
+        "WHITE 28"
+      ]
+    },
+    {
+      "key": "reicast_vmu4_screen_display",
+      "label": "VMU Screen 4 Display",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_vmu4_screen_opacity",
+      "label": "VMU Screen 4 Opacity",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "100%",
+      "values": [
+        "10%",
+        "20%",
+        "30%",
+        "40%",
+        "50%",
+        "60%",
+        "70%",
+        "80%",
+        "90%",
+        "100%"
+      ]
+    },
+    {
+      "key": "reicast_vmu4_screen_position",
+      "label": "VMU Screen 4 Position",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "Lower Right",
+      "values": [
+        "Upper Left",
+        "Upper Right",
+        "Lower Left",
+        "Lower Right"
+      ]
+    },
+    {
+      "key": "reicast_vmu4_screen_size_mult",
+      "label": "VMU Screen 4 Size",
+      "description": "",
+      "category": "Visual Memory Unit",
+      "default": "1x",
+      "values": [
+        "1x",
+        "2x",
+        "3x",
+        "4x",
+        "5x"
+      ]
+    },
+    {
+      "key": "reicast_vmu_sound",
+      "label": "Visual Memory Units/Systems (VMU) Sounds",
+      "description": "When enabled, VMU beeps are played.",
+      "category": "Visual Memory Unit",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_volume_modifier_enable",
+      "label": "Volume Modifier",
+      "description": "A Dreamcast GPU feature that is typically used by games to draw object shadows. This should normally be enabled - the performance impact is usually minimal to negligible.",
+      "category": "Video",
+      "default": "enabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_widescreen_cheats",
+      "label": "Widescreen Cheats (Restart Required)",
+      "description": "Activates cheats that allow certain games to display in widescreen format.",
+      "category": "Emulation Hacks",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "reicast_widescreen_hack",
+      "label": "Widescreen Hack",
+      "description": "Draw geometry outside of the normal 4:3 aspect ratio. May produce graphical glitches in the revealed areas.",
+      "category": "Emulation Hacks",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    }
+  ]
+}

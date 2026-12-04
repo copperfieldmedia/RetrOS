@@ -1,0 +1,28 @@
+diff --git a/src/osd/libretro/libretro-internal/libretro.cpp b/src/osd/libretro/libretro-internal/libretro.cpp
+index 94d4feca..1ad046ce 100644
+--- a/src/osd/libretro/libretro-internal/libretro.cpp
++++ b/src/osd/libretro/libretro-internal/libretro.cpp
+@@ -19,6 +19,24 @@
+ #include "libretro_shared.h"
+ #include "libretro_core_options.h"
+ #include "libretro_vfs.h"
++#include "util/unzip.h"
++
++// RetrOS reads archive metadata before boot, allowing renamed 7z ROM sets to be
++// matched against the exact bundled driver catalogue without extracting chips.
++extern "C" __attribute__((visibility("default"))) int retro_retros_archive_crcs(const char* path,uint32_t* output,size_t capacity) {
++    int count=0;
++    {
++        util::archive_file::ptr archive;
++        if(!path || !output || capacity>2048 || util::archive_file::open_7z(path,archive))return -1;
++        for(int entry=archive->first_file();entry>=0;entry=archive->next_file()) {
++            if(archive->current_is_directory())continue;
++            if(size_t(count)>=capacity || archive->current_uncompressed_length()>512ull*1024*1024){count=-1;break;}
++            output[count++]=archive->current_crc();
++        }
++    }
++    util::archive_file::cache_clear();
++    return count;
++}
+ 
+ /* forward decls / externs / prototypes */

@@ -1,0 +1,7 @@
+include(sources.cmake)
+add_library(retros_gearsystem SHARED ${GEARSYSTEM_SOURCES})
+target_include_directories(retros_gearsystem PRIVATE upstream/src upstream/platforms/libretro upstream/platforms/shared/dependencies/miniz)
+target_compile_definitions(retros_gearsystem PRIVATE HAVE_STDINT_H HAVE_INTTYPES_H __LIBRETRO__ GS_DISABLE_DISASSEMBLER GS_DISABLE_VGMRECORDER EMULATOR_BUILD="d89cf70")
+target_compile_options(retros_gearsystem PRIVATE -O2 -fvisibility=hidden)
+target_link_libraries(retros_gearsystem PRIVATE log)
+target_link_options(retros_gearsystem PRIVATE "-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/upstream/platforms/libretro/link.T" "-Wl,--no-undefined" "-Wl,-z,max-page-size=16384")

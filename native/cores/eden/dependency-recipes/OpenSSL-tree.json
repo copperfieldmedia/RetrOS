@@ -1,0 +1,148 @@
+{
+  "sha": "602b9bfa30a7b02f43dadee5a3202eba6f3aa6fa",
+  "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/trees/602b9bfa30a7b02f43dadee5a3202eba6f3aa6fa",
+  "tree": [
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1d0be0377126ee562c9b05e859aab3acb0ea77f2",
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/trees/1d0be0377126ee562c9b05e859aab3acb0ea77f2"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4235f96570a537ed61ef47ff3f3f640c47df8ce2",
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/trees/4235f96570a537ed61ef47ff3f3f640c47df8ce2"
+    },
+    {
+      "path": ".github/workflows/build.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbbb39747344dac8294b2cd5046e5af8243d8d0c",
+      "size": 4510,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/fbbb39747344dac8294b2cd5046e5af8243d8d0c"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9aa1323d37c89b0cf57203ae539d4af4c33b1dda",
+      "size": 735,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/9aa1323d37c89b0cf57203ae539d4af4c33b1dda"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6235dae09176c2949ce74fb0221e5eed2a7e6160",
+      "size": 488,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/6235dae09176c2949ce74fb0221e5eed2a7e6160"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23bcb3a9984b906f86e40866ed0badec05a2f43e",
+      "size": 82,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/23bcb3a9984b906f86e40866ed0badec05a2f43e"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ef19fb5a9338203754d2233999a86cf1797c2e6",
+      "size": 909,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/9ef19fb5a9338203754d2233999a86cf1797c2e6"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+      "size": 34523,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/be3f7b28e564e7dd05eaf59d64adba1a4065ac0e"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "003cd02f7255c91d1491434f9d5094e03a62e0a0",
+      "size": 843,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/003cd02f7255c91d1491434f9d5094e03a62e0a0"
+    },
+    {
+      "path": "cert.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a3f98ffbd7d6be2ad584922624d330b294aa351",
+      "size": 250189,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/5a3f98ffbd7d6be2ad584922624d330b294aa351"
+    },
+    {
+      "path": "tools",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dce0c77b6fd16c54798abca7299330952095b89b",
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/trees/dce0c77b6fd16c54798abca7299330952095b89b"
+    },
+    {
+      "path": "tools/cert.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "3b4507f676e119bbe790ca2502fb034f070e7613",
+      "size": 288,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/3b4507f676e119bbe790ca2502fb034f070e7613"
+    },
+    {
+      "path": "tools/common.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "3367e7819cd767aa003805f417cea2c541530580",
+      "size": 3446,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/3367e7819cd767aa003805f417cea2c541530580"
+    },
+    {
+      "path": "tools/configure.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "48c07eaf6153079e9559504826544c7b306689c2",
+      "size": 2360,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/48c07eaf6153079e9559504826544c7b306689c2"
+    },
+    {
+      "path": "tools/download.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "b0d0259c01245f8c7236516229c534277450da76",
+      "size": 75,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/b0d0259c01245f8c7236516229c534277450da76"
+    },
+    {
+      "path": "tools/matrix.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "994bf8efdc74baf09f4437d6bbf8ad55daa25731",
+      "size": 624,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/994bf8efdc74baf09f4437d6bbf8ad55daa25731"
+    },
+    {
+      "path": "tools/package.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "b8d96f6b206315f4eb2ecf2e78154674cc935f1f",
+      "size": 438,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/b8d96f6b206315f4eb2ecf2e78154674cc935f1f"
+    },
+    {
+      "path": "tools/vars.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e2ea76989a049ed03ae06c775d63699ddcd53f95",
+      "size": 617,
+      "url": "https://api.github.com/repos/crueter-ci/OpenSSL/git/blobs/e2ea76989a049ed03ae06c775d63699ddcd53f95"
+    }
+  ],
+  "truncated": false
+}

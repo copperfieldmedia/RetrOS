@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "sameboy",
+  "version": "1.0.5",
+  "commit": "99bd15ccb151f4282e4239297c65a300815bd78d",
+  "upstream": "https://github.com/LIJI32/SameBoy",
+  "tag": "v1.0.5",
+  "releaseDate": "2026-11-02",
+  "auditedDate": "2026-11-20",
+  "license": "MIT",
+  "additionalNotices": ["libretro/libretro.h and retro_inline.h: MIT, RetroArch team", "BootROMs/hardware.inc: CC0-1.0"],
+  "sourceArchive": {
+    "url": "https://codeload.github.com/LIJI32/SameBoy/zip/99bd15ccb151f4282e4239297c65a300815bd78d",
+    "sha256": "a59f8e2d9174d6771fa7d4dda57922c7bb8ea2f9c50756544acc5fcca5f68566"
+  },
+  "bootstrapArchive": {
+    "url": "https://github.com/LIJI32/SameBoy/releases/download/v1.0.5/sameboy_winsdl_v1.0.5.zip",
+    "sha256": "5aa92fb376b53b57361b15c29a6ff5a4494f7ae6f4ba7cbdfa6ef8375765b655",
+    "publisherChecksums": "https://github.com/LIJI32/SameBoy/releases/download/v1.0.5/SHA2-256SUMS",
+    "extractionPolicy": "Only the seven SameBoy-authored bootstrap .bin assets below; never the executable, DLLs, or other platform frontend assets."
+  },
+  "bootstraps": [
+    {"file":"agb_boot.bin","bytes":2304,"sha256":"648fd2ade35a77ce93fb4ceac754b0f0465f1eaf0db0cbef1bed55bfd8a71794"},
+    {"file":"cgb_boot.bin","bytes":2304,"sha256":"f767b8e7e510a255f81328c89dba6e0c996b370e1bc86aebb8584a7da47a5bba"},
+    {"file":"cgb0_boot.bin","bytes":2304,"sha256":"2c297b6cb762cd0a50253449fd026ae30c76f0cc30b919e2ff498bca7682eacc"},
+    {"file":"dmg_boot.bin","bytes":256,"sha256":"6f64da4cecd7e54e2f928eb3e3ba7810a7a567d0d247cc71737d1771e073a916"},
+    {"file":"mgb_boot.bin","bytes":256,"sha256":"12eb4b96f8c2c19cd51c209af1f0a5aa19e01f886114ae848258a592f408ef4e"},
+    {"file":"sgb_boot.bin","bytes":256,"sha256":"b60d493a7944ccf74c81f1e7b6bf38c2c7029e296648ea0e74cb22b10dd1fcb8"},
+    {"file":"sgb2_boot.bin","bytes":256,"sha256":"8a65465a9da7ec657726a671da9a85963cf19d2c975e499aea6b97eb37e0b6ea"}
+  ],
+  "compiledSourceDirectories": ["upstream/Core", "upstream/libretro"],
+  "excludedDirectories": ["iOS", "HexFiend", "Cocoa", "SDL", "Windows", "AppleCommon", "JoyKit"],
+  "sourceModifications": [],
+  "buildAdapter": "RetrOS CMakeLists.txt and generated bootstrap C arrays; upstream source files remain byte-for-byte unchanged",
+  "runtimeDependencies": ["Android Bionic libc", "Android libm", "Android libdl"],
+  "bootstrapReproducibility": "Official release assets are hash-pinned and deterministically converted to C. Bootstrap assembly sources are retained. Independent RGBDS source-to-binary reproduction has not yet been verified.",
+  "testedDevices": [],
+  "status": "build-inputs-audited; runtime validation tracked by RetrOS host diagnostics"
+}

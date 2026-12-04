@@ -1,0 +1,2454 @@
+Copyright and licensing comments retained from the inventoried upstream sources.
+Includes optional source which is not selected in the Android build.
+Standalone full licence texts are packaged alongside this document.
+
+Sources:
+upstream/core/deps/xxHash/tests/multiInclude.c
+
+/*
+ * Multi-include test program
+ * Validates that xxhash.h can be included multiple times and in any order
+ *
+ * Copyright (C) 2020 Yann Collet
+ *
+ * GPL v2 License
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program; if not, write to the Free Software Foundation, Inc.,
+ * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+ *
+ * You can contact the author at:
+ *   - xxHash homepage: https://www.xxhash.com
+ *   - xxHash source repository: https://github.com/Cyan4973/xxHash
+ */
+
+Sources:
+upstream/core/deps/xxHash/tests/ppc_define.c
+
+/*
+ * Multi-include test program
+ * ensure that pixel, bool and vector are not redefined
+ *
+ * Copyright (C) 2020 Yann Collet
+ *
+ * GPL v2 License
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program; if not, write to the Free Software Foundation, Inc.,
+ * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+ *
+ * You can contact the author at:
+ *   - xxHash homepage: https://www.xxhash.com
+ *   - xxHash source repository: https://github.com/Cyan4973/xxHash
+ */
+
+Sources:
+upstream/core/deps/xxHash/tests/sanity_test.c
+
+// xxHash/tests/sanity_test.c
+// SPDX-License-Identifier: GPL-2.0-only
+//
+// Building
+// ========
+//
+// cc sanity_test.c && ./a.out
+//
+
+Sources:
+upstream/core/deps/xxHash/tests/sanity_test_vectors_generator.c
+
+// xxHash/tests/sanity_test_vectors_generator.c
+// SPDX-License-Identifier: GPL-2.0-only
+//
+// So far, this program just generates sanity_test_vectors.h
+//
+// Building
+// ========
+//
+// cc sanity_test_vectors_generator.c && ./a.out
+// less sanity_test_vectors.h
+//
+
+Sources:
+upstream/core/deps/xxHash/xxh3.h
+
+/*
+ * xxHash - Extremely Fast Hash algorithm
+ * Development source file for `xxh3`
+ * Copyright (C) 2019-2021 Yann Collet
+ *
+ * BSD 2-Clause License (https://www.opensource.org/licenses/bsd-license.php)
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are
+ * met:
+ *
+ *    * Redistributions of source code must retain the above copyright
+ *      notice, this list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above
+ *      copyright notice, this list of conditions and the following disclaimer
+ *      in the documentation and/or other materials provided with the
+ *      distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ * You can contact the author at:
+ *   - xxHash homepage: https://www.xxhash.com
+ *   - xxHash source repository: https://github.com/Cyan4973/xxHash
+ */
+
+Sources:
+upstream/core/deps/xxHash/xxh_x86dispatch.c
+
+/*
+ * xxHash - Extremely Fast Hash algorithm
+ * Copyright (C) 2020-2021 Yann Collet
+ *
+ * BSD 2-Clause License (https://www.opensource.org/licenses/bsd-license.php)
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are
+ * met:
+ *
+ *    * Redistributions of source code must retain the above copyright
+ *      notice, this list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above
+ *      copyright notice, this list of conditions and the following disclaimer
+ *      in the documentation and/or other materials provided with the
+ *      distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ * You can contact the author at:
+ *   - xxHash homepage: https://www.xxhash.com
+ *   - xxHash source repository: https://github.com/Cyan4973/xxHash
+ */
+
+Sources:
+upstream/core/deps/xxHash/xxh_x86dispatch.h
+
+/*
+ * xxHash - XXH3 Dispatcher for x86-based targets
+ * Copyright (C) 2020-2024 Yann Collet
+ *
+ * BSD 2-Clause License (https://www.opensource.org/licenses/bsd-license.php)
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are
+ * met:
+ *
+ *    * Redistributions of source code must retain the above copyright
+ *      notice, this list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above
+ *      copyright notice, this list of conditions and the following disclaimer
+ *      in the documentation and/or other materials provided with the
+ *      distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ * You can contact the author at:
+ *   - xxHash homepage: https://www.xxhash.com
+ *   - xxHash source repository: https://github.com/Cyan4973/xxHash
+ */
+
+Sources:
+upstream/core/deps/xxHash/xxhash.c
+
+/*
+ * xxHash - Extremely Fast Hash algorithm
+ * Copyright (C) 2012-2023 Yann Collet
+ *
+ * BSD 2-Clause License (https://www.opensource.org/licenses/bsd-license.php)
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are
+ * met:
+ *
+ *    * Redistributions of source code must retain the above copyright
+ *      notice, this list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above
+ *      copyright notice, this list of conditions and the following disclaimer
+ *      in the documentation and/or other materials provided with the
+ *      distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ * You can contact the author at:
+ *   - xxHash homepage: https://www.xxhash.com
+ *   - xxHash source repository: https://github.com/Cyan4973/xxHash
+ */
+
+Sources:
+upstream/core/deps/xxHash/xxhash.h
+
+/*
+ * xxHash - Extremely Fast Hash algorithm
+ * Header File
+ * Copyright (C) 2012-2023 Yann Collet
+ *
+ * BSD 2-Clause License (https://www.opensource.org/licenses/bsd-license.php)
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are
+ * met:
+ *
+ *    * Redistributions of source code must retain the above copyright
+ *      notice, this list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above
+ *      copyright notice, this list of conditions and the following disclaimer
+ *      in the documentation and/or other materials provided with the
+ *      distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ * You can contact the author at:
+ *   - xxHash homepage: https://www.xxhash.com
+ *   - xxHash source repository: https://github.com/Cyan4973/xxHash
+ */
+
+Sources:
+upstream/core/emulator.cpp
+upstream/shell/libretro/option_lr.h
+upstream/shell/switch/nswitch.h
+
+/*
+    Copyright 2021 flyinghead
+
+    This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/emulator.h
+
+/*
+	Created on: Apr 20, 2020
+
+	Copyright 2020 flyinghead
+
+	This file is part of flycast.
+
+    flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/aica/dsp.cpp
+
+/*
+	DSP rec_v1
+
+	Tries to emulate a guesstimation of the aica dsp, by directly emitting x86 opcodes.
+
+	This was my first dsp implementation, as implemented for nullDC 1.0.3. 
+	
+	This was derived from a schematic I drew for the dsp, based on 
+	liberal interpretation of known specs, the saturn dsp, digital 
+	electronics assumptions, as well as "best-fitted" my typical 
+	test game suite.
+
+
+	Initial code by skmp, now part of the reicast project.
+	See LICENSE & COPYRIGHT files further details
+*/
+
+Sources:
+upstream/core/hw/aica/dsp_arm32.cpp
+
+/*
+	Copyright 2021 flyinghead
+
+	This file is part of reicast.
+
+    reicast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    reicast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with reicast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/aica/dsp_arm64.cpp
+upstream/core/hw/sh4/modules/fastmmu.cpp
+upstream/core/hw/sh4/modules/wince.h
+upstream/core/imgread/cue.cpp
+upstream/core/input/gamepad_device.cpp
+upstream/core/input/gamepad_device.h
+upstream/core/input/mapping.cpp
+upstream/core/input/mapping.h
+upstream/core/rec-ARM64/arm64_regalloc.h
+upstream/core/rec-ARM64/rec_arm64.cpp
+upstream/core/rec-x64/x64_regalloc.h
+upstream/core/ui/gui.h
+upstream/core/ui/gui_util.cpp
+upstream/core/ui/vgamepad.cpp
+upstream/core/ui/vgamepad.h
+upstream/shell/android-studio/flycast/src/main/jni/src/android_gamepad.h
+
+/*
+	Copyright 2019 flyinghead
+
+	This file is part of reicast.
+
+    reicast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    reicast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with reicast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/aica/dsp_interp.cpp
+
+//
+// Audio Overload SDK
+//
+// Copyright (c) 2007-2009 R. Belmont and Richard Bannister, and others.
+// All rights reserved.
+//
+
+Sources:
+upstream/core/hw/aica/dsp_x64.cpp
+upstream/core/hw/arm7/arm7_rec.cpp
+upstream/core/hw/arm7/arm7_rec.h
+upstream/core/hw/arm7/arm7_rec_arm32.cpp
+upstream/core/hw/arm7/arm7_rec_arm64.cpp
+upstream/core/hw/arm7/arm7_rec_x64.cpp
+upstream/core/ui/game_scanner.h
+
+/*
+	Copyright 2020 flyinghead
+
+	This file is part of flycast.
+
+    flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/aica/dsp_x86.cpp
+
+/*
+	Copyright 2021 flyinghead
+
+	This file is part of flycast.
+
+    flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/arm7/arm-new.h
+
+// -*- C++ -*-
+// VisualBoyAdvance - Nintendo Gameboy/GameboyAdvance (TM) emulator.
+// Copyright (C) 1999-2003 Forgotten
+// Copyright (C) 2004 Forgotten and the VBA development team
+
+Sources:
+upstream/core/hw/bba/bba.cpp
+
+/*
+ * QEMU PCI bus manager
+ *
+ * Copyright (c) 2004 Fabrice Bellard
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+ * THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
+
+Sources:
+upstream/core/hw/bba/rtl8139c.cpp
+
+/**
+ * QEMU RTL8139 emulation
+ *
+ * Copyright (c) 2006 Igor Kovalenko
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+ * THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ * Modifications:
+ *  2006-Jan-28  Mark Malakanov :   TSAD and CSCR implementation (for Windows driver)
+ *
+ *  2006-Apr-28  Juergen Lock   :   EEPROM emulation changes for FreeBSD driver
+ *                                  HW revision ID changes for FreeBSD driver
+ *
+ *  2006-Jul-01  Igor Kovalenko :   Implemented loopback mode for FreeBSD driver
+ *                                  Corrected packet transfer reassembly routine for 8139C+ mode
+ *                                  Rearranged debugging print statements
+ *                                  Implemented PCI timer interrupt (disabled by default)
+ *                                  Implemented Tally Counters, increased VM load/save version
+ *                                  Implemented IP/TCP/UDP checksum task offloading
+ *
+ *  2006-Jul-04  Igor Kovalenko :   Implemented TCP segmentation offloading
+ *                                  Fixed MTU=1500 for produced ethernet frames
+ *
+ *  2006-Jul-09  Igor Kovalenko :   Fixed TCP header length calculation while processing
+ *                                  segmentation offloading
+ *                                  Removed slirp.h dependency
+ *                                  Added rx/tx buffer reset when enabling rx/tx operation
+ *
+ *  2010-Feb-04  Frediano Ziglio:   Rewrote timer support using QEMU timer only
+ *                                  when strictly needed (required for
+ *                                  Darwin)
+ *  2011-Mar-22  Benjamin Poirier:  Implemented VLAN offloading
+ */
+
+Sources:
+upstream/core/hw/bba/rtl8139c.h
+
+/*
+	Copyright (c) 2004 Fabrice Bellard and QEMU contributors
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/hw/flashrom/at93cxx.cpp
+upstream/core/hw/flashrom/at93cxx.h
+upstream/core/hw/flashrom/nvmem.cpp
+upstream/core/hw/flashrom/nvmem.h
+upstream/core/hw/naomi/hopper.cpp
+upstream/core/hw/naomi/hopper.h
+upstream/core/hw/naomi/multiboard.cpp
+upstream/core/hw/naomi/multiboard.h
+upstream/core/hw/naomi/netdimm.cpp
+upstream/core/hw/naomi/netdimm.h
+upstream/core/hw/naomi/printer.cpp
+upstream/core/hw/naomi/printer.h
+upstream/core/hw/naomi/systemsp.cpp
+upstream/core/hw/naomi/systemsp.h
+upstream/core/hw/naomi/touchscreen.cpp
+upstream/core/hw/naomi/touchscreen.h
+upstream/core/network/alienfnt_modem.cpp
+upstream/core/network/alienfnt_modem.h
+upstream/core/network/null_modem.h
+upstream/tests/src/MmuTest.cpp
+
+/*
+	Copyright 2023 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/flashrom/x76f100.cpp
+upstream/core/hw/flashrom/x76f100.h
+
+// Derived from mame src/devices/machine/x76f100.{h,cpp}
+// license:BSD-3-Clause
+// copyright-holders:smf
+
+Sources:
+upstream/core/hw/hwreg.h
+upstream/core/hw/sh4/sh4_cycles.cpp
+upstream/core/hw/sh4/sh4_cycles.h
+upstream/core/oslib/storage.cpp
+upstream/core/oslib/storage.h
+upstream/core/rec-ARM/arm_unwind.h
+upstream/core/rend/vulkan/commandpool.cpp
+upstream/shell/android-studio/flycast/src/main/jni/src/android_storage.h
+upstream/shell/android-studio/flycast/src/main/jni/src/jni_util.h
+
+/*
+	Copyright 2023 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/hw/maple/maple_jvs.cpp
+
+/*
+	 Copyright 2020 flyinghead
+
+	 This file is part of flycast.
+
+	 flycast is free software: you can redistribute it and/or modify
+	 it under the terms of the GNU General Public License as published by
+	 the Free Software Foundation, either version 2 of the License, or
+	 (at your option) any later version.
+
+	 flycast is distributed in the hope that it will be useful,
+	 but WITHOUT ANY WARRANTY; without even the implied warranty of
+	 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	 GNU General Public License for more details.
+
+	 You should have received a copy of the GNU General Public License
+	 along with flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/modem/internal.h
+upstream/core/rend/transform_matrix.cpp
+upstream/core/rend/vulkan/swappyvk.h
+upstream/core/wsi/context.cpp
+upstream/shell/android-studio/flycast/src/main/jni/src/swappygl.cpp
+upstream/shell/android-studio/flycast/src/main/jni/src/swappyvk.cpp
+
+/*
+	Copyright 2026 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/hw/modem/modem.cpp
+upstream/core/hw/modem/modem_regs.h
+
+/*
+	Originally based on nullDC: nullExtDev/modem.cpp
+
+	Created on: Sep 9, 2018
+
+	Copyright 2018 skmp, flyinghead
+
+	This file is part of reicast.
+
+    reicast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    reicast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with reicast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/modem/modem.h
+
+/*
+	Originally based on nullDC: nullExtDev/modem.h
+
+	Created on: Sep 9, 2018
+
+	Copyright 2018 skmp, flyinghead
+
+	This file is part of reicast.
+
+    reicast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    reicast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with reicast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/naomi/atomiswave.cpp
+upstream/core/hw/naomi/atomiswave.h
+upstream/core/hw/naomi/midiffb.cpp
+upstream/core/hw/naomi/midiffb.h
+upstream/core/log/NetworkListener.h
+upstream/core/network/dcnet.cpp
+upstream/core/network/dcnet.h
+upstream/core/network/netservice.cpp
+upstream/core/network/netservice.h
+upstream/core/oslib/i18n.cpp
+upstream/core/oslib/i18n.h
+upstream/core/sdl/sdl_mappingparser.h
+upstream/core/ui/boxart/arcade_scraper.h
+upstream/core/ui/settings.cpp
+upstream/core/ui/settings.h
+upstream/core/ui/settings_about.cpp
+upstream/core/ui/settings_audio.cpp
+upstream/core/ui/settings_controls.cpp
+upstream/core/ui/settings_general.cpp
+upstream/core/ui/settings_network.cpp
+upstream/core/ui/settings_video.cpp
+upstream/core/util/periodic_thread.h
+upstream/core/util/tsqueue.h
+upstream/core/util/worker_thread.h
+upstream/core/windows/dynlink.h
+upstream/shell/android-studio/flycast/src/main/jni/src/android_locale.h
+upstream/shell/android-studio/flycast/src/main/jni/src/i18n.cpp
+upstream/shell/switch/i18n.cpp
+
+/*
+	Copyright 2025 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/naomi/awave_regs.h
+
+/*
+	Created on: Nov 3, 2018
+
+	Copyright 2018 flyinghead
+
+	This file is part of reicast.
+
+    reicast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    reicast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with reicast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/naomi/awcartridge.cpp
+
+/*
+ * awcartridge.cpp
+ *
+ *  Created on: Nov 5, 2018
+ *      Author: flyinghead
+ *  Plagiarized from mame (mame/src/mame/machine/awboard.cpp)
+ *  // license:BSD-3-Clause
+ *  // copyright-holders:Olivier Galibert,Andreas Naive
+ *
+ */
+
+Sources:
+upstream/core/hw/naomi/awcartridge.h
+
+/*
+ * awcartridge.h
+ *
+ *  Created on: Nov 5, 2018
+ *      Author: flyinghead
+ *  Plagiarized from mame (mame/src/mame/machine/awboard.h)
+ *  // license:BSD-3-Clause
+ *  // copyright-holders:Olivier Galibert,Andreas Naive
+ *
+ */
+
+Sources:
+upstream/core/hw/naomi/card_reader.cpp
+upstream/core/hw/naomi/card_reader.h
+upstream/core/hw/pvr/elan.cpp
+upstream/core/hw/pvr/elan.h
+upstream/core/hw/pvr/elan_struct.h
+upstream/core/hw/pvr/ta_util.cpp
+upstream/core/imgread/isofs.cpp
+upstream/core/imgread/isofs.h
+upstream/core/network/naomi_network.cpp
+upstream/core/network/naomi_network.h
+upstream/core/network/net_serial_maxspeed.h
+upstream/core/network/output.cpp
+upstream/core/network/output.h
+upstream/core/oslib/http_client.cpp
+upstream/core/oslib/http_client.h
+upstream/core/rend/dx11/dx11_naomi2.cpp
+upstream/core/rend/dx11/dx11_naomi2.h
+upstream/core/rend/gl4/gl4naomi2.cpp
+upstream/core/rend/gl4/gl4naomi2.h
+upstream/core/rend/gles/naomi2.cpp
+upstream/core/rend/gles/naomi2.h
+upstream/core/ui/boxart/boxart.cpp
+upstream/core/ui/boxart/boxart.h
+upstream/core/ui/boxart/gamesdb.cpp
+upstream/core/ui/boxart/gamesdb.h
+upstream/core/ui/boxart/pvrparser.h
+upstream/core/ui/boxart/scraper.cpp
+upstream/core/ui/boxart/scraper.h
+upstream/shell/android-studio/flycast/src/main/jni/src/android_keyboard.h
+
+/*
+	Copyright 2022 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/naomi/card_reader.cpp
+
+/*
+	Sanwa CRP-1231BR-10 card reader/writer protocol (from my good friend Metallic)
+	used in InitialD and Derby Owners Club
+
+>>>	SEND PKT: [START 02][LEN][CMD][0][0][0]{optional data}[STOP 03][CRC]
+<<<	RECV ACK: [OK 06]
+>>>	SEND REQ: [RQ 05]
+<<<	RECV PKT: [START 02][LEN][CMD][RESULT1][RESULT2][RESULT3]{optional data}[STOP 03][CRC]
+<<< RECV ERR: [15]
+	RESULT1 (SENSORS): binary value SSTCCCCC
+		S - Shutter state:
+			0 - "ERROR"
+			1 - "CLOSED"
+			2 - "OPEN"
+			3 - "NOW" (both open and close sensors)
+		T - Stocker (card dispenser) state:
+			0 - "NO" (empty)
+			1 - "OK" (full)
+		C - Card sensors:
+			0     - "NO CARD"
+			1     - "CARD EXIST (ENTER)" (card inserted in front of shutter)
+			18    - "CARD EXIST" (card loaded inside of reader)
+			other - "CARD EXIST (OTHER)"
+	RESULT2: char 01235QRSTUV`
+		Error ENUM "OK", "READ ERR", "WRITE ERR", "STOP ERR", "PRINT ERR", "READERR T1", "READERR T2", "READERR T3",
+		 "READERR T12", "READERR T13", "READERR T23", "SHUT ERR"
+	RESULT3 (CMD_STATE): char 02345
+		State ENUM "OK", "DISABLE", "BUSY", "CARD WAIT", "NO CARD IN BOX"
+
+	Protocol dumps and more:
+	https://www.arcade-projects.com/threads/naomi-2-chihiro-triforce-card-reader-emulator-initial-d3-wmmt-mario-kart-f-zero-ax.814/
+
+	Bits from YACardEmu: https://github.com/GXTX/YACardEmu/
+	Copyright (C) 2020-2023 wutno (https://github.com/GXTX)
+    Copyright (C) 2022-2023 tugpoat (https://github.com/tugpoat)
+*/
+
+Sources:
+upstream/core/hw/naomi/dinokich.cpp
+upstream/core/hw/naomi/dinokich.h
+upstream/core/hw/naomi/dinokich_card.cpp
+upstream/core/hw/naomi/dinokich_card.h
+
+/*
+	Copyright 2026 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/naomi/gdcartridge.cpp
+
+/*
+ * gdcartridge.cpp
+ *
+ *  Created on: Nov 16, 2018
+ *      Author: flyinghead
+ *
+ * From mame naomigd.cpp
+ * // license:BSD-3-Clause
+ * // copyright-holders:Olivier Galibert
+ *
+ */
+
+Sources:
+upstream/core/hw/naomi/gdcartridge.h
+
+/*
+ * gdcartridge.h
+ *
+ *  Created on: Nov 16, 2018
+ *      Author: flyinghead
+ *
+ * From mame naomigd.h
+ * // license:BSD-3-Clause
+ * // copyright-holders:Olivier Galibert
+ *
+ */
+
+Sources:
+upstream/core/hw/naomi/m1cartridge.cpp
+
+/*
+ * m1cartridge.cpp
+ *
+ *  Created on: Nov 4, 2018
+ *      Author: flyinghead
+ *  Plagiarized from mame (mame/src/mame/machine/naomim1.cpp)
+ *  // license:BSD-3-Clause
+ *  // copyright-holders:Olivier Galibert
+ */
+
+Sources:
+upstream/core/hw/naomi/m1cartridge.h
+
+/*
+ * m1cartridge.h
+ *
+ *  Created on: Nov 4, 2018
+ *      Author: flyinghead
+ *  Plagiarized from mame (mame/src/mame/machine/naomim1.h)
+ *  // license:BSD-3-Clause
+ *  // copyright-holders:Olivier Galibert
+ */
+
+Sources:
+upstream/core/hw/naomi/m4cartridge.cpp
+
+/*
+ * m4cartridge.cpp
+ *
+ *  Created on: Nov 5, 2018
+ *      Author: flyinghead
+ *  Plagiarized from mame (mame/src/mame/machine/naomim4.cpp)
+ *  // license:BSD-3-Clause
+ *  // copyright-holders:Olivier Galibert,Andreas Naive
+ */
+
+Sources:
+upstream/core/hw/naomi/m4cartridge.h
+
+/*
+ * m4cartridge.h
+ *
+ *  Created on: Nov 5, 2018
+ *      Author: flyinghead
+ *  Plagiarized from mame (mame/src/mame/machine/naomim4.h)
+ *  // license:BSD-3-Clause
+ *  // copyright-holders:Olivier Galibert,Andreas Naive
+ *
+ */
+
+Sources:
+upstream/core/hw/naomi/naomi_cart.cpp
+
+// Naomi comm board emulation from mame
+// https://github.com/mamedev/mame/blob/master/src/mame/machine/m3comm.cpp
+// license:BSD-3-Clause
+// copyright-holders:MetalliC
+
+Sources:
+upstream/core/hw/naomi/naomi_flashrom.cpp
+upstream/core/hw/naomi/naomi_flashrom.h
+
+/*
+	Created on: Apr 19, 2020
+
+	Copyright 2020 flyinghead
+
+	This file is part of flycast.
+
+    flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/naomi/naomi_m3comm.cpp
+upstream/core/hw/naomi/naomi_m3comm.h
+
+/*
+	Created on: Mar 15, 2020
+
+	Copyright 2020 flyinghead
+
+	This file is part of flycast.
+
+    flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/naomi/naomi_roms.cpp
+
+/*
+	Copyright 2021 flyinghead
+
+	Rom information from mame (https://github.com/mamedev/mame)
+	license:LGPL-2.1+
+	copyright-holders: Samuele Zannoli, R. Belmont, ElSemi, David Haywood, Angelo Salese, Olivier Galibert, MetalliC
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/naomi/naomi_roms.h
+
+/*
+	Created on: Nov 2, 2018
+
+	Copyright 2018 flyinghead
+
+	Rom information from mame (https://github.com/mamedev/mame)
+	license:LGPL-2.1+
+	copyright-holders: Samuele Zannoli, R. Belmont, ElSemi, David Haywood, Angelo Salese, Olivier Galibert, MetalliC
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/naomi/naomi_roms_eeprom.h
+
+/*
+ *  Created on: apr 11, 2019
+
+	Copyright 2018 barbudreadmon
+
+	This file is part of reicast.
+
+    reicast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    reicast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with reicast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/naomi/naomi_roms_input.h
+
+/*
+ *  Created on: Nov 13, 2018
+
+	Copyright 2018 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/naomi/systemsp.cpp
+
+// based on mame code:
+// license:BSD-3-Clause
+// copyright-holders:David Haywood, MetalliC
+
+Sources:
+upstream/core/hw/sh4/dyna/ssa.cpp
+upstream/core/hw/sh4/dyna/ssa_regalloc.h
+
+/*
+    Created on: Jun 5, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of reicast.
+
+    reicast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    reicast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with reicast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/hw/sh4/dyna/ssa.h
+
+/*
+	Created on: Jun 2, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of reicast.
+
+    reicast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    reicast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with reicast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/imgread/cdio.cpp
+upstream/core/network/picoppp.cpp
+upstream/core/rend/gles/quad.h
+upstream/core/sdl/dreamconn.cpp
+upstream/core/sdl/dreamconn.h
+upstream/core/sdl/dreamlink.cpp
+upstream/core/sdl/dreamlink.h
+upstream/core/sdl/dreampicoport.h
+
+/*
+	Copyright 2024 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/imgread/iso9660.h
+
+/*
+    Copyright (C) 2003-2008, 2012-2013
+                  Rocky Bernstein <rocky@gnu.org>
+    Copyright (C) 2000 Herbert Valerio Riedel <hvr@gnu.org>
+
+    See also iso9660.h by Eric Youngdale (1993).
+
+    Copyright 1993 Yggdrasil Computing, Incorporated
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/imgread/iso9660.h
+
+/**< Name of file for
+                                                 copyright info. If
+                                                 all bytes are " "
+                                                 (0x20), then no file
+                                                 is identified.  See
+                                                 section 8.4.23 of ECMA 119
+                                                 9660 spec. */
+
+Sources:
+upstream/core/imgread/iso9660.h
+
+/**< Name of file for
+                                                 copyright info. If
+                                                 all bytes are " "
+                                                 (0x20), then no file
+                                                 is identified.  See
+                                                 section 8.5.17 of ECMA 119
+                                                 9660 spec. */
+
+Sources:
+upstream/core/input/haptic.h
+upstream/core/input/virtual_gamepad.h
+upstream/core/oslib/resources.cpp
+upstream/core/oslib/resources.h
+upstream/core/rend/vulkan/adreno.cpp
+upstream/core/rend/vulkan/adreno.h
+upstream/core/ui/discord.cpp
+upstream/core/ui/game_scanner.cpp
+upstream/core/ui/gui_achievements.cpp
+upstream/core/ui/gui_achievements.h
+upstream/core/util/shared_this.h
+upstream/shell/android-studio/flycast/src/main/jni/src/android_input.cpp
+upstream/shell/switch/switch_gamepad.h
+
+/*
+	Copyright 2024 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/linux/unwind_info.cpp
+upstream/core/windows/unwind_info.cpp
+
+/*
+	Copyright (c) 2018, Magnus Norddahl
+	Copyright 2021 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/log/BitSet.h
+
+// This file is under the public domain.
+
+Sources:
+upstream/core/log/ConsoleListener.h
+
+// Copyright 2010 Dolphin Emulator Project
+// Licensed under GPLv2+
+// Refer to the license.txt file included.
+
+Sources:
+upstream/core/log/ConsoleListenerDroid.cpp
+upstream/core/log/ConsoleListenerNix.cpp
+upstream/core/log/ConsoleListenerWin.cpp
+
+// Copyright 2015 Dolphin Emulator Project
+// Licensed under GPLv2+
+// Refer to the license.txt file included.
+
+Sources:
+upstream/core/log/InMemoryListener.h
+upstream/core/rend/vulkan/desc_set.h
+upstream/shell/android-studio/flycast/src/main/jni/src/http_client.h
+upstream/shell/uwp/http_client.cpp
+
+/*
+	Copyright 2022 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/log/Log.h
+upstream/core/log/LogManager.cpp
+upstream/core/log/LogManager.h
+upstream/shell/libretro/LogManager.cpp
+upstream/shell/libretro/LogManager.h
+
+// Copyright 2009 Dolphin Emulator Project
+// Licensed under GPLv2+
+// Refer to the license.txt file included.
+
+Sources:
+upstream/core/network/dns.cpp
+
+/*
+	Created on: Sep 24, 2018
+
+	Copyright 2018 flyinghead
+
+	This file is part of reicast.
+
+    reicast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    reicast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with reicast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/network/ice.cpp
+upstream/core/network/ice.h
+
+/*
+	Copyright 2025 Flyinghead <flyinghead.github@gmail.com>
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/network/ifaddrs.c
+
+/*
+Copyright (c) 2013, Kenneth MacKay
+Copyright (c) 2014, Emergya (Cloud4all, FP7/2007-2013 grant agreement n° 289016)
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+ * Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+ * Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
+
+Sources:
+upstream/core/network/net_platform.h
+
+/*
+	Created on: Apr 13, 2020
+
+	Copyright 2020 flyinghead
+
+	This file is part of flycast.
+
+    flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/network/picoppp.h
+
+/*
+	Created on: Sep 15, 2018
+
+	Copyright 2018 flyinghead
+
+	This file is part of reicast.
+
+    reicast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    reicast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with reicast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/rend/CustomTexture.cpp
+upstream/core/rend/CustomTexture.h
+
+/*
+	 Copyright 2018 flyinghead
+ 
+	 This file is part of reicast.
+ 
+	 reicast is free software: you can redistribute it and/or modify
+	 it under the terms of the GNU General Public License as published by
+	 the Free Software Foundation, either version 2 of the License, or
+	 (at your option) any later version.
+ 
+	 reicast is distributed in the hope that it will be useful,
+	 but WITHOUT ANY WARRANTY; without even the implied warranty of
+	 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	 GNU General Public License for more details.
+ 
+	 You should have received a copy of the GNU General Public License
+	 along with reicast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/rend/gl4/abuffer.cpp
+upstream/core/rend/gl4/gl4.h
+upstream/core/rend/gl4/gldraw.cpp
+upstream/core/rend/gl4/gles.cpp
+
+/*
+	Copyright 2018 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/transform_matrix.h
+
+/*
+    Created on: Oct 22, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/vulkan/buffer.cpp
+upstream/core/rend/vulkan/buffer.h
+upstream/core/rend/vulkan/pipeline.cpp
+upstream/core/rend/vulkan/pipeline.h
+upstream/core/rend/vulkan/shaders.cpp
+upstream/core/rend/vulkan/shaders.h
+upstream/core/rend/vulkan/texture.cpp
+upstream/core/rend/vulkan/texture.h
+upstream/core/rend/vulkan/utils.h
+
+/*
+ *  Created on: Oct 3, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/vulkan/commandpool.h
+upstream/core/rend/vulkan/drawer.cpp
+upstream/core/rend/vulkan/drawer.h
+
+/*
+	Created on: Oct 8, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/vulkan/compiler.cpp
+upstream/core/rend/vulkan/compiler.h
+upstream/core/rend/vulkan/oit/oit_drawer.h
+upstream/core/rend/vulkan/oit/oit_pipeline.cpp
+upstream/core/rend/vulkan/oit/oit_pipeline.h
+upstream/core/rend/vulkan/oit/oit_shaders.cpp
+
+/*
+    Created on: Nov 6, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/vulkan/oit/oit_buffer.h
+
+/*
+    Created on: Nov 12, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/vulkan/oit/oit_drawer.cpp
+upstream/core/rend/vulkan/oit/oit_renderer.cpp
+upstream/core/rend/vulkan/quad.cpp
+upstream/core/rend/vulkan/quad.h
+
+/*
+    Created on: Nov 7, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/vulkan/oit/oit_renderpass.cpp
+upstream/core/rend/vulkan/oit/oit_renderpass.h
+
+/*
+    Created on: Nov 10, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/vulkan/oit/oit_shaders.h
+
+/*
+    Created on: Oct 27, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/vulkan/overlay.cpp
+upstream/core/rend/vulkan/overlay.h
+
+/*
+    Created on: Dec 13, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/vulkan/vk_context_lr.cpp
+
+/*
+    Created on: Oct 2, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/rend/vulkan/vk_context_lr.h
+upstream/core/rend/vulkan/vulkan_context.h
+
+/*
+    Created on: Nov 29, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/vulkan/vmallocator.cpp
+upstream/core/rend/vulkan/vmallocator.h
+
+/*
+	Created on: Nov 24, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/rend/vulkan/vulkan.h
+upstream/core/rend/vulkan/vulkan_context.cpp
+upstream/core/rend/vulkan/vulkan_renderer.cpp
+
+/*
+    Created on: Oct 2, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/sdl/dreampicoport.cpp
+
+/*
+	Copyright 2024 flyinghead
+
+	This file is part of Flycast.
+
+	Flycast is free software: you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation, either version 2 of the License, or
+	(at your option) any later version.
+
+	Flycast is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/sdl/sdl_keyboard_mac.h
+
+/*
+	Copyright 2022 edw
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/ui/gui.cpp
+upstream/core/ui/gui_util.h
+
+/*
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/ui/gui_font.cpp
+upstream/core/ui/gui_font.h
+
+/*
+ Copyright 2026 flyinghead
+ 
+ This file is part of Flycast.
+ 
+ Flycast is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 2 of the License, or
+ (at your option) any later version.
+ 
+ Flycast is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ 
+ You should have received a copy of the GNU General Public License
+ along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+Sources:
+upstream/core/wsi/context.h
+upstream/core/wsi/egl.cpp
+upstream/core/wsi/egl.h
+upstream/core/wsi/gl_context.h
+upstream/core/wsi/osx.cpp
+upstream/core/wsi/osx.h
+upstream/core/wsi/sdl.cpp
+upstream/core/wsi/sdl.h
+upstream/core/wsi/switcher.cpp
+
+/*
+    Created on: Oct 18, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/core/wsi/gl_context.cpp
+
+/*
+    Created on: Oct 19, 2019
+
+	Copyright 2019 flyinghead
+
+	This file is part of Flycast.
+
+    Flycast is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    Flycast is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/fonts/biosfont.cpp
+
+//
+// Build the dreamcast BIOS font table using the specified fonts with the help of FreeType2.
+// Fonts should be listed in increasing priority order since glyphs are replaced by later fonts if found.
+//
+// TODO: extended half-width katakana chars (rows 5 and 6) aren't found
+//
+// biosfont 12x24rk.pcf jiskan24.pcf neep-iso8859-1-12x24.pcf
+//
+// 12x24rk.pcf: Copyright 1989 by Sony Corp.
+//				Attrib license
+// jiskan24.pcf: Licensed under Public Domain
+// neep-iso8859-1-12x24.pcf: Copyright Jim Knoble <jmknoble@pobox.com>
+//							 GPL v2+
+//
+
+Sources:
+upstream/fonts/biosfont.cpp
+
+// TODO Dreamcast symbols (22 chars)
+	// copyright U+24B8
+	// register  U+24C7
+	// trademark U+2122
+	// up arrow  U+2B06
+	// down		 U+2B07
+	// left		 U+2B05
+	// right	 U+27A1 ???
+	// up+right  U+2B08
+	// down+right U+2B0A
+	// down+left U+2B0B
+	// up+left	 U+2B09
+	// circled A U+24B6
+	// circled B U+24B7
+	// circled C U+24B8
+	// circled D U+24B8
+	// circled X U+24CD
+	// circled Y U+24CE
+	// circled Z U+24CF
+	// squared L U+1F13B (Supplementary Multilingual Plane)
+	// squared R U+1F141 (Supplementary Multilingual Plane)
+	// start button U+1F142 (Squared S, SMP)
+	// VMU	U+1F4DF (pager) U+1F4F1 (mobile phone)
+
+Sources:
+upstream/fonts/printerfont.cpp
+
+//
+// printerfont 12x24rk.pcf jiskan24.pcf jiskan16.pcf ter-u24b.bdf unifont-15.0.01.bdf
+//
+// TODO:
+// 8x16 ascii: missing F1-FD
+// 12x24 ascii: missing 80-9F, E0-FF
+// 16x16 kanji:
+//     plane 22 additional chars line 30
+//     plane 23-28 some additional chars
+//     plane 2D missing some line 30, line 70 missing all
+//     kanji planes ok, some additional chars
+// 24x24 kanji: ok
+//
+// 12x24rk.pcf uses JISX0201.1976
+// jiskan24 and jiskan16 kanji only
+//
+// Copyright
+// 12x24rk.pcf: Copyright 1989 by Sony Corp.
+//				Attrib license
+// jiskan16.pcf, jiskan24.pcf: Licensed under Public Domain
+// GNU unifont: GPL
+// Terminus: SIL Open Font License, Version 1.1
+//
+
+Sources:
+upstream/shell/apple/common/http_client.mm
+
+/*
+	Copyright 2022 flyinghead
+
+	This file is part of Flycast.
+
+	Flycast is free software: you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation, either version 2 of the License, or
+	(at your option) any later version.
+
+	Flycast is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/shell/apple/common/util.mm
+
+/*
+	Copyright 2023 flyinghead
+
+	This file is part of Flycast.
+
+	Flycast is free software: you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation, either version 2 of the License, or
+	(at your option) any later version.
+
+	Flycast is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/shell/apple/emulator-ios/AltKit/Sources/CAltKit/NSError+ALTServerError.h
+upstream/shell/apple/emulator-ios/AltKit/Sources/CAltKit/include/NSError+ALTServerError.h
+
+//
+//  NSError+ALTServerError.h
+//  AltStore
+//
+//  Created by Riley Testut on 5/30/19.
+//  Copyright © 2019 Riley Testut. All rights reserved.
+//
+
+Sources:
+upstream/shell/apple/emulator-ios/AltKit/Sources/CAltKit/NSError+ALTServerError.m
+
+//
+//  NSError+ALTServerError.m
+//  AltStore
+//
+//  Created by Riley Testut on 5/30/19.
+//  Copyright © 2019 Riley Testut. All rights reserved.
+//
+
+Sources:
+upstream/shell/apple/emulator-ios/emulator/AppDelegate.h
+upstream/shell/apple/emulator-ios/emulator/main.m
+
+/*
+	Copyright (c) 2014 Lounge Katt. All rights reserved.
+
+	This file is part of Flycast.
+
+	Flycast is free software: you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation, either version 2 of the License, or
+	(at your option) any later version.
+
+	Flycast is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/shell/apple/emulator-ios/emulator/AppDelegate.mm
+
+/*
+	Copyright 2021 flyinghead
+	Copyright (c) 2014 Lounge Katt. All rights reserved.
+
+	This file is part of Flycast.
+
+	Flycast is free software: you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation, either version 2 of the License, or
+	(at your option) any later version.
+
+	Flycast is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/shell/apple/emulator-ios/emulator/EditPadViewController.h
+upstream/shell/apple/emulator-ios/emulator/EditPadViewController.mm
+
+/*
+	Copyright 2024 flyinghead
+
+	This file is part of Flycast.
+
+	Flycast is free software: you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation, either version 2 of the License, or
+	(at your option) any later version.
+
+	Flycast is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/shell/apple/emulator-ios/emulator/EmulatorView.h
+upstream/shell/apple/emulator-ios/emulator/EmulatorView.mm
+upstream/shell/apple/emulator-ios/emulator/PadViewController.h
+upstream/shell/apple/emulator-ios/emulator/PadViewController.mm
+
+/*
+	Copyright 2021 flyinghead
+	Copyright (c) 2015 reicast. All rights reserved.
+
+	This file is part of Flycast.
+
+	Flycast is free software: you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation, either version 2 of the License, or
+	(at your option) any later version.
+
+	Flycast is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/shell/apple/emulator-ios/emulator/FlycastViewController.h
+upstream/shell/apple/emulator-ios/emulator/ios_gamepad.h
+
+/*
+	Copyright 2021 flyinghead
+
+	This file is part of Flycast.
+
+	Flycast is free software: you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation, either version 2 of the License, or
+	(at your option) any later version.
+
+	Flycast is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/shell/apple/emulator-ios/emulator/FlycastViewController.mm
+upstream/shell/apple/emulator-ios/emulator/ios_main.mm
+
+/*
+	Copyright 2021 flyinghead
+	Copyright (c) 2014 Karen Tsai (angelXwind). All rights reserved.
+
+	This file is part of Flycast.
+
+	Flycast is free software: you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation, either version 2 of the License, or
+	(at your option) any later version.
+
+	Flycast is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+Sources:
+upstream/shell/apple/emulator-ios/emulator/iCade-iOS/iCadeReaderView.h
+upstream/shell/apple/emulator-ios/emulator/iCade-iOS/iCadeReaderView.m
+upstream/shell/apple/emulator-ios/emulator/iCade-iOS/iCadeState.h
+
+/*
+ Copyright (C) 2011 by Stuart Carnie
+ 
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ 
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+ 
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.
+ */
+
+Sources:
+upstream/shell/apple/emulator-osx/emulator-osx/osx-main.mm
+
+//
+//  osx-main.cpp
+//  emulator-osx
+//
+//  Created by admin on 8/5/15.
+//  Copyright (c) 2015 reicast. All rights reserved.
+//
+
+Sources:
+upstream/shell/switch/sys/un.h
+
+/* Copyright (C) 1991-2020 Free Software Foundation, Inc.
+   This file is part of the GNU C Library.
+
+   The GNU C Library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   The GNU C Library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with the GNU C Library; if not, see
+   <https://www.gnu.org/licenses/>.  */
+

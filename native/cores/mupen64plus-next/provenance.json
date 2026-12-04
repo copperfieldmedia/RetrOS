@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "mupen64plus-next",
+  "version": "3.0",
+  "commit": "8623e490a8773fcb6c10f424cebbdb0ac44e88ea",
+  "upstream": "https://github.com/libretro/mupen64plus-libretro-nx",
+  "license": "GPL-2.0-or-later",
+  "sourceArchive": {
+    "method": "git archive --format=tar 8623e490a8773fcb6c10f424cebbdb0ac44e88ea",
+    "sha256": "11f24aca8f84e33c9bfc5e0f0d92473ed733fab7a11cf8e111774ff07f3d928b"
+  },
+  "sourceModifications": [
+    "Append checkout-preservation attributes to nested .gitattributes; emulator source bytes are not normalized or filtered."
+  ],
+  "buildAdapter": "RetrOS CMake, ARM64, built from source",
+  "auditedDate": "2026-11-26",
+  "testedDevices": [],
+  "omittedUnusedBinaries": [
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/dbg/freetype253MT_D.lib",
+      "sha256": "c4fe7cf4248119f1cf9721b5a7e1c0147a30d0213923281cf0e829ad53511571",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/dbg/libpngd.lib",
+      "sha256": "3945cfce7bcc476df0e8a95cdd208b1fd517ef916721144fb3c4f6945edf4665",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/dbg/zlibd.lib",
+      "sha256": "2b3fb104b3bf9f5dd19ca36e3d62b207b9eb05739cdff1bd7dae05b07794ab4b",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/msvc12/dbg/freetype253MT_D.lib",
+      "sha256": "5b8c46b9db928f399a08c957a37619c233410311be143ee2894f7bcb8fe9791c",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/msvc12/dbg/libpngd.lib",
+      "sha256": "13663bc921e874c607acbbdf9d5055df12b074db177c1d8131dabe2e699ea5b6",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/msvc12/dbg/zlibd.lib",
+      "sha256": "9069220bce4aaee57c35c4fdcf5fd13bef4f7d67b25e1f5318b15db3155776c7",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/msvc12/rel/freetype253MT.lib",
+      "sha256": "be6aadb6c783a9448a2e9df3da39962e8f69f378ee579c525c79588a6aa10d9f",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/msvc12/rel/libpng.lib",
+      "sha256": "a8c9381524d7478a24cd73f73abc4b2df6f40c042930ab04928dc4d6f9817363",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/msvc12/rel/zlib.lib",
+      "sha256": "009377324c98e8702e025a3392ec27008990585242732968baa11f161eba7b70",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/rel/freetype253MT.lib",
+      "sha256": "8316dcae5dfbe25344a44429895552067c9d41a766602cfe2303e43f4d65de8a",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/rel/libpng.lib",
+      "sha256": "f34824bb4e6177aa32bf7ae34257681ab2ed30a33e496dff6b58e9e7026ade05",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/rel/zlib.lib",
+      "sha256": "9da1d2e7f34b2b3f4859ac20cf5f74153bff88a09b3e6fff540274c43a58d6cd",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/x64/dbg/freetype253MT_D.lib",
+      "sha256": "33b8920640a5eb37d527a1776f153624fab67be59ad0de79c0359bcf1b95dee7",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/x64/dbg/libpngd.lib",
+      "sha256": "84deb7f400fcbdbb23115596d1394234a3488fe0c05cdc73e33e1b7d08b50afb",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/x64/dbg/zlibd.lib",
+      "sha256": "801b203bd697ce363be2fa5c05b6be25f6e29fb8b86ee49575f440dfc6b40d2a",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/x64/rel/freetype253MT.lib",
+      "sha256": "0420625d1c86008bee850996f5ab22990d8a36a7bb829393ca1420cb2f43a5fb",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/x64/rel/libpng.lib",
+      "sha256": "c47086cd83bd008808ab627212d0b9e5b621f377fe44545e049865a6f18c368a",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/projects/msvc/lib/x64/rel/zlib.lib",
+      "sha256": "d29ce5878007c0b939c42ad7e42e72cb807654adb8d0fc92bfb0619bd97fbada",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/src/GLideNHQ/lib/libdxtn.a",
+      "sha256": "35c7f8033cba33aebd4738963a521db56de62b8e70c1b6721daa0f4d48592d1e",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/src/GLideNHQ/lib/libpng.a",
+      "sha256": "af1614b70222b6059f31f6aee7a06e7d4c6d05688a518f981a0de088cfe83316",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/GLideN64/src/GLideNHQ/lib/libz.a",
+      "sha256": "d5816bc8ac04a26cb8754f86e7c625f1587b7b9549d22615dc29b81e76b5627a",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    }
+  ]
+}

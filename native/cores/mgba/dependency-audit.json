@@ -1,0 +1,1192 @@
+{
+  "schemaVersion": 1,
+  "core": "mgba",
+  "commit": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2",
+  "auditedDate": "2026-11-20",
+  "method": "Union of Ninja compiler dependency traces for Android arm64-v8a and x86_64 Release builds; every vendored source/header classified and hashed. Android toolchain/system headers excluded as system dependencies.",
+  "generatedSources": [
+    {
+      "path": "version.c",
+      "source": "upstream/src/core/version.c.in",
+      "spdx": "MPL-2.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "upstream/include/mgba-util/circle-buffer.h",
+      "sha256": "c09bc1d686fb7256d6e256d76816badb6738e25cbfe3ab066ece75cc17bbe668",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/common.h",
+      "sha256": "32206ef5f4878aeb3af13e928c117c920493f7089b869340f8c3cadcdbae0e9e",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/configuration.h",
+      "sha256": "39e93d0f873451d0486b21283b5b28ae4fba62e87c22488211b19d97cfdfe4d0",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/convolve.h",
+      "sha256": "2af969781d09a1082af4f4976f848b20de0735d628ec403be5b6024117ab608e",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/crc32.h",
+      "sha256": "7499f24933d0334fb19704c759b134a4f83705f9e8bab3003d8f08feb1db9c00",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/dllexports.h",
+      "sha256": "96871f8861195f4ff9fedd861ff07ed5b0a10a0e7642d6a780a8221cafd163d4",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/elf-read.h",
+      "sha256": "c1546be9c8a43327a209d28982a122361b583dec79f704446c9d2838ab32e99e",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/export.h",
+      "sha256": "4858ca97fc81d3bac3dc986dec8ab093ea188a8254c3ee69362be6551f644d9f",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/formatting.h",
+      "sha256": "8b4139ebc68e74a01333f9781c9069ba7736ac89e2fc52dbc32b26dd2f77e5b2",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/hash.h",
+      "sha256": "1ed5c2e470986c2f2757614e831d5e40f8019502a4815ffebfbc0e2f79b445a0",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/math.h",
+      "sha256": "ffae0d4e16b4a78ad799e82f53d93e2d0145f878960b99787f11b819cfac42c9",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/memory.h",
+      "sha256": "509b56f31b2a279d954a16799501a1585cf7aa55f917a180432283b0205c198c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/patch.h",
+      "sha256": "c5403e3a6bb51861cc8d07d22864f384c750be64c7eeb3f20af3d76e63b5eff6",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/patch/fast.h",
+      "sha256": "85cba805323c0b324ebf26dc6a521c062f0828b3f1ad15d9c5ef20765d5e1a7e",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/patch/ips.h",
+      "sha256": "9331d2992da7f6430a1dd5b2245343d6bee5e94674e6b3d9770f3fe272ad2747",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/patch/ups.h",
+      "sha256": "af18255ce025269c51b60bb9b12be78977e0a7b4ddc6c3a2f2e3691c719452d4",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/png-io.h",
+      "sha256": "33624c35837b8103193f0e34e931dd2051dbd962f551ba4f54d266081edd49cb",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/ring-fifo.h",
+      "sha256": "ac2aa7c3f45407f52d5184b94ea4a6f6ae91f15c1a667e16ccdfaa8ab25a7125",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/string.h",
+      "sha256": "57fd4f86fd4287792d31c24ecd8c3b02d72a4817faa7a02cfbf3a62ec5dd9f8e",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/table.h",
+      "sha256": "e30841e105b4f70e917c6d758e1d78fab8068d5461198abcf765a0cb31aa046d",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/text-codec.h",
+      "sha256": "1bcf6f63023afe74a00751adacd2f3c3fab193fab786f846ae3dc2eba130ccf5",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/threading.h",
+      "sha256": "b2d1e4752e5c7c6df9a9e1258a35b503927e844117b66cd52298403137bc94eb",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/vector.h",
+      "sha256": "8802a31ef4b3d365b4a0fcef51cab9f6dd983e3e907e7ecacfb5856290d899b4",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba-util/vfs.h",
+      "sha256": "8d9ed7ad48a81f8395f39d798bad4303cdacefcc85d8cbb7e556a8e246502dae",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/bitmap-cache.h",
+      "sha256": "8e73f5b45f4530e3c9bda1dbe36e6a3cc161bbb40782c85489871d98c2b54c55",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/blip_buf.h",
+      "sha256": "47fed07aa5a07231018b5f50c4884b1996a75f798d6a4dc48fcb2e88877c1991",
+      "spdx": "LGPL-2.1-or-later",
+      "evidence": "blip_buf source notice and src/third-party/blip_buf/license.txt"
+    },
+    {
+      "path": "upstream/include/mgba/core/cache-set.h",
+      "sha256": "f802a6ad6b34152e472d4cb54c3fbc57f241f1e3a38a77bc066f9e8945502052",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/cheats.h",
+      "sha256": "877337c9083637e274d643f4f06e47d184ea5e2afc96d83d26edb3aed5687bc2",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/config.h",
+      "sha256": "e8b8fd5b325d6b01e3c9595f4c1af07e8bf0ec42b94ae36783ec05f4011fc2e8",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/core.h",
+      "sha256": "958eda4ce9d37a69a73150359ee40b9637195fd641529ec9a47d0990d70f4dbf",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/cpu.h",
+      "sha256": "e3f510004eabd0271a6bc0af75b002835c42e74eaa3ee6c62e3a9e18878c8328",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/directories.h",
+      "sha256": "753e2fce69a5f9867c1a6d5e66c7ba24ceda79a197a30ae8ca1223d12cbf20f2",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/input.h",
+      "sha256": "95f6b893728ba6b09e8928025273b0c23b316794eb28137eb1b4c3683915d916",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/interface.h",
+      "sha256": "632e412342603190d303b57268231879291972e3f8f4da35069eced6b3c2c22e",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/library.h",
+      "sha256": "f8a1ddee2c98f51915f3e93345e2423fcc86f34de5393f1ab264a5fc4a615e8b",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/lockstep.h",
+      "sha256": "753e2ecf088ad1928e031756699b55ca5d560088acc168f4abff6b705e3710d1",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/log.h",
+      "sha256": "5155659644d789527d1f3de44d076e41d45c5596bb98ee5fa6407bc6406ef514",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/map-cache.h",
+      "sha256": "ba5256c20ea1800650e7f08c9fef58f772cf7e327dcbb855b62c563ff9a1a296",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/mem-search.h",
+      "sha256": "0e03d1db451be16ff1584a176dd67acfa7daf9866f34e3fdac1164d4e16f84e1",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/rewind.h",
+      "sha256": "f84aeda775ea7a0918774c8ad1d92fee5739814c2104c69140baa1d70a192826",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/serialize.h",
+      "sha256": "861e7f76808e983c61c317ff4dc49da4fe3b4e021a74d61b07f4d1725f8b60e9",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/sync.h",
+      "sha256": "b635dcfb8418413e025cc2b56e34d6f02881de770b28705f97055d68564e9cbd",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/thread.h",
+      "sha256": "4ed4dbc9a48c4f7216f2efbac5169a90baec417ea6fa423a8fbbd4fff2be76e3",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/tile-cache.h",
+      "sha256": "2e610b78a489b8ab6a081beb90dce833e3af42d76ae1123ef589109013a119a2",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/timing.h",
+      "sha256": "0bc98ea66ded4856a258786dc19c3c2a6e19cf4c1046211b93d9304729aa1915",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/core/version.h",
+      "sha256": "e4795aa1d78cfff79cb667d47576d9ed710aa823ffd5670c2f15a4baad51891a",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/debugger/debugger.h",
+      "sha256": "3adef1fb04dd0c52b1cbf73920c5059982efc7963f05fbe431e08807760f64db",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/feature/video-logger.h",
+      "sha256": "ab0531f6900106c037b3e3d6a58fbaf305f42f500d92fd37feeafee7bb3ebb1e",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/gb/interface.h",
+      "sha256": "1e4fd12fea5396cd079a9dbe6bbb9855c11dc635a605dcd08fcd004a6ea8a2a4",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/gba/core.h",
+      "sha256": "9e9eb686f85856a6c9b659f0c99d4eb5f5c831120970d616f8554a448f558c8d",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/gba/interface.h",
+      "sha256": "7a96268400961c7e8ee633916344657f3e11cac667ec181c9de7e748b54087b9",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/arm/arm.h",
+      "sha256": "dea6a59d0f8a8cb553cd414b54e1790ff03d5107725830a4222b679f54247715",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/arm/debugger/debugger.h",
+      "sha256": "8e6eba97c6507fa405bef3bd10f7049c91216489be67e11b59610153895da3bf",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/arm/decoder-inlines.h",
+      "sha256": "216481c93aec0456cba015fcb224ac737d727534fc98243d61bfd91ccde7a84c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/arm/decoder.h",
+      "sha256": "eef567bca60504f2a722f5196017d11368a2d4943490bc37d57ada2226266677",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/arm/emitter-arm.h",
+      "sha256": "353a1b887bb0c50e0397efa6fdd7a6f6cada8c3aaedb6bb57789b36cc358cf57",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/arm/emitter-inlines.h",
+      "sha256": "693c06f0336b5b47222529a4125d04f60ba855d3d559ea256611c7c2cf7bbaac",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/arm/emitter-thumb.h",
+      "sha256": "b7a0167782c8fd63665345ed4520bd00a530e792be712e111bd9b056900b7353",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/arm/isa-arm.h",
+      "sha256": "619d6208fdbee4f15a7120c3e6f8300cc24c4390373d83586b8c883d83b9f65f",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/arm/isa-inlines.h",
+      "sha256": "17d976d898d9e412f863ea5a1ff41bde3232c16c13e08f9b0f9350a911e269a9",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/arm/isa-thumb.h",
+      "sha256": "a3c88e85789f261947ad3eb2c3831b51ddc193d750be24acc6eb5de069ffc7a0",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/arm/macros.h",
+      "sha256": "196d6bf1210d223dd58930908dcf5d538a7111fe93e0a0b36b45721cd93dbad9",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/debugger/cli-debugger.h",
+      "sha256": "ff503c7518b79073b54f162eaa7341bbcdfb12d9a6becbb4fd96f22f58fa6d54",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/debugger/stack-trace.h",
+      "sha256": "7129735a8dae5bb5d3eb5f47fd97b08f300f4c522694127e2bfa0e9c3946c5e7",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/debugger/symbols.h",
+      "sha256": "a711c430b70bf8da14017faffae3f1ed14492a7821131f174fe1233c01eef74e",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/defines.h",
+      "sha256": "8d98c804c9072f9b9f96f23daf78b14fca63bdd2417d785f2c29d8cd0359125c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gb/audio.h",
+      "sha256": "197c46af437ac43bfeaa120a441c3d004b6101d9a909d77e5a9d70e27213732c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gb/gb.h",
+      "sha256": "0d248e1aa80540291edccd3cd167daee68e3a046d340d9f31242023fcc232ae7",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gb/io.h",
+      "sha256": "07beff56fb039fd7ec7c0ccc3e759896f0c9f4b3cb359855fbafaf8fea7deb1e",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gb/memory.h",
+      "sha256": "6bb25f81a3157ce27a647da96d72ff8059f7a0aaae5af05bbf69b63885fc706d",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gb/serialize.h",
+      "sha256": "469dad42bb2a50eee16db3634a4735b4bc33d5e6defb9236840463d1f695e433",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gb/sio.h",
+      "sha256": "23b56bc996ff44c27f70b0a9e90cc222d0b15519881f93fe9ec129b425d9d4d4",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gb/timer.h",
+      "sha256": "2cac195e9dc0481562022bf78ff9061df7420def35e4a4567958dbb9bcf52f5c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gb/video.h",
+      "sha256": "171d33dd4decaf5a310d4381d9fbd69528816fab98e73bca4db04872f7e8e6e5",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/audio.h",
+      "sha256": "ee435341f9295e643ef871978d2d0abac0216104a78f32b80a6e4496786b3add",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/bios.h",
+      "sha256": "043287fc33b6261e0495950688e049ccce0f9d04189461e9ba09fba1edede6a3",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/cart/ereader.h",
+      "sha256": "387d2700f1441e6f1b8cc430d56072a22371e0153564d794e52b4d9c2a04ca1a",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/cart/gpio.h",
+      "sha256": "1b435f7a45f1ccc2fcb34ce800126452304137b51db91a43f0b9fafab1a9cde4",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/cart/matrix.h",
+      "sha256": "c6ebe5d3fd60cece4303934609083f8cd541d481ed97d5a61287db25fb845344",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/cart/vfame.h",
+      "sha256": "9d1f446ef59bd8ebe4a72cfbbfa325be19b35546fc2be99bba3baa2200da06d4",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/cheats.h",
+      "sha256": "c31afd8272c05b46cc527ca37ce5979799ff48830e5cad1fe1145212a08efbf2",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/dma.h",
+      "sha256": "fe3a72e9613e5d66461dc10e37214beb3b3a5f7dc78bfecc9f8c00b900f68762",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/extra/audio-mixer.h",
+      "sha256": "98324104bd50a31377ff4192264a73b94ebbb46ad5e3dab4fa9cc2a951561a13",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/extra/cli.h",
+      "sha256": "78f2f689f0c1c684210c8f79c1ae8a4a850f73fddd9d3962471710a21317c5cd",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/gba.h",
+      "sha256": "853ba5061de8cf4efc8717ada08117525cf2028a4bc00a440fe4a2607130fc20",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/input.h",
+      "sha256": "1727be752313582e8ccd1205121d8b8a5733997fdeef472d45a7aabd47f143f6",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/io.h",
+      "sha256": "e6d06088b0ad061d9e4cf4221dcdb67d849db1db1c665fb9b80d2d89527d9362",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/memory.h",
+      "sha256": "bc959b786218da4ce1a8215be66fb907aa25d32bd7c76a0493b9def4f9992ad6",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/overrides.h",
+      "sha256": "5981802a7c1526bdcdd5fd3f3cd851615364dc97cfa330b4ffc1d5d429a8efdc",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/renderers/cache-set.h",
+      "sha256": "8a6051486d4ddb5b9fe6c17eb79fb8ec6ccf9081de92234f0eb54b62ac24fc7c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/renderers/common.h",
+      "sha256": "724c72982422c02cb42ee39a7b39bf479bffe5318088ab077c68c9d496869801",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/renderers/gl.h",
+      "sha256": "e35f8584193b291bd733e67c6ec51aca96c37c685ca6f7d255169ed242b2c8e8",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/renderers/proxy.h",
+      "sha256": "630be0a8b390728429760da6e47a875d849c86a86e56f85ec65906b0500ecb46",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/renderers/video-software.h",
+      "sha256": "732d6ff30f394bc3cef89272fd63f29038f75e64915b3a5e0e1c7b2c09ccdf0f",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/savedata.h",
+      "sha256": "c0cc8013e2385871d202d27cd844f388f94f3d30d6fbb6ea2ca67a6b3611e170",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/serialize.h",
+      "sha256": "25d3f426b98b86b5084ad46efc22e3510f0c9e49138bda733f186db47deddaa7",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/sharkport.h",
+      "sha256": "e91b025a8219c650624f286a38f25f8dbbf462225843bfdeaea67d3a37309db4",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/sio.h",
+      "sha256": "ebeb48bfdf18ba3525513f7a772c64584c7476bffebeeba2def1f7df4b8ba1d7",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/sio/gbp.h",
+      "sha256": "4abc64cc8540562d6a8905dd0e1c4d3e6f080f47c41c62f37fe5ed82de43eb46",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/timer.h",
+      "sha256": "0ef8ecd7b1844a7e2498e7dce7c020d3a65ecdae0fb181fec9d4a4d64042a1a6",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/include/mgba/internal/gba/video.h",
+      "sha256": "c1adf164b0f88680c5dbba2742f48a86caa4b7a9564998507d99e8479c42a328",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/arm/arm.c",
+      "sha256": "16205d016e4d61a1c1f0b53e1fd3035b0720b8cf5f871b511a6f5495b6f6f442",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/arm/decoder-arm.c",
+      "sha256": "8423b699b14681c8be12b3893865a10cb0bbb5281c88f9a0e7953338711a1083",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/arm/decoder-thumb.c",
+      "sha256": "627e5919e13c5c909193839c0fbc8069f55fb1e173c03d4ed5956e4168c1f4e0",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/arm/decoder.c",
+      "sha256": "c35c0b2c43876bb7911f9d2be83d4b63dca6c16e640f1ffd20a073972dea4408",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/arm/isa-arm.c",
+      "sha256": "da9596b50c3996fa142d4a1808329a9b530f0b5285359b4950bc4aa168e3523d",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/arm/isa-thumb.c",
+      "sha256": "edcdcd3d23c3fee400ed7110fe3ae608d461ec04b3feeb7fb189c80c4e995d0a",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/bitmap-cache.c",
+      "sha256": "678981f4f49a59a39dd674fe69f75b2477e892cd1c8d6e1bada95d0689943405",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/cache-set.c",
+      "sha256": "33eab461e4ba6a0bb86633ef19e3b73f2c196f082350143bc0e76c2d3a4349f2",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/cheats.c",
+      "sha256": "5e7808a1422bffa10194035a574370c5c8aea67ec30db4f956a9525704ea2521",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/config.c",
+      "sha256": "9005296524bda62b800f13e1f010cee10957f9e835649be0f6e7159a0faa97d2",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/core.c",
+      "sha256": "3b2d739c30c19195378b8dfead22cd0b4746bd1592624203c0a99a2e1eaf07d4",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/directories.c",
+      "sha256": "9863749cd86d8caf64817cb7a6b4f0a89209770b824d6843e4e23118d7bb5363",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/input.c",
+      "sha256": "c7e2f3c631ac6c98199a2277cade4c7de28a5fcfbf3a930bff86493af94d01b7",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/interface.c",
+      "sha256": "f0125d039140796910d61abf520f74713bd3b0608a19428ccdc207234e98d946",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/library.c",
+      "sha256": "ebadbbdc559128f43052e14f94eef66701245ca58465df383ce9b71fff5bc7df",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/lockstep.c",
+      "sha256": "91a709dcb470411dc1feab29c77d6b4f987241c89d8d10e5193bf988a7dae7d1",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/log.c",
+      "sha256": "4e5ec86ac64bdd32b5829b9b7adf49403e1abc0a95fcab7edf7c727e823bc5c1",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/map-cache.c",
+      "sha256": "9ecb8fa121dd8b4317771a857e1e3d1f95bdd17430468031b07119bd5ec81edb",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/mem-search.c",
+      "sha256": "da1219a7f3d3702b5adf9bbb25d72a760b8afa0b9f8c135562a89d3704620d1c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/rewind.c",
+      "sha256": "7abfd2d9e8ea6e8713f8bf8b6a210567296b1eabbf0277d26a7bdc16dbe43e82",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/serialize.c",
+      "sha256": "5d74365bb68d07fe50eed508e4fa0358abe9fcbac51a7f8955a0eaf97721a7d8",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/sync.c",
+      "sha256": "e170a88f44e5e0a5ea990bb550d0e1bbf90add5a4435633ea346fde89015074b",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/thread.c",
+      "sha256": "9ff78e51930fd7601e2d10e63ddf113831b1db5d1ad8539966971c783d87bdfd",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/tile-cache.c",
+      "sha256": "81ec234e58f241f943bf91a7ead980656fe34d126da6df9111d0a3f9796bc3d5",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/core/timing.c",
+      "sha256": "f1290a60ea28cce32ef54c383397b2e2beff852dc02f8d44a69ef78ca7989d51",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gb/audio.c",
+      "sha256": "4371900ae3e305b56f6e674c8595cd19a538efb1af6a37dadfffb04f77edfdc9",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/audio.c",
+      "sha256": "32f8067d09c80b3e77bedc16d52f16a3b4ee7ba099a6cd24e8d5cc8579729a7c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/bios.c",
+      "sha256": "8885962e1ca2d8c79a7f13a5d1e074bb2b39704a64aa164f76e1506868c8759a",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/cart/ereader.c",
+      "sha256": "a5b906e1994ff447594f424bcc579c233857426f60e621a8281dd851fc02ab16",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/cart/gpio.c",
+      "sha256": "e1adcdc69ca7b81fdfb28a1d2adaa63a2e5f3b3e523121a044a12d14fbe63aca",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/cart/matrix.c",
+      "sha256": "c649f5d4dc9e540663016b4684aa5e29785816cb2f49689f2a290435960f77cb",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/cart/vfame.c",
+      "sha256": "46587c18eac913230ff677f1bdb5d6e29e573434f6e498cc785c1e672a001776",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/cheats.c",
+      "sha256": "238023d76e85448a4fd15f1c2110b1635b368895fbb90449f88bfcba1058ad3b",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/cheats/codebreaker.c",
+      "sha256": "b3e3c6eeeb19233ba96f2a4db02d6669d176c8c1ba6177b11efbfac418149eb1",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/cheats/gameshark.c",
+      "sha256": "7b21516fdcc14f54cd8407ac155a84faf68e3e7ff7cda8caf34c1e9dd4b41b7f",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/cheats/gameshark.h",
+      "sha256": "981e7b51ab6e0bff08fa5b0348bd3a8ae127d45b3c904a6630926aceba5eebe7",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/cheats/parv3.c",
+      "sha256": "d2b6fb30a6ca20f864cb02483c6a98cefeec8e6edefcabbcf92a8e08b12e6f1f",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/cheats/parv3.h",
+      "sha256": "91e37bc7c3605963412f1ca9c6a3a95d1b41f1bd61b7acba4e0a2d09a953dcb1",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/core.c",
+      "sha256": "57cc9ac807357a5bf27a5e44aec83e3e0696e7be41bddf26ac4f653aa23fc723",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/dma.c",
+      "sha256": "83f1ff180942907d274208284d3d5d9148bbcb9e60ab51302bf59933d1ccdb41",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/gba.c",
+      "sha256": "92b0fd214bfa563a1694921661c4413ffd96871cd6162cd762542fb5c2a2c098",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/hle-bios.c",
+      "sha256": "3a8986af2d872fb0b8cb59ed653e294675732f4286f81274fdabb3e6bb9375b2",
+      "spdx": "MPL-2.0",
+      "evidence": "Generated from retained MPL-2.0 src/gba/hle-bios.s; upstream generated C retained unchanged"
+    },
+    {
+      "path": "upstream/src/gba/hle-bios.h",
+      "sha256": "09b0e668be2085f795e16524dc17500b797edd3196c948ebb8c94d9e91bfbe2d",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/input.c",
+      "sha256": "f138a40daa315051b7504067d60f87d3db2f7070a3351019667c64e3d8a40d87",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/io.c",
+      "sha256": "bad3cda245d78e2d51669bdb079918537d9fe60c17e78810e216e444ea0149e3",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/memory.c",
+      "sha256": "3cb9a1595e36f11cd712407c559064dda781ab85cce7e5e3e3b9883b1f2ba19a",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/overrides.c",
+      "sha256": "aaa862f7734b8ffec369137ad0a67c3bfb7f1e3f0e2ae14614ba86ff803d2f1f",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/renderers/cache-set.c",
+      "sha256": "a862a39f7939ac24ce4d1fb4145c5d72912712ce725629aa31b34e466f9aaa99",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/renderers/common.c",
+      "sha256": "f569d0409b3c02d1c7a6591f7ebd32a324de4e89fdbc8f261de9955f02ecca59",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/renderers/gl.c",
+      "sha256": "6b968e9ef7cf30962cda29832cb6e4471cd5591f9cc4202f5e787eb0dc75262f",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/renderers/software-bg.c",
+      "sha256": "6c7a37fe6d78959857e114e157d41706908484145552ded2417fd50a67eb36a0",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/renderers/software-mode0.c",
+      "sha256": "7597ffb195ebb6b5a357975f2228d343c12ccefaa987251527433784fe055e4b",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/renderers/software-obj.c",
+      "sha256": "968a7ae742c301d0147b2fa4bd5736c1a77a4e67a045a4d875e84e198f14d8d5",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/renderers/software-private.h",
+      "sha256": "388d68b65e80d18a7300be1ffb00dba0a907ed49b88b35b32c0dcb2817863f64",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/renderers/video-software.c",
+      "sha256": "02ed5ff733826537260af4d426140021ee5630177a41c89a50e3576b6df1b6d3",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/savedata.c",
+      "sha256": "73b5ea9267203fe00eaf13f9eac0e5b2db883c1dbf9506cc66a36c8c9e178acd",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/serialize.c",
+      "sha256": "50bb039b668ad2ac725aeca9f863fda1fa0d22ec168fbd02fc92cd07f9e60190",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/sharkport.c",
+      "sha256": "3eef63e21f2a8eda289f3713958327bdfeeb5f5e5375462002212c3f8dddaf6c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/sio.c",
+      "sha256": "e4baa206d23d8853ec685c3190ad1e9619101aba2462d8ed14c7adf6215894a1",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/sio/gbp.c",
+      "sha256": "6de85fe837ee51fd5ef486ad893ade5dda05fc6938d6888aab10fbc2939659e9",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/sio/joybus.c",
+      "sha256": "65db723ab0553ce4996e0a6668eff0b81b9c875fd1d34f38b95cbb9b36a2dbc3",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/timer.c",
+      "sha256": "318054f31c767090b907fe2a32f65f878a702e339468c727a54c6f2b865b83f2",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/gba/video.c",
+      "sha256": "c99391529cce6729400ae199ca9ddb65fec7c0d7f1945d214b8941c61e1e694c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/platform/libretro/libretro_core_options_intl.h",
+      "sha256": "d383e4ffa358949dd96b30891aae62c6653040891c7f24019871e039263fd10b",
+      "spdx": "MPL-2.0",
+      "evidence": "Project MPL-2.0 LICENSE/README; project data/options file lacks a separate per-file notice"
+    },
+    {
+      "path": "upstream/src/platform/libretro/libretro_core_options.h",
+      "sha256": "0c47d61704685988f309f90b4c2500dddcdb9c4e308d49b220752f2122682c2e",
+      "spdx": "MPL-2.0",
+      "evidence": "Project MPL-2.0 LICENSE/README; project data/options file lacks a separate per-file notice"
+    },
+    {
+      "path": "upstream/src/platform/libretro/libretro.c",
+      "sha256": "bb31a4993ddf85029f30d4d2756923eb6105062326eb902c398cb1980ba19e48",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/platform/libretro/libretro.h",
+      "sha256": "7e61792e17843954a71bf52b2e88c571baa07436519fa708ed487785a109ceb8",
+      "spdx": "MIT",
+      "evidence": "Explicit RetroArch-team MIT header"
+    },
+    {
+      "path": "upstream/src/platform/libretro/retro_inline.h",
+      "sha256": "15afcff012f4e22b6a1248993280897fbeadea088d3e8ac29964fc14345d162f",
+      "spdx": "MIT",
+      "evidence": "Explicit RetroArch-team MIT header"
+    },
+    {
+      "path": "upstream/src/platform/posix/memory.c",
+      "sha256": "3864d8aa21e852b64080d4c8365cf2399f755c6b7f95fbbcc78e21b24b030f06",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/third-party/blip_buf/blip_buf.c",
+      "sha256": "adce27f959bb0d07182197b6a6bc3be509a2fa4f80777f6858b80f4dc307ba04",
+      "spdx": "LGPL-2.1-or-later",
+      "evidence": "blip_buf source notice and src/third-party/blip_buf/license.txt"
+    },
+    {
+      "path": "upstream/src/third-party/inih/ini.c",
+      "sha256": "3b02e8d55096b9ffe4a19b1340567986d5b09183e877436151acb4ffaa953aa2",
+      "spdx": "BSD-3-Clause",
+      "evidence": "inih source notice and src/third-party/inih/LICENSE.txt"
+    },
+    {
+      "path": "upstream/src/third-party/inih/ini.h",
+      "sha256": "05d9720337555572f2188fafafcfabda369d05159234f28a72738aab71996628",
+      "spdx": "BSD-3-Clause",
+      "evidence": "inih source notice and src/third-party/inih/LICENSE.txt"
+    },
+    {
+      "path": "upstream/src/util/circle-buffer.c",
+      "sha256": "ca915a8436dd88117617c03c8e27eba83860094e270039263168ce45916fe2a6",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/configuration.c",
+      "sha256": "975856443583e8067cba5c089d4bb9a17bb668b5d4690b312afe6e7a1a0ffd0a",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/convolve.c",
+      "sha256": "c5da3dd31eedb63e265e7c6de78c49b69b1731de41be589cdf1bcf13af6d2773",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/crc32.c",
+      "sha256": "6c31a8d9138e4a4bb2b71bb209bd74e1939896d2e14e87d24bcae670149bc60a",
+      "spdx": "LicenseRef-Gary-S-Brown-CRC32",
+      "evidence": "Explicit unrestricted-use grant from Gary S. Brown at lines 1-3"
+    },
+    {
+      "path": "upstream/src/util/elf-read.c",
+      "sha256": "c58d8e39e599dc131780cbe518fbd2cf3bf0acbb95641a05348aec9ae8bf5522",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/export.c",
+      "sha256": "cddea534465d3e17726fc7aca674465e854ef394711b49e89800a07ea8f2c5de",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/formatting.c",
+      "sha256": "932d268ce1e377b30ac1ddde413a60d1191652277ff2e683ccb78d73facf2e47",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/gbk-table.c",
+      "sha256": "16c66002fa9ec5f0cc1e0113f74526ec7e675b43bf3c3dfb55e509575fc6f0d6",
+      "spdx": "MPL-2.0",
+      "evidence": "Project MPL-2.0 LICENSE/README; project data/options file lacks a separate per-file notice"
+    },
+    {
+      "path": "upstream/src/util/hash.c",
+      "sha256": "5e5a76fe4188c9ce5c0732c99e8dcba41e7fe872fb72c9085ba422ff4a5fd454",
+      "spdx": "LicenseRef-Public-Domain",
+      "evidence": "Explicit Austin Appleby public-domain dedication at lines 1-2"
+    },
+    {
+      "path": "upstream/src/util/patch-fast.c",
+      "sha256": "b47045d060dacbc2547f29369237778b1fd249d353b1915833392fd625ecdf9c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/patch-ips.c",
+      "sha256": "3afdf744b6b977204f22d63478aef0c222a224089de09881803955255f8d7f11",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/patch-ups.c",
+      "sha256": "7609dd234a2beb1be30f07f2850c7e7881735edbccdab2ce4f7408718ad877b6",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/patch.c",
+      "sha256": "2f013a9f78697bbb3f376122375cf258a7388d933e7f732a5ec678890da1a7ce",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/png-io.c",
+      "sha256": "1a0831d553b2b878c7f1aa3d530730151a70542a046818c396b0958048a75287",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/ring-fifo.c",
+      "sha256": "4b1b4be2e5f21930e9e4952a9cb91dd3dc540fc9df5d352df81616d20f3a3e34",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/string.c",
+      "sha256": "95de93ef09da2cef1dc7af2e5f1cad1d238808789a2fc873f4c70096e3efacd1",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/table.c",
+      "sha256": "d59aa678801d6dabcb3b5ab7f818b184cf72eefdeb62462c5b634b279747897c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/text-codec.c",
+      "sha256": "d05f9b9250ec39810c77ca783d32d6d1791a60d44ba0906dc53db382c52851de",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/vfs.c",
+      "sha256": "64d688563c26d2ab6cc933ae8fe4524f2542dee197c786b6a78631ceacb2903b",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/vfs/vfs-dirent.c",
+      "sha256": "a5572f969bd358a1ce14b779d423a4f7af928766dc9b124ff0bbb4e7fe67c15c",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/vfs/vfs-fd.c",
+      "sha256": "0073a68b6688f1baa26acaf609af52e9f29308605e449e7c3182c9f4d768da44",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/vfs/vfs-fifo.c",
+      "sha256": "5e9515e0b98bf12f9e2c90aa46406a7911cd15a319151f62028fa74ff41f5c87",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    },
+    {
+      "path": "upstream/src/util/vfs/vfs-mem.c",
+      "sha256": "1365f822040c899d225179ba2847eabc6981f16b8c5016fc216eba44d31a3646",
+      "spdx": "MPL-2.0",
+      "evidence": "Explicit Mozilla Public License 2.0 file header"
+    }
+  ]
+}

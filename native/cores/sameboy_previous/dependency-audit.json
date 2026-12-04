@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "core": "sameboy_previous",
+  "version": "1.0.4",
+  "commit": "98da08c3117a7bf39c7329fc662c0d18cb54707d",
+  "auditedDate": "2026-11-20",
+  "method": "Union of both Android ABI Ninja compiler dependency traces; source/header hashes and generated bootstrap equality checked. Toolchain/system headers excluded as system dependencies.",
+  "files": [
+    {
+      "path": "upstream/Core/apu.c",
+      "sha256": "1782bdf7eab824ebab3760405cfd0fe2a9bcf707ffe6ffbf95009fc02a9e0764",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/apu.h",
+      "sha256": "0b12c5f79ae7b1ca707d99c893d4735d15c1dd90f9b989d36eea1bbe3571e011",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/camera.c",
+      "sha256": "37f594a2400144248cfead2745f7eed67c922bdc8e13d0609f3c9b1c73486dce",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/camera.h",
+      "sha256": "785d2d580d9666fe39b84b4b2c90d2f65cbafa335fe69400d45b242d48ef36a5",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/cheat_search.h",
+      "sha256": "78c409310f99583d3207a33c8b674b1c2e577436a25e73b05912456bb0401a62",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/cheats.h",
+      "sha256": "f72d10d74ed5bf920f5a8b364bc0f56d13e1ad410e51a6c08a89e1bb9b6f1657",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/debugger.h",
+      "sha256": "855d7687e3060e87d6885318460e32b1d98272d1a8ab8d36960b24ba58e5e836",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/defs.h",
+      "sha256": "29648dcf86e4ba406b92552d4a97779dd8045667fa3b0ba5eff3a0c784a4ae82",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/display.c",
+      "sha256": "5310657a0e63938760c29d9983f094cd0a4c242e8573a970897c738e7ad8498a",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/display.h",
+      "sha256": "54e1d7d0ad4c9b10a99459017921bad1b4e072c04328f1cc3f6f20e76864bea6",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/gb.c",
+      "sha256": "674542a1070f3e3954c94a19218b348cc363da0fd2308b07a5e46a23f5f18517",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/gb.h",
+      "sha256": "deeba59267a0039b75fd43b44b678481c6af86327e468e9ec523908cc552ca8e",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/graphics/agb_border.inc",
+      "sha256": "2164973302a694e838dfa734cbfd3b04aa2f074c5afb053883a92683a5f90b0d",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/graphics/cgb_border.inc",
+      "sha256": "7f059387ffac22b9bd300129903afb0e25983834cc8c4d10d16860dda0c019d7",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/graphics/dmg_border.inc",
+      "sha256": "5b322d9ad2cf5f263ea565df1cc713dcb482450847aaec001ff38fd2ad4d2cba",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/graphics/mgb_border.inc",
+      "sha256": "7edb6bc19bccdd169421dca468164e35b8792d53b9544de8016ab28735ad1ab1",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/graphics/sgb_animation_logo.inc",
+      "sha256": "3a712834037e90bde4265e471b783dbe26753589547efded2d9f0176acba8368",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/graphics/sgb_border.inc",
+      "sha256": "ce9166cd3a40debabdfb4c1cee6564202f196f6fed07e0ae07aa4d33dfc551d4",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/joypad.c",
+      "sha256": "973bd7a0224924c4aae82b8ddc7587e0162432f18ec4de2f2a6f23121da4abca",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/joypad.h",
+      "sha256": "f880ce4021dfd694a0690bfdacc1e06504f424a6709cee28dfd1e052f97386c6",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/mbc.c",
+      "sha256": "7d3fbc0539ffbd8761de67a7d30fcae1300d723f1bcde5a596efbb37b5d053a6",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/mbc.h",
+      "sha256": "5c7de956e583e348eace870295ca1c2ace29a1c97cf9f8d1db5d9d7fec5f03d5",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/memory.c",
+      "sha256": "ce0938be3856a6f6af0bf6e13a8920fdecbb4156cea60c93da61979e24ca8c94",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/memory.h",
+      "sha256": "19743fbccce66c74b8338c1f1da13197d4eef684a8de1ebdeb9965bfac55de0a",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/model.h",
+      "sha256": "55073a6aca591a4aefa1511745d8cf1c95d476708879a0b3c8f13752a9822024",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/printer.h",
+      "sha256": "e9562b4824c8de83985bea3ab795579f0209df1d8c5492db00427d5a039c07d1",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/random.c",
+      "sha256": "ec660edda3868dd54d747cba9ca974696a37e0077b8e083151c77db88d3257b6",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/random.h",
+      "sha256": "856c29ee36ca3acfceda786a5454546dddee3d9ca78078b5394e7d84f6ee9e3b",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/rewind.h",
+      "sha256": "33e2f16e6d02bb506fe6bfb5141f43a543e924801bd09d62bbca19ce0beaebb5",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/rumble.c",
+      "sha256": "22fe499722a77cddf599883fb0b2f66c67062657d8f66f36aff9f66690a5df82",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/rumble.h",
+      "sha256": "c39fb36974d8ad1399a0c06e1d94e1bd3f43304136634aafa0e7a0e598f8d560",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/save_state.c",
+      "sha256": "ece8087de5d62e5d149d2607ac76e9193819dbb6a09c176377a2a91b41d84ce1",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/save_state.h",
+      "sha256": "a4b9fdc40bb5b50c7daf5af87d26eaa6cbed84e33ea32c0377e22f37b297ae8c",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/sgb.c",
+      "sha256": "f025404bef0c484057b1cb7f0b94e0ffbec2f4062a902ef333d4c67cd0e970c4",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/sgb.h",
+      "sha256": "6682c596697ed942ca9d2018a962765117e27c4f310e18433f856d9f00f0b341",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/sm83_cpu.c",
+      "sha256": "0ca7b9875fee8f6a2369bca8c15065b0f5dca43943a74b680b3b2deea2d7b97f",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/sm83_cpu.h",
+      "sha256": "9385df10ee0d796ad694d806069dcd2f1f924c8f483af5c4a9a92faddbe96079",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/symbol_hash.h",
+      "sha256": "202dbb0552ab4edf6120bc3da0b9b06f7c5466103460c554f460bebbcc4b9dfa",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/timing.c",
+      "sha256": "ebbafe4c9b53d4dd5fb17d198057b3ac4b6e2de7859b5c7202f022cdcc0f034d",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/timing.h",
+      "sha256": "1aa6cfc50cb5c052e16487a46bf55506a1005a2dc03c170b48b876f0d5d085da",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/Core/workboy.h",
+      "sha256": "326b02ed71e4a1bca6cdfbe96ecc7fb4c039147db1eb14ec886e9b43223811ef",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/libretro/iretro_extensions.h",
+      "sha256": "b2197978d82dde1a1a44eafd1f378417d383245d5dec216d8887f8176577b06f",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/libretro/libretro_core_options.inc",
+      "sha256": "5901541ab4eef9d751ad5f6801725100e8d5173217cc52c134ec9fe90e0ffaae",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/libretro/libretro.c",
+      "sha256": "a34fc24a9a206c82a03e723b90b3229763e63fc3971620f779bed1f6371385ff",
+      "spdx": "MIT",
+      "evidence": "Upstream LICENSE expressly applies Expat/MIT to all files outside excluded iOS/HexFiend directories"
+    },
+    {
+      "path": "upstream/libretro/libretro.h",
+      "sha256": "576023f296188e299458ecb8390df43eb874379596fda3e026166d49b63e551e",
+      "spdx": "MIT",
+      "evidence": "Separate RetroArch-team MIT header, retained in full notices"
+    },
+    {
+      "path": "upstream/libretro/retro_inline.h",
+      "sha256": "bc26cdbe369e42bc95b6ee08168554d06de9c55d54e128ee7da14058a5cf33f8",
+      "spdx": "MIT",
+      "evidence": "Separate RetroArch-team MIT header, retained in full notices"
+    }
+  ],
+  "generatedFiles": [
+    {
+      "path": "generated/agb_boot.c",
+      "sha256": "8acd8abba33b6542c5e349ea877a27be5825dfd589f573d353f54d9115c5858c",
+      "spdx": "MIT",
+      "evidence": "Deterministic C array of independently verified official SameBoy 1.0.4 bootstrap; assembly/artwork source retained"
+    },
+    {
+      "path": "generated/cgb_boot.c",
+      "sha256": "805d839d0eefe8b01630d649c9d72827a9884b5c077f5ba39e0dabcf9c93693e",
+      "spdx": "MIT",
+      "evidence": "Deterministic C array of independently verified official SameBoy 1.0.4 bootstrap; assembly/artwork source retained"
+    },
+    {
+      "path": "generated/cgb0_boot.c",
+      "sha256": "b9216707de1212921cde6c81d878cfae688f5bf7be3a97aadbf3d0cc589b32a0",
+      "spdx": "MIT",
+      "evidence": "Deterministic C array of independently verified official SameBoy 1.0.4 bootstrap; assembly/artwork source retained"
+    },
+    {
+      "path": "generated/dmg_boot.c",
+      "sha256": "da678f6f18213dcd9e9a734b0b19f9635d8859703b7a383c0e85003a73e7e651",
+      "spdx": "MIT",
+      "evidence": "Deterministic C array of independently verified official SameBoy 1.0.4 bootstrap; assembly/artwork source retained"
+    },
+    {
+      "path": "generated/mgb_boot.c",
+      "sha256": "f0949415750f14abe262a76115dcf7d722d2740ab1170324cf84fd1066f6ed0a",
+      "spdx": "MIT",
+      "evidence": "Deterministic C array of independently verified official SameBoy 1.0.4 bootstrap; assembly/artwork source retained"
+    },
+    {
+      "path": "generated/sgb_boot.c",
+      "sha256": "3cdbdb6e53e391a1aecf002db376b9f0cbdab9f53e75caed91053a2ad5a867b5",
+      "spdx": "MIT",
+      "evidence": "Deterministic C array of independently verified official SameBoy 1.0.4 bootstrap; assembly/artwork source retained"
+    },
+    {
+      "path": "generated/sgb2_boot.c",
+      "sha256": "d5fe8def15d4b326b0e68c728b7772f890f1a360dfc1f5bb3bfa65f41c91e652",
+      "spdx": "MIT",
+      "evidence": "Deterministic C array of independently verified official SameBoy 1.0.4 bootstrap; assembly/artwork source retained"
+    }
+  ],
+  "additionalSourceNotice": "BootROMs/hardware.inc is CC0-1.0; retained source and full waiver notice are included"
+}

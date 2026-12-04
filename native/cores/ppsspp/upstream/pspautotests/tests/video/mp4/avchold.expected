@@ -1,0 +1,92 @@
+ref1: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+ref2: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+ref3: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+  sceMpegAvcDecode at call 0: 80628002
+ref4: 60 samples, 0 decodes, 0 pictures
+  sceMpegAvcDecode at call 0: 80628002
+ref5: 60 samples, 0 decodes, 0 pictures
+ref1norestrict: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+ref3norestrict: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+ref1buf3: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+ref3buf4: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+ref3reorder2: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+s144: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+s240: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+s320: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+s480l21: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+ref1aud: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+ref1hrd: 60 samples, 60 decodes, 60 pictures
+  calls 0-59: frames 0-59
+  sceMpegAvcDecodeStop: 00000000, status 0, frames
+  again: 00000000, status 0
+ref1pic: 60 samples, 60 decodes, 57 pictures
+  calls 0-2: none
+  calls 3-59: frames 0-56
+  sceMpegAvcDecodeStop: 00000000, status 3, frames 57 58 59
+  again: 00000000, status 0
+ref1hrdpic: 60 samples, 60 decodes, 60 pictures
+  calls 0-59: frames 0-59
+  sceMpegAvcDecodeStop: 00000000, status 0, frames
+  again: 00000000, status 0
+ref3b1hrd: 60 samples, 60 decodes, 59 pictures
+  calls 0-0: none
+  calls 1-59: frames 0-58
+  sceMpegAvcDecodeStop: 00000000, status 1, frames 59
+  again: 00000000, status 0
+ref3b1hrdsplice: 120 samples, 120 decodes, 119 pictures
+  calls 0-0: none
+  calls 1-119: frames 0-118
+  sceMpegAvcDecodeStop: 00000000, status 1, frames 119
+  again: 00000000, status 0

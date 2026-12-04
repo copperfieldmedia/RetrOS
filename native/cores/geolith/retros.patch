@@ -1,0 +1,16 @@
+diff --git a/libretro/libretro.c b/libretro/libretro.c
+index 93cf62c..6b6eb36 100644
+--- a/libretro/libretro.c
++++ b/libretro/libretro.c
+@@ -1191,6 +1191,11 @@ void retro_run(void) {
+ }
+ 
+ bool retro_load_game(const struct retro_game_info *info) {
++    /* RetrOS applies per-game settings after retro_init. Resolve boot-only
++       values here too, before selecting firmware or initialising the machine. */
++    check_variables(true);
++    coins34 = (systype == SYSTEM_MVS ||
++        (systype == SYSTEM_UNI && unihw == SYSTEM_MVS)) ? 0x18 : 0;
+     enum retro_pixel_format fmt = RETRO_PIXEL_FORMAT_XRGB8888;
+     if (!environ_cb(RETRO_ENVIRONMENT_SET_PIXEL_FORMAT, &fmt)) {
+         log_cb(RETRO_LOG_INFO, "XRGB8888 unsupported\n");

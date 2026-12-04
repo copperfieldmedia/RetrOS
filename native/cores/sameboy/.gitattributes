@@ -1,0 +1,3 @@
+# Preserve audited upstream bytes, including on Windows with core.autocrlf.
+upstream/** -text
+bootroms/** -text

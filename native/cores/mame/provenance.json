@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "mame",
+  "commit": "5f5a07748ce5c239c4118463ce8e6473743d4859",
+  "upstream": "https://github.com/libretro/mame",
+  "license": "GPL-2.0-or-later",
+  "auditedDate": "2026-11-26",
+  "sourcePolicy": "Pinned source; selected drivers and their dependencies. No game ROMs or firmware are bundled.",
+  "version": "0.289+5f5a077",
+  "sourceArchive": {
+    "method": "git archive --format=tar 5f5a07748ce5c239c4118463ce8e6473743d4859",
+    "sha256": "418a9a7616e000fdf170b69e2ea0c659b569c8dc6be103fed0ce070201c51732"
+  },
+  "submodules": [],
+  "build": "Android NDK r28c, ARM64, API 24, 16 KiB ELF alignment; scripts/build-arcade-core.py; drivers from app/src/main/assets/arcade-catalog.json.",
+  "patches": [
+    "retros.patch"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "azahar",
+  "version": "2026.12.4+3089b19",
+  "commit": "3089b1996be9c78f21e05370a59f587383a253ee",
+  "upstream": "https://github.com/azahar-emu/azahar",
+  "license": "GPL-3.0-or-later",
+  "sourceArchive": {
+    "method": "Pinned Git tree with an individually hashed Android source snapshot",
+    "tree": "28412a40855a176ecf86dc30c2bdb6c9c111d1b5",
+    "sha256": "b7aa3a6e4d84d6495f976f9338d26aeec07921b4d740c37ffa02261851365dea"
+  },
+  "dependencies": [
+    {
+      "path": "externals/boost",
+      "commit": "6a85c3100499e886e11c87a5c2109eedacea0a61",
+      "upstream": "https://github.com/azahar-emu/ext-boost.git"
+    },
+    {
+      "path": "externals/cryptopp",
+      "commit": "8d92d788421483a43e09acf1cd4a2861cb2b8cab",
+      "upstream": "https://github.com/cryptopp-modern/cryptopp-modern.git"
+    },
+    {
+      "path": "externals/dds-ktx",
+      "commit": "c3ca8febc2457ab5c581604f3236a8a511fc2e45",
+      "upstream": "https://github.com/septag/dds-ktx"
+    },
+    {
+      "path": "externals/dynarmic",
+      "commit": "a46601580d5512d324104f985b5f0209dc980ddc",
+      "upstream": "https://github.com/azahar-emu/dynarmic.git"
+    },
+    {
+      "path": "externals/dynarmic/externals/mcl",
+      "commit": "5fc4beaf331037649b10625736b41365defb4f50",
+      "upstream": "https://github.com/azahar-emu/mcl.git"
+    },
+    {
+      "path": "externals/dynarmic/externals/robin-map",
+      "commit": "054ec5ad67440fcd65e0497e5a27ef31f53fcc7f",
+      "upstream": "https://github.com/Tessil/robin-map.git"
+    },
+    {
+      "path": "externals/enet",
+      "commit": "2662c0de09e36f2a2030ccc2c528a3e4c9e8138a",
+      "upstream": "https://github.com/lsalzman/enet.git"
+    },
+    {
+      "path": "externals/faad2/faad2",
+      "commit": "216f00e8ddba6f2c64caf481a04f1ddd78b93e78",
+      "upstream": "https://github.com/knik0/faad2"
+    },
+    {
+      "path": "externals/fmt",
+      "commit": "e424e3f2e607da02742f73db84873b8084fc714c",
+      "upstream": "https://github.com/fmtlib/fmt.git"
+    },
+    {
+      "path": "externals/inih/inih",
+      "commit": "5cc5e2c24642513aaa5b19126aad42d0e4e0923e",
+      "upstream": "https://github.com/benhoyt/inih.git"
+    },
+    {
+      "path": "externals/libressl",
+      "commit": "88b8e41b71099fabc57813bc06d8bc1aba050a19",
+      "upstream": "https://github.com/azahar-emu/ext-libressl-portable.git"
+    },
+    {
+      "path": "externals/libretro-common/libretro-common",
+      "commit": "7fc7feeddca391be65c94e6541381467684b814d",
+      "upstream": "https://github.com/libretro/libretro-common.git"
+    },
+    {
+      "path": "externals/libyuv",
+      "commit": "6f729fbe658a40dfd993fa8b22bd612bb17cde5c",
+      "upstream": "https://github.com/lemenkov/libyuv.git"
+    },
+    {
+      "path": "externals/lodepng/lodepng",
+      "commit": "0b1d9ccfc2093e5d6620cd9a11d03ee6ff6705f5",
+      "upstream": "https://github.com/lvandeve/lodepng.git"
+    },
+    {
+      "path": "externals/microtar",
+      "commit": "5c8004c333ee227549dea21d8d48f775a91fc70f",
+      "upstream": "https://github.com/azahar-emu/microtar"
+    },
+    {
+      "path": "externals/nihstro",
+      "commit": "f4d8659decbfe5d234f04134b5002b82dc515a44",
+      "upstream": "https://github.com/neobrain/nihstro.git"
+    },
+    {
+      "path": "externals/oaknut",
+      "commit": "6b1d57ea7ed4882d32a91eeaa6557b0ecb4da152",
+      "upstream": "https://github.com/merryhime/oaknut.git"
+    },
+    {
+      "path": "externals/soundtouch",
+      "commit": "9ef8458d8561d9471dd20e9619e3be4cfe564796",
+      "upstream": "https://github.com/azahar-emu/soundtouch.git"
+    },
+    {
+      "path": "externals/teakra",
+      "commit": "91e69b880fd7e02892bae9bb06dd5d9a203d017a",
+      "upstream": "https://github.com/azahar-emu/teakra.git"
+    },
+    {
+      "path": "externals/xxHash",
+      "commit": "e626a72bc2321cd320e953a0ccf1584cad60f363",
+      "upstream": "https://github.com/Cyan4973/xxHash.git"
+    },
+    {
+      "path": "externals/zstd",
+      "commit": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "upstream": "https://github.com/facebook/zstd.git"
+    }
+  ],
+  "sourceModifications": [
+    "Embedded EGL/GLES and software renderers; no built-in key blob.",
+    "Pinned archive build identity, Android libc compatibility, sandboxed storage choices and title-ID lookup for patches.",
+    "Omit unused frontends, firmware keys, binaries and development fixtures."
+  ]
+}

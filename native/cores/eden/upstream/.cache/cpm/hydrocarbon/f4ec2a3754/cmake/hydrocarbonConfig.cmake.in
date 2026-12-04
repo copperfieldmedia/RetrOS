@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: Copyright 2026 crueter
+# SPDX-License-Identifier: MIT
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+find_dependency(OpenSSL)
+
+include("${CMAKE_CURRENT_LIST_DIR}/hydrocarbonTargets.cmake")
+
+set_target_properties(hydro::carbon PROPERTIES
+    IMPORTED_CXX_MODULES_LINK_LIBRARIES "OpenSSL::SSL"
+    INTERFACE_LINK_LIBRARIES "OpenSSL::SSL")
+
+target_compile_features(hydro::carbon INTERFACE cxx_std_23)
+
+# ccache and sccache do not play very nicely with modules
+# This will be removed eventually
+get_target_property(launcher hydro::carbon CXX_COMPILER_LAUNCHER)
+if ("${launcher}" MATCHES "ccache")
+    set_target_properties(hydro::carbon PROPERTIES
+        CXX_COMPILER_LAUNCHER ""
+        C_COMPILER_LAUNCHER "")
+endif()

@@ -1,0 +1,954 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index d4c2cf6..c390921 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -30,7 +30,9 @@ if(BUILD_TESTS)
+ endif()
+ 
+ find_package(Git)
+-if(GIT_FOUND AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.git/")
++if(DEFINED RETROS_PLAY_VERSION)
++	set(PROJECT_Version "${RETROS_PLAY_VERSION}")
++elseif(GIT_FOUND AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.git/")
+ 	execute_process(COMMAND ${GIT_EXECUTABLE} describe --always
+ 		WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+ 		RESULT_VARIABLE GIT_DESCRIBE_RESULT
+diff --git a/Source/CMakeLists.txt b/Source/CMakeLists.txt
+index 0eb6a2e..51e1c96 100644
+--- a/Source/CMakeLists.txt
++++ b/Source/CMakeLists.txt
+@@ -565,6 +565,16 @@ if(TARGET_PLATFORM_JS)
+ endif()
+ 
+ add_library(PlayCore STATIC ${COMMON_SRC_FILES} ${PLATFORM_SPECIFIC_SRC_FILES})
++if(ANDROID AND BUILD_LIBRETRO_CORE)
++	# The libretro host does not own Play!'s standalone Android AssetManager.
++	set(game_config "${CMAKE_CURRENT_SOURCE_DIR}/../GameConfig.xml")
++	set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${game_config}")
++	file(READ "${game_config}" PLAY_GAME_CONFIG)
++	file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/EmbeddedGameConfig.h"
++	     CONTENT "static constexpr char kPlayGameConfig[] = R\"playxml(@PLAY_GAME_CONFIG@)playxml\";" @ONLY)
++	target_include_directories(PlayCore PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
++	target_compile_definitions(PlayCore PRIVATE PLAY_EMBED_GAME_CONFIG)
++endif()
+ target_link_libraries(PlayCore ${PROJECT_LIBS})
+ target_include_directories(PlayCore
+ 	PUBLIC
+diff --git a/Source/GameConfig.cpp b/Source/GameConfig.cpp
+index 0bf094b..c13e265 100644
+--- a/Source/GameConfig.cpp
++++ b/Source/GameConfig.cpp
+@@ -4,7 +4,10 @@
+ #include "xml/FilteringNodeIterator.h"
+ #include "PathUtils.h"
+ #include "StdStreamUtils.h"
+-#ifdef __ANDROID__
++#ifdef PLAY_EMBED_GAME_CONFIG
++#include "EmbeddedGameConfig.h"
++#include "PtrStream.h"
++#elif defined(__ANDROID__)
+ #include "android/AssetStream.h"
+ #endif
+ #include "Log.h"
+@@ -39,7 +42,9 @@ void CGameConfig::ApplyGameConfig(CPS2VM& virtualMachine)
+ 	std::unique_ptr<Framework::Xml::CNode> document;
+ 	try
+ 	{
+-#ifdef __ANDROID__
++#ifdef PLAY_EMBED_GAME_CONFIG
++		Framework::CPtrStream inputStream(kPlayGameConfig, sizeof(kPlayGameConfig) - 1);
++#elif defined(__ANDROID__)
+ 		Framework::Android::CAssetStream inputStream(GAMECONFIG_FILENAME);
+ #else
+ 		auto gameConfigPath = Framework::PathUtils::GetAppResourcesPath() / GAMECONFIG_FILENAME;
+diff --git a/Source/MailBox.cpp b/Source/MailBox.cpp
+index b9c9498..8f7dca0 100644
+--- a/Source/MailBox.cpp
++++ b/Source/MailBox.cpp
+@@ -2,7 +2,7 @@
+ 
+ bool CMailBox::IsPending() const
+ {
+-	return m_calls.size() != 0;
++	return m_pending.load(std::memory_order_acquire);
+ }
+ 
+ void CMailBox::WaitForCall()
+@@ -29,6 +29,7 @@ void CMailBox::FlushCalls()
+ void CMailBox::SendCall(const FunctionType& function, bool waitForCompletion)
+ {
+ 	std::future<void> future;
++	bool wake;
+ 
+ 	{
+ 		MESSAGE message;
+@@ -41,10 +42,12 @@ void CMailBox::SendCall(const FunctionType& function, bool waitForCompletion)
+ 		}
+ 
+ 		std::lock_guard callLock(m_callMutex);
++		wake = m_calls.empty();
+ 		m_calls.push_back(std::move(message));
++		m_pending.store(true, std::memory_order_release);
+ 	}
+ 
+-	m_waitCondition.notify_all();
++	if(wake) m_waitCondition.notify_one();
+ 
+ 	if(waitForCompletion)
+ 	{
+@@ -54,15 +57,18 @@ void CMailBox::SendCall(const FunctionType& function, bool waitForCompletion)
+ 
+ void CMailBox::SendCall(FunctionType&& function)
+ {
++	bool wake;
+ 	{
+ 		MESSAGE message;
+ 		message.function = std::move(function);
+ 
+ 		std::lock_guard callLock(m_callMutex);
++		wake = m_calls.empty();
+ 		m_calls.push_back(std::move(message));
++		m_pending.store(true, std::memory_order_release);
+ 	}
+ 
+-	m_waitCondition.notify_all();
++	if(wake) m_waitCondition.notify_one();
+ }
+ 
+ void CMailBox::ReceiveCall()
+@@ -73,6 +79,7 @@ void CMailBox::ReceiveCall()
+ 		if(!IsPending()) return;
+ 		message = std::move(m_calls.front());
+ 		m_calls.pop_front();
++		m_pending.store(!m_calls.empty(), std::memory_order_release);
+ 	}
+ 	message.function();
+ 	if(message.promise)
+diff --git a/Source/MailBox.h b/Source/MailBox.h
+index 7c2057f..8f1c241 100644
+--- a/Source/MailBox.h
++++ b/Source/MailBox.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <functional>
++#include <atomic>
+ #include <deque>
+ #include <mutex>
+ #include <condition_variable>
+@@ -40,6 +41,7 @@ private:
+ 	typedef std::deque<MESSAGE> FunctionCallQueue;
+ 
+ 	FunctionCallQueue m_calls;
++	std::atomic<bool> m_pending{false};
+ 	std::mutex m_callMutex;
+ 	std::condition_variable m_waitCondition;
+ };
+diff --git a/Source/PS2VM.cpp b/Source/PS2VM.cpp
+index 5c8ded9..d347f24 100644
+--- a/Source/PS2VM.cpp
++++ b/Source/PS2VM.cpp
+@@ -375,6 +375,22 @@ CPS2VM::CPU_UTILISATION_INFO CPS2VM::GetCpuUtilisationInfo() const
+ 	return m_cpuUtilisation;
+ }
+ 
++std::future<bool> CPS2VM::SaveState(Framework::CStream& stream)
++{
++	auto promise = std::make_shared<std::promise<bool>>();
++	auto future = promise->get_future();
++	m_mailBox.SendCall([this, promise, &stream]() { promise->set_value(SaveVMState(stream)); });
++	return future;
++}
++
++std::future<bool> CPS2VM::LoadState(Framework::CStream& stream)
++{
++	auto promise = std::make_shared<std::promise<bool>>();
++	auto future = promise->get_future();
++	m_mailBox.SendCall([this, promise, &stream]() { promise->set_value(LoadVMState(stream)); });
++	return future;
++}
++
+ #ifdef DEBUGGER_INCLUDED
+ 
+ #define TAGS_SECTION_TAGS ("tags")
+@@ -518,7 +534,7 @@ void CPS2VM::ResetVM()
+ 
+ 	CDROM0_SyncPath();
+ 
+-	SetEeFrequencyScale(1, 1);
++	SetEeFrequencyScale(m_bootEeClockQuarters.load(), 4);
+ 
+ 	m_hblankTicks = m_hblankTicksTotal;
+ 	m_vblankTicks = m_onScreenTicksTotal;
+@@ -543,6 +559,12 @@ void CPS2VM::DestroyVM()
+ }
+ 
+ bool CPS2VM::SaveVMState(const fs::path& statePath)
++{
++	try { auto stream = Framework::CreateOutputStdStream(statePath.native()); return SaveVMState(stream); }
++	catch(...) { return false; }
++}
++
++bool CPS2VM::SaveVMState(Framework::CStream& stateStream)
+ {
+ 	if(m_ee->m_gs == NULL)
+ 	{
+@@ -552,7 +574,6 @@ bool CPS2VM::SaveVMState(const fs::path& statePath)
+ 
+ 	try
+ 	{
+-		auto stateStream = Framework::CreateOutputStdStream(statePath.native());
+ 		Framework::CZipArchiveWriter archive;
+ 
+ 		m_ee->SaveState(archive);
+@@ -571,6 +592,12 @@ bool CPS2VM::SaveVMState(const fs::path& statePath)
+ }
+ 
+ bool CPS2VM::LoadVMState(const fs::path& statePath)
++{
++	try { auto stream = Framework::CreateInputStdStream(statePath.native()); return LoadVMState(stream); }
++	catch(...) { return false; }
++}
++
++bool CPS2VM::LoadVMState(Framework::CStream& stateStream)
+ {
+ 	if(m_ee->m_gs == NULL)
+ 	{
+@@ -580,7 +607,6 @@ bool CPS2VM::LoadVMState(const fs::path& statePath)
+ 
+ 	try
+ 	{
+-		auto stateStream = Framework::CreateInputStdStream(statePath.native());
+ 		Framework::CZipArchiveReader archive(stateStream);
+ 
+ 		try
+@@ -617,6 +643,7 @@ void CPS2VM::SaveVmTimingState(Framework::CZipArchiveWriter& archive)
+ 	registerFile->SetRegister32(STATE_VM_TIMING_EE_EXECUTION_TICKS, m_eeExecutionTicks);
+ 	registerFile->SetRegister32(STATE_VM_TIMING_IOP_EXECUTION_TICKS, m_iopExecutionTicks);
+ 	registerFile->SetRegister64(STATE_VM_TIMING_SPU_UPDATE_TICKS, m_spuUpdateTicks);
++	registerFile->SetRegister32("eeClockQuarters", 4 * m_eeFreqScaleNumerator / m_eeFreqScaleDenominator);
+ 	archive.InsertFile(std::move(registerFile));
+ }
+ 
+@@ -628,6 +655,17 @@ void CPS2VM::LoadVmTimingState(Framework::CZipArchiveReader& archive)
+ 	m_eeExecutionTicks = registerFile.GetRegister32(STATE_VM_TIMING_EE_EXECUTION_TICKS);
+ 	m_iopExecutionTicks = registerFile.GetRegister32(STATE_VM_TIMING_IOP_EXECUTION_TICKS);
+ 	m_spuUpdateTicks = registerFile.GetRegister64(STATE_VM_TIMING_SPU_UPDATE_TICKS);
++	// A state made before clock selection used the full EE clock. Convert only
++	// the outstanding deadlines, not IOP cycles or the game's saved CPU state.
++	uint32 oldClock = registerFile.GetRegister32("eeClockQuarters");
++	if(!oldClock) oldClock = 4;
++	const uint32 clock = 4 * m_eeFreqScaleNumerator / m_eeFreqScaleDenominator;
++	if(oldClock >= 2 && oldClock <= 4 && clock != oldClock)
++	{
++		m_vblankTicks = static_cast<int>(static_cast<int64>(m_vblankTicks) * clock / oldClock);
++		m_eeExecutionTicks = static_cast<int>(static_cast<int64>(m_eeExecutionTicks) * clock / oldClock);
++		m_spuUpdateTicks = (m_spuUpdateTicks / oldClock) * clock;
++	}
+ }
+ 
+ void CPS2VM::PauseImpl()
+@@ -918,7 +956,7 @@ void CPS2VM::EmuThread()
+ 		if(m_nEnd) break;
+ 		if(m_nStatus == PAUSED)
+ 		{
+-			std::this_thread::sleep_for(std::chrono::milliseconds(100));
++			m_mailBox.WaitForCall();
+ 		}
+ 		if(m_nStatus == RUNNING)
+ 		{
+diff --git a/Source/PS2VM.h b/Source/PS2VM.h
+index c4f8be0..131258f 100644
+--- a/Source/PS2VM.h
++++ b/Source/PS2VM.h
+@@ -69,6 +69,7 @@ public:
+ 	void CDROM0_Reset();
+ 
+ 	void SetEeFrequencyScale(uint32, uint32);
++	void SetBootEeClockQuarters(uint32 quarters) { m_bootEeClockQuarters.store(quarters); }
+ 	void ReloadFrameRateLimit();
+ 
+ 	static fs::path GetStateDirectoryPath();
+@@ -76,6 +77,8 @@ public:
+ 
+ 	std::future<bool> SaveState(const fs::path&);
+ 	std::future<bool> LoadState(const fs::path&);
++	std::future<bool> SaveState(Framework::CStream&);
++	std::future<bool> LoadState(Framework::CStream&);
+ 
+ 	CPU_UTILISATION_INFO GetCpuUtilisationInfo() const;
+ 
+@@ -118,6 +121,8 @@ private:
+ 	void DestroyVM();
+ 	bool SaveVMState(const fs::path&);
+ 	bool LoadVMState(const fs::path&);
++	bool SaveVMState(Framework::CStream&);
++	bool LoadVMState(Framework::CStream&);
+ 
+ 	void SaveVmTimingState(Framework::CZipArchiveWriter&);
+ 	void LoadVmTimingState(Framework::CZipArchiveReader&);
+@@ -151,10 +156,11 @@ private:
+ 	void EmuThread();
+ 
+ 	std::thread m_thread;
+-	STATUS m_nStatus = PAUSED;
++	std::atomic<STATUS> m_nStatus{PAUSED};
+ 	bool m_nEnd = false;
+ 
+ 	uint32 m_eeFreqScaleNumerator = 1;
++	std::atomic<uint32> m_bootEeClockQuarters{4};
+ 	uint32 m_eeFreqScaleDenominator = 1;
+ 	uint32 m_eeRamSize = PS2::EE_BASE_RAM_SIZE;
+ 	uint32 m_iopRamSize = PS2::IOP_BASE_RAM_SIZE;
+diff --git a/Source/gs/GSH_OpenGL/GSH_OpenGL.cpp b/Source/gs/GSH_OpenGL/GSH_OpenGL.cpp
+index 7eb9460..55bee71 100644
+--- a/Source/gs/GSH_OpenGL/GSH_OpenGL.cpp
++++ b/Source/gs/GSH_OpenGL/GSH_OpenGL.cpp
+@@ -56,10 +56,11 @@ static uint32 MakeColor(uint8 r, uint8 g, uint8 b, uint8 a)
+ 	return (a << 24) | (b << 16) | (g << 8) | (r);
+ }
+ 
+-CGSH_OpenGL::CGSH_OpenGL(bool gsThreaded)
++CGSH_OpenGL::CGSH_OpenGL(bool gsThreaded, bool allowFramebufferFetch)
+     : CGSHandler(gsThreaded)
+     , m_pCvtBuffer(nullptr)
+ {
++	m_allowFramebufferFetch = allowFramebufferFetch;
+ 	RegisterPreferences();
+ 	LoadPreferences();
+ 
+@@ -311,6 +312,7 @@ void CGSH_OpenGL::InitializeRC()
+ 
+ void CGSH_OpenGL::CheckExtensions()
+ {
++	if(!m_allowFramebufferFetch) return;
+ 	GLint numExtensions = 0;
+ 	glGetIntegerv(GL_NUM_EXTENSIONS, &numExtensions);
+ 	for(GLint i = 0; i < numExtensions; i++)
+diff --git a/Source/gs/GSH_OpenGL/GSH_OpenGL.h b/Source/gs/GSH_OpenGL/GSH_OpenGL.h
+index 290deb7..7da9e66 100644
+--- a/Source/gs/GSH_OpenGL/GSH_OpenGL.h
++++ b/Source/gs/GSH_OpenGL/GSH_OpenGL.h
+@@ -23,7 +23,7 @@
+ class CGSH_OpenGL : public CGSHandler, public CGsDebuggerInterface
+ {
+ public:
+-	CGSH_OpenGL(bool = true);
++	CGSH_OpenGL(bool = true, bool allowFramebufferFetch = true);
+ 	virtual ~CGSH_OpenGL();
+ 
+ 	static void RegisterPreferences();
+@@ -477,6 +477,7 @@ private:
+ 
+ 	//If GPU has framebuffer fetch extension, some things will be done
+ 	//within the shader, such alpha blending
++	bool m_allowFramebufferFetch = true;
+ 	bool m_hasFramebufferFetchExtension = false;
+ 	bool m_hasFramebufferFetchDepthExtension = false;
+ };
+diff --git a/Source/gs/GSHandler.cpp b/Source/gs/GSHandler.cpp
+index 57e58ba..6fe1ef7 100644
+--- a/Source/gs/GSHandler.cpp
++++ b/Source/gs/GSHandler.cpp
+@@ -571,6 +571,10 @@ void CGSHandler::Flip(uint32 flags)
+ 		    {
+ 			    FlipImpl(displayInfo);
+ 		    }
++		    else
++		    {
++			    RepeatFrame();
++		    }
+ 		    m_regsDirty = false;
+ 	    },
+ 	    waitForCompletion, waitForCompletion);
+diff --git a/Source/gs/GSHandler.h b/Source/gs/GSHandler.h
+index 66bfe59..d13f254 100644
+--- a/Source/gs/GSHandler.h
++++ b/Source/gs/GSHandler.h
+@@ -1039,6 +1039,7 @@ protected:
+ 	virtual void ResetImpl();
+ 	virtual void NotifyPreferencesChangedImpl();
+ 	virtual void FlipImpl(const DISPLAY_INFO&);
++	virtual void RepeatFrame() {}
+ 	virtual void MarkNewFrame();
+ 	virtual void WriteRegisterImpl(uint8, uint64);
+ 	void FeedImageDataImpl(const uint8*, uint32);
+diff --git a/Source/ui_libretro/GSH_OpenGL_Libretro.cpp b/Source/ui_libretro/GSH_OpenGL_Libretro.cpp
+index 2546678..68067c7 100644
+--- a/Source/ui_libretro/GSH_OpenGL_Libretro.cpp
++++ b/Source/ui_libretro/GSH_OpenGL_Libretro.cpp
+@@ -5,12 +5,16 @@
+ #define LOG_NAME "LIBRETRO"
+ 
+ extern int g_res_factor;
++extern bool g_widescreen;
++extern bool g_accurateBlending;
++void ReportPlayFrameRate(unsigned);
+ extern CGSHandler::PRESENTATION_MODE g_presentation_mode;
+ extern retro_video_refresh_t g_video_cb;
++extern retro_environment_t g_environ_cb;
+ extern struct retro_hw_render_callback g_hw_render;
+ 
+ CGSH_OpenGL_Libretro::CGSH_OpenGL_Libretro()
+-    : CGSH_OpenGL(false)
++    : CGSH_OpenGL(false, g_accurateBlending)
+ {
+ }
+ 
+@@ -59,7 +63,11 @@ void CGSH_OpenGL_Libretro::UpdatePresentationImpl()
+ 	PRESENTATION_PARAMS presentationParams;
+ 	presentationParams.mode = g_presentation_mode;
+ 	presentationParams.windowWidth = GetCrtWidth() * g_res_factor;
+-	presentationParams.windowHeight = GetCrtHeight() * g_res_factor;
++	presentationParams.windowHeight = (g_widescreen ? GetCrtWidth() * 9 / 16 : GetCrtHeight()) * g_res_factor;
++	retro_game_geometry geometry{presentationParams.windowWidth,presentationParams.windowHeight,
++		std::max(presentationParams.windowWidth,640u*unsigned(g_res_factor)),
++		std::max(presentationParams.windowHeight,576u*unsigned(g_res_factor)),g_widescreen ? 16.f/9.f : 4.f/3.f};
++	g_environ_cb(RETRO_ENVIRONMENT_SET_GEOMETRY,&geometry);
+ 
+ 	SetPresentationParams(presentationParams);
+ 	NotifyPreferencesChanged();
+@@ -99,6 +107,10 @@ void CGSH_OpenGL_Libretro::FlipImpl(const DISPLAY_INFO& dispInfo)
+ {
+ 	CLog::GetInstance().Print(LOG_NAME, "%s\n", __FUNCTION__);
+ 
++	ReportPlayFrameRate(GetCrtFrameRate());
++	const auto height = (g_widescreen ? GetCrtWidth() * 9 / 16 : GetCrtHeight()) * g_res_factor;
++	if(m_presentationParams.windowWidth != GetCrtWidth() * g_res_factor || m_presentationParams.windowHeight != height)
++		UpdatePresentationImpl();
+ 	if(g_hw_render.get_current_framebuffer)
+ 		m_presentFramebuffer = g_hw_render.get_current_framebuffer();
+ 	else
+@@ -112,5 +124,14 @@ void CGSH_OpenGL_Libretro::PresentBackbuffer()
+ 	CLog::GetInstance().Print(LOG_NAME, "%s\n", __FUNCTION__);
+ 
+ 	if(g_video_cb)
+-		g_video_cb(RETRO_HW_FRAME_BUFFER_VALID, GetCrtWidth() * g_res_factor, GetCrtHeight() * g_res_factor, 0);
++		g_video_cb(RETRO_HW_FRAME_BUFFER_VALID, m_presentationParams.windowWidth, m_presentationParams.windowHeight, 0);
++}
++
++// One retro_run represents one emulated vertical blank, even when a 30 FPS
++// game leaves the 60 Hz scanout unchanged. Keep audio and input on that clock.
++void CGSH_OpenGL_Libretro::RepeatFrame()
++{
++	ReportPlayFrameRate(GetCrtFrameRate());
++	if(g_video_cb) g_video_cb(nullptr, m_presentationParams.windowWidth, m_presentationParams.windowHeight, 0);
++	m_flipped = true;
+ }
+diff --git a/Source/ui_libretro/GSH_OpenGL_Libretro.h b/Source/ui_libretro/GSH_OpenGL_Libretro.h
+index 3089541..e90271c 100644
+--- a/Source/ui_libretro/GSH_OpenGL_Libretro.h
++++ b/Source/ui_libretro/GSH_OpenGL_Libretro.h
+@@ -12,6 +12,7 @@ public:
+ 
+ 	void InitializeImpl() override;
+ 	void FlipImpl(const DISPLAY_INFO&) override;
++	void RepeatFrame() override;
+ 	void Reset();
+ 	void Release();
+ 	void PresentBackbuffer() override;
+diff --git a/Source/ui_libretro/PH_Libretro_Input.cpp b/Source/ui_libretro/PH_Libretro_Input.cpp
+index 3f9a1ea..10adac7 100644
+--- a/Source/ui_libretro/PH_Libretro_Input.cpp
++++ b/Source/ui_libretro/PH_Libretro_Input.cpp
+@@ -6,6 +6,15 @@ extern retro_input_poll_t g_input_poll_cb;
+ extern retro_input_state_t g_input_state_cb;
+ extern std::map<int, int> g_ds2_to_retro_btn_map;
+ 
++// A signed libretro axis spans 65536 positions. Convert before narrowing so
++// full right or full down cannot wrap to the opposite end of a DualShock axis.
++static constexpr uint8 ToDualShockAxis(int16 input)
++{
++	const int axis = (static_cast<int>(input) + 32768) >> 8;
++	return axis > 0x7F - 5 && axis < 0x7F + 5 ? 0x7F : static_cast<uint8>(axis);
++}
++static_assert(ToDualShockAxis(-32768) == 0 && ToDualShockAxis(0) == 0x7F && ToDualShockAxis(32767) == 255);
++
+ void CPH_Libretro_Input::UpdateInputState()
+ {
+ 	std::lock_guard<std::mutex> lock(m_input_mutex);
+@@ -25,7 +34,7 @@ void CPH_Libretro_Input::UpdateInputState()
+ 		}
+ 	}
+ 
+-	for(unsigned int i = 0; i <= PS2::CControllerInfo::ANALOG_RIGHT_Y + 1; i++)
++	for(unsigned int i = 0; i <= PS2::CControllerInfo::ANALOG_RIGHT_Y; i++)
+ 	{
+ 		auto currentButtonId = static_cast<PS2::CControllerInfo::BUTTON>(i);
+ 		if(PS2::CControllerInfo::IsAxis(currentButtonId))
+@@ -36,11 +45,8 @@ void CPH_Libretro_Input::UpdateInputState()
+ 			else
+ 				index = RETRO_DEVICE_INDEX_ANALOG_RIGHT;
+ 
+-			float value = g_input_state_cb(0, RETRO_DEVICE_ANALOG, index, g_ds2_to_retro_btn_map[currentButtonId]);
+-			uint8 val = static_cast<int8>((value / 0xFF) + 0.5) + 0x7F;
+-			if(val > 0x7F - 5 && val < 0x7F + 5)
+-				val = 0x7F;
+-			m_axis_btn_state[currentButtonId] = val;
++			const int16 value = g_input_state_cb(0, RETRO_DEVICE_ANALOG, index, g_ds2_to_retro_btn_map[currentButtonId]);
++			m_axis_btn_state[currentButtonId] = ToDualShockAxis(value);
+ 		}
+ 	}
+ }
+diff --git a/Source/ui_libretro/PH_Libretro_Input.h b/Source/ui_libretro/PH_Libretro_Input.h
+index 5e1e3bd..9e08439 100644
+--- a/Source/ui_libretro/PH_Libretro_Input.h
++++ b/Source/ui_libretro/PH_Libretro_Input.h
+@@ -19,6 +19,6 @@ public:
+ 
+ private:
+ 	int16 m_btns_state = 0;
+-	uint8 m_axis_btn_state[4] = {0x7F};
++	uint8 m_axis_btn_state[4] = {0x7F, 0x7F, 0x7F, 0x7F};
+ 	std::mutex m_input_mutex;
+ };
+diff --git a/Source/ui_libretro/SH_LibreAudio.cpp b/Source/ui_libretro/SH_LibreAudio.cpp
+index 42067f7..bcfb6c4 100644
+--- a/Source/ui_libretro/SH_LibreAudio.cpp
++++ b/Source/ui_libretro/SH_LibreAudio.cpp
+@@ -1,41 +1,64 @@
+ #include "SH_LibreAudio.h"
+ #include "ext/libretro.h"
+-#include <cstring>
++#include <algorithm>
+ #include <mutex>
+ 
+ extern retro_audio_sample_batch_t g_set_audio_sample_batch_cb;
+-std::mutex m_buffer_lock;
+ 
+ CSoundHandler* CSH_LibreAudio::HandlerFactory()
+ {
+ 	return new CSH_LibreAudio();
+ }
+ 
+-void CSH_LibreAudio::Write(int16* buffer, unsigned int sampleCount, unsigned int sampleRate)
++void CSH_LibreAudio::Write(int16* buffer, unsigned int sampleCount, unsigned int)
+ {
++	if(!buffer) return;
++	sampleCount -= sampleCount % 2;
+ 	std::lock_guard<std::mutex> lock(m_buffer_lock);
+-	m_buffer.resize(sampleCount * sizeof(int16));
+-	memcpy(m_buffer.data(), buffer, sampleCount * sizeof(int16));
++	if(sampleCount > MAX_SAMPLES)
++	{
++		buffer += sampleCount - MAX_SAMPLES;
++		sampleCount = MAX_SAMPLES;
++	}
++	m_buffer.insert(m_buffer.end(), buffer, buffer + sampleCount);
++	while(m_buffer.size() > MAX_SAMPLES) m_buffer.pop_front();
+ }
+ 
+ void CSH_LibreAudio::ProcessBuffer()
+ {
+-	if(!m_buffer.empty())
++	std::vector<int16> samples;
++	uint64 generation = 0;
+ 	{
+ 		std::lock_guard<std::mutex> lock(m_buffer_lock);
+-		if(g_set_audio_sample_batch_cb)
+-			g_set_audio_sample_batch_cb(m_buffer.data(), m_buffer.size() / (2 * sizeof(int16)));
++		samples.assign(m_buffer.begin(), m_buffer.end());
+ 		m_buffer.clear();
++		generation = m_generation;
++	}
++	if(samples.empty() || !g_set_audio_sample_batch_cb) return;
++	// Do not hold the producer lock while calling the frontend. A callback can
++	// consume fewer frames; retain the remainder ahead of newly produced audio.
++	const size_t consumed = std::min(samples.size() / 2,
++	    g_set_audio_sample_batch_cb(samples.data(), samples.size() / 2)) * 2;
++	if(consumed < samples.size())
++	{
++		std::lock_guard<std::mutex> lock(m_buffer_lock);
++		if(generation != m_generation) return;
++		m_buffer.insert(m_buffer.begin(), samples.begin() + consumed, samples.end());
++		while(m_buffer.size() > MAX_SAMPLES) m_buffer.pop_front();
+ 	}
+ }
+ 
+ bool CSH_LibreAudio::HasFreeBuffers()
+ {
+-	return false;
++	std::lock_guard<std::mutex> lock(m_buffer_lock);
++	return m_buffer.size() < MAX_SAMPLES;
+ }
+ 
+ void CSH_LibreAudio::Reset()
+ {
++	std::lock_guard<std::mutex> lock(m_buffer_lock);
++	m_buffer.clear();
++	++m_generation;
+ }
+ 
+ void CSH_LibreAudio::RecycleBuffers()
+diff --git a/Source/ui_libretro/SH_LibreAudio.h b/Source/ui_libretro/SH_LibreAudio.h
+index ceaddd0..22c8d19 100644
+--- a/Source/ui_libretro/SH_LibreAudio.h
++++ b/Source/ui_libretro/SH_LibreAudio.h
+@@ -21,6 +21,10 @@ public:
+ 	void ProcessBuffer();
+ 
+ private:
+-	std::vector<int16> m_buffer;
++	// Stereo samples, bounded to 250 ms so a stalled frontend cannot accumulate
++	// unbounded latency. The VM produces audio on a different thread.
++	static constexpr size_t MAX_SAMPLES = (44100 / 4) * 2;
++	std::deque<int16> m_buffer;
++	uint64 m_generation = 0;
+ 	std::mutex m_buffer_lock;
+ };
+diff --git a/Source/ui_libretro/main_libretro.cpp b/Source/ui_libretro/main_libretro.cpp
+index 8a07c26..3acccce 100644
+--- a/Source/ui_libretro/main_libretro.cpp
++++ b/Source/ui_libretro/main_libretro.cpp
+@@ -3,6 +3,7 @@
+ #include "Log.h"
+ #include "AppConfig.h"
+ #include "PS2VM.h"
++#include "DiskUtils.h"
+ #include "ui_shared/BootableUtils.h"
+ 
+ #include "PS2VM_Preferences.h"
+@@ -18,7 +19,19 @@
+ #include "DefaultAppConfig.h"
+ 
+ #include <vector>
++#include <algorithm>
+ #include <cstdlib>
++#include <chrono>
++#include <cstring>
++#ifdef __ANDROID__
++#include "android/JavaVM.h"
++// A libretro frontend loads this through the JVM before creating the emulation thread.
++extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void*)
++{
++	Framework::CJavaVM::SetJavaVM(vm);
++	return JNI_VERSION_1_6;
++}
++#endif
+ 
+ #define LOG_NAME "LIBRETRO"
+ 
+@@ -40,12 +53,21 @@ struct retro_hw_render_callback g_hw_render
+ int g_res_factor = 1;
+ CGSHandler::PRESENTATION_MODE g_presentation_mode = CGSHandler::PRESENTATION_MODE::PRESENTATION_MODE_FIT;
+ bool g_forceBilinearTextures = false;
++bool g_widescreen = false;
++bool g_accurateBlending = true;
++static unsigned g_frameRate = 60;
++static bool g_useGta3UsPreset = false;
+ 
+ static std::vector<struct retro_variable> m_vars =
+     {
+         {"play_res_multi", "Resolution Multiplier; 1x|2x|4x|8x"},
+         {"play_presentation_mode", "Presentation Mode; Fit Screen|Fill Screen|Original Size"},
+         {"play_bilinear_filtering", "Force Bilinear Filtering; false|true"},
++        {"play_widescreen", "PS2 Widescreen Setting; false|true"},
++        {"play_system_language", "PS2 System Language; Japanese|English|French|Spanish|German|Italian|Dutch|Portuguese|Russian|Korean|Traditional Chinese|Simplified Chinese"},
++        {"play_audio_blocks", "Audio Batch Size; 22|8|16|32|64|100"},
++        {"play_ee_clock", "Emotion Engine Clock; 100%|75%|50%|Game preset"},
++        {"play_blending", "Blending Accuracy; Accurate|Basic|Game preset"},
+         {NULL, NULL},
+ };
+ 
+@@ -184,13 +206,24 @@ void retro_get_system_av_info(struct retro_system_av_info* info)
+ 	CLog::GetInstance().Print(LOG_NAME, "%s\n", __FUNCTION__);
+ 
+ 	*info = {};
+-	info->timing.fps = 60.0;
++	info->timing.fps = g_frameRate;
+ 	info->timing.sample_rate = 44100;
+ 	info->geometry.base_width = 640;
+-	info->geometry.base_height = 448;
+-	info->geometry.max_width = 640 * 8;
+-	info->geometry.max_height = 448 * 8;
+-	info->geometry.aspect_ratio = 4.0 / 3.0;
++	info->geometry.base_height = g_widescreen ? 360 : 448;
++	// Allocate the selected resolution, not an unconditional 8x framebuffer.
++	info->geometry.max_width = 640 * g_res_factor;
++	info->geometry.max_height = 576 * g_res_factor;
++	info->geometry.aspect_ratio = g_widescreen ? 16.0 / 9.0 : 4.0 / 3.0;
++}
++
++// Keep PAL games at their actual cadence, independent of the HDMI refresh rate.
++void ReportPlayFrameRate(unsigned frameRate)
++{
++	if(frameRate == g_frameRate) return;
++	g_frameRate = frameRate;
++	retro_system_av_info info{};
++	retro_get_system_av_info(&info);
++	g_environ_cb(RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO, &info);
+ }
+ 
+ void retro_set_video_refresh(retro_video_refresh_t cb)
+@@ -202,6 +235,7 @@ void retro_set_video_refresh(retro_video_refresh_t cb)
+ void retro_set_environment(retro_environment_t cb)
+ {
+ 	g_environ_cb = cb;
++	g_environ_cb(RETRO_ENVIRONMENT_SET_VARIABLES, m_vars.data());
+ }
+ 
+ void retro_set_input_poll(retro_input_poll_t cb)
+@@ -236,7 +270,7 @@ unsigned retro_get_region(void)
+ {
+ 	CLog::GetInstance().Print(LOG_NAME, "%s\n", __FUNCTION__);
+ 
+-	return RETRO_REGION_NTSC;
++	return g_frameRate == 50 ? RETRO_REGION_PAL : RETRO_REGION_NTSC;
+ }
+ 
+ size_t retro_serialize_size(void)
+@@ -246,59 +280,76 @@ size_t retro_serialize_size(void)
+ 	return 40 * 1024 * 1024;
+ }
+ 
+-bool retro_serialize(void* data, size_t size)
++// The VM owns CPU/timing state while the libretro thread owns GS work. Pause the
++// CPU and drain GS messages without destroying its renderer before state access.
++static bool PauseForState()
+ {
+-	CLog::GetInstance().Print(LOG_NAME, "%s\n", __FUNCTION__);
+-
+-	try
++	const bool running = m_virtualMachine->GetStatus() == CVirtualMachine::RUNNING;
++	m_virtualMachine->PauseAsync();
++	auto* gs = static_cast<CGSH_OpenGL_Libretro*>(m_virtualMachine->GetGSHandler());
++	while(m_virtualMachine->GetStatus() != CVirtualMachine::PAUSED)
+ 	{
+-		Framework::CMemStream stateStream;
+-		Framework::CZipArchiveWriter archive;
+-
+-		m_virtualMachine->m_ee->SaveState(archive);
+-		m_virtualMachine->m_iop->SaveState(archive);
+-		m_virtualMachine->m_ee->m_gs->SaveState(archive);
+-
+-		archive.Write(stateStream);
+-		stateStream.Seek(0, Framework::STREAM_SEEK_DIRECTION::STREAM_SEEK_SET);
+-		stateStream.Read(data, size);
++		if(gs) gs->FlushMailBox();
++		std::this_thread::yield();
+ 	}
+-	catch(...)
++	if(gs) gs->FlushMailBox();
++	if(auto* sound = m_virtualMachine->GetSoundHandler()) sound->Reset();
++	return running;
++}
++
++static bool CompleteState(std::future<bool>& operation)
++{
++	auto* gs = static_cast<CGSH_OpenGL_Libretro*>(m_virtualMachine->GetGSHandler());
++	while(operation.wait_for(std::chrono::milliseconds(0)) != std::future_status::ready)
+ 	{
+-		return false;
++		if(gs) gs->FlushMailBox();
++		std::this_thread::yield();
+ 	}
++	return operation.get();
++}
+ 
+-	return true;
++extern "C" RETRO_API void retro_retros_running(bool running)
++{
++	if(!m_virtualMachine || !first_run) return;
++	if(running) m_virtualMachine->Resume(); else PauseForState();
+ }
+ 
+-bool retro_unserialize(const void* data, size_t size)
++bool retro_serialize(void* data, size_t size)
+ {
+ 	CLog::GetInstance().Print(LOG_NAME, "%s\n", __FUNCTION__);
+-
++	const bool running = PauseForState();
++	bool result = false;
+ 	try
+ 	{
+-		Framework::CPtrStream stateStream(data, size);
+-		Framework::CZipArchiveReader archive(stateStream);
+-
+-		try
+-		{
+-			m_virtualMachine->m_ee->LoadState(archive);
+-			m_virtualMachine->m_iop->LoadState(archive);
+-			m_virtualMachine->m_ee->m_gs->LoadState(archive);
+-		}
+-		catch(...)
++		Framework::CMemStream stateStream;
++		auto operation = m_virtualMachine->SaveState(stateStream);
++		if(CompleteState(operation) && stateStream.GetSize() <= size)
+ 		{
+-			//Any error that occurs in the previous block is critical
+-			throw;
++			std::memset(data, 0, size);
++			stateStream.Seek(0, Framework::STREAM_SEEK_DIRECTION::STREAM_SEEK_SET);
++			stateStream.Read(data, stateStream.GetSize());
++			result = true;
+ 		}
+ 	}
+-	catch(...)
++	catch(...) {}
++	if(running) m_virtualMachine->Resume();
++	return result;
++}
++
++bool retro_unserialize(const void* data, size_t size)
++{
++	CLog::GetInstance().Print(LOG_NAME, "%s\n", __FUNCTION__);
++	const bool running = PauseForState();
++	bool result = false;
++	try
+ 	{
+-		return false;
++		Framework::CPtrStream stateStream(data, size);
++		auto operation = m_virtualMachine->LoadState(stateStream);
++		result = CompleteState(operation);
+ 	}
+-
+-	m_virtualMachine->OnMachineStateChange();
+-	return true;
++	catch(...) {}
++	if(running && result) m_virtualMachine->Resume();
++	return result;
+ }
+ 
+ void* retro_get_memory_data(unsigned id)
+@@ -393,6 +444,44 @@ void updateVars()
+ 				}
+ 			}
+ 			break;
++			case 3:
++				g_widescreen = std::string(var.value) == "true";
++				CAppConfig::GetInstance().SetPreferenceBoolean(PREF_CGSHANDLER_WIDESCREEN, g_widescreen);
++				videoUpdate = true;
++				break;
++			case 4:
++			{
++				const char* languages[] = {"Japanese", "English", "French", "Spanish", "German", "Italian",
++				    "Dutch", "Portuguese", "Russian", "Korean", "Traditional Chinese", "Simplified Chinese"};
++				for(unsigned language = 0; language < 12; ++language)
++					if(std::string(var.value) == languages[language])
++						CAppConfig::GetInstance().SetPreferenceInteger(PREF_SYSTEM_LANGUAGE, language);
++				break;
++			}
++			case 5:
++			{
++				const int blocks = std::clamp(std::atoi(var.value), 8, 100);
++				if(CAppConfig::GetInstance().GetPreferenceInteger(PREF_AUDIO_SPUBLOCKCOUNT) != blocks)
++				{
++					CAppConfig::GetInstance().SetPreferenceInteger(PREF_AUDIO_SPUBLOCKCOUNT, blocks);
++					if(m_virtualMachine) m_virtualMachine->ReloadSpuBlockCount();
++				}
++				break;
++			}
++			case 6:
++			{
++				const std::string clock(var.value);
++				const bool half = clock == "50%" || (clock == "Game preset" && g_useGta3UsPreset);
++				if(m_virtualMachine)
++					m_virtualMachine->SetBootEeClockQuarters(half ? 2 : (clock == "75%" ? 3 : 4));
++				break;
++			}
++			case 7:
++			{
++				const std::string blending(var.value);
++				g_accurateBlending = blending != "Basic" && !(blending == "Game preset" && g_useGta3UsPreset);
++				break;
++			}
+ 			}
+ 
+ 			if(videoUpdate)
+@@ -461,17 +550,8 @@ void retro_run()
+ void retro_reset(void)
+ {
+ 	CLog::GetInstance().Print(LOG_NAME, "%s\n", __FUNCTION__);
+-
+-	if(m_virtualMachine)
+-	{
+-		if(!m_virtualMachine->GetGSHandler())
+-			SetupVideoHandler();
+-		// m_virtualMachine->Pause();
+-		m_virtualMachine->Reset();
+-		m_virtualMachine->m_ee->m_os->BootFromCDROM();
+-		m_virtualMachine->Resume();
+-		CLog::GetInstance().Print(LOG_NAME, "%s\n", "Reset Game");
+-	}
++	// The next retro_run boots the selected disc or ELF once, on a drained VM.
++	if(m_virtualMachine && first_run) PauseForState();
+ 	first_run = false;
+ }
+ 
+@@ -503,8 +583,24 @@ bool retro_load_game(const retro_game_info* info)
+ 		CAppConfig::GetInstance().SetPreferencePath(PREF_PS2_CDROM0_PATH, filePath);
+ 		CAppConfig::GetInstance().Save();
+ 	}
++	else return false;
+ 	first_run = false;
+ 
++	g_environ_cb(RETRO_ENVIRONMENT_SET_VARIABLES, m_vars.data());
++	auto usesGamePreset = [](const char* key) {
++		retro_variable value{key, nullptr};
++		return g_environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &value) && value.value && !std::strcmp(value.value, "Game preset");
++	};
++	g_useGta3UsPreset = false;
++	if(m_bootCommand.type == BootType::CD && (usesGamePreset("play_ee_clock") || usesGamePreset("play_blending")))
++	{
++		// Read the boot serial once before the GS context is created. Renames and
++		// container formats share the preset. Untested regions retain PS2 timing.
++		std::string serial;
++		g_useGta3UsPreset = DiskUtils::TryGetDiskId(filePath, &serial) && serial == "SLUS-20062";
++	}
++	updateVars();
++
+ 	auto rgb = RETRO_PIXEL_FORMAT_XRGB8888;
+ 	g_environ_cb(RETRO_ENVIRONMENT_SET_PIXEL_FORMAT, &rgb);
+ 
+@@ -527,8 +623,6 @@ bool retro_load_game(const retro_game_info* info)
+ 
+ 	g_environ_cb(RETRO_ENVIRONMENT_SET_HW_SHARED_CONTEXT, nullptr);
+ 
+-	g_environ_cb(RETRO_ENVIRONMENT_SET_VARIABLES, (void*)m_vars.data());
+-
+ 	return true;
+ }
+ 
+@@ -547,7 +641,10 @@ bool retro_load_game_special(unsigned game_type, const struct retro_game_info* i
+ void retro_init()
+ {
+ #ifdef __ANDROID__
+-	Framework::PathUtils::SetFilesDirPath(getenv("EXTERNAL_STORAGE"));
++	const char* saveDirectory = nullptr;
++	if(!g_environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &saveDirectory) || !saveDirectory || !*saveDirectory)
++		return;
++	Framework::PathUtils::SetFilesDirPath(saveDirectory);
+ #endif
+ 	CLog::GetInstance().Print(LOG_NAME, "%s\n", __FUNCTION__);
+ 
+@@ -555,6 +652,9 @@ void retro_init()
+ 		libretro_supports_bitmasks = true;
+ 
+ 	CAppConfig::GetInstance().RegisterPreferenceInteger(PREF_AUDIO_SPUBLOCKCOUNT, 22);
++	CAppConfig::GetInstance().RegisterPreferenceBoolean(PREF_CGSHANDLER_WIDESCREEN, false);
++	CAppConfig::GetInstance().RegisterPreferenceInteger(PREF_SYSTEM_LANGUAGE, 0);
++	g_frameRate = 60;
+ 
+ 	m_virtualMachine = new CPS2VM();
+ 	m_virtualMachine->Initialize();
+@@ -574,18 +674,9 @@ void retro_deinit()
+ 
+ 	if(m_virtualMachine)
+ 	{
+-		m_virtualMachine->PauseAsync();
++		PauseForState();
+ 		auto gsHandler = static_cast<CGSH_OpenGL_Libretro*>(m_virtualMachine->GetGSHandler());
+-		if(gsHandler)
+-		{
+-			// Note: since we've forced GS into running on this/main/libretro thread
+-			// we need to clear its queue, to prevent it from locking up VM
+-			while(m_virtualMachine->GetStatus() != CVirtualMachine::PAUSED)
+-			{
+-				std::this_thread::yield();
+-				gsHandler->Release();
+-			}
+-		}
++		if(gsHandler) gsHandler->Release();
+ 		m_virtualMachine->DestroyPadHandler();
+ 		m_virtualMachine->DestroyGSHandler();
+ 		m_virtualMachine->DestroySoundHandler();

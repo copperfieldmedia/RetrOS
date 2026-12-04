@@ -1,0 +1,83 @@
+{
+  "name": "bsnes",
+  "version": "115-retros1",
+  "upstream": "https://github.com/libretro/bsnes",
+  "commit": "63ee22f7af8f5d1ada295c2c98fd7bf261fa62a7",
+  "commitDate": "2026-09-04",
+  "auditDate": "2026-11-20",
+  "license": "GPL-3.0-only",
+  "sourceArchive": {
+    "url": "https://codeload.github.com/libretro/bsnes/zip/63ee22f7af8f5d1ada295c2c98fd7bf261fa62a7",
+    "sha256": "8c6b703c063514c2f5e88850dd3ccd9307a89da9532bc00faa21fc29dd268ebf"
+  },
+  "sourceSelection": [
+    "libco/",
+    "nall/",
+    "bsnes/emulator/",
+    "bsnes/filter/",
+    "bsnes/lzma/",
+    "bsnes/heuristics/",
+    "bsnes/processor/",
+    "bsnes/sfc/",
+    "bsnes/target-libretro/",
+    "bsnes/gb/Core/",
+    "bsnes/gb/LICENSE",
+    "LICENSE.txt",
+    "GPLv3.txt",
+    "CREDITS.md",
+    "README.md",
+    "Makefile",
+    "Makefile.common"
+  ],
+  "excluded": [
+    "bsnes/sfc/coprocessor/icd/boot-roms.cpp"
+  ],
+  "modifications": [
+    {
+      "originalSha256": "74abbf944961164da10742099ec74c18738dfc3e81cca2b6af0b84ea7be64010",
+      "sha256": "c9e32857d1bccf2d88b53876b8fdf32886a39adf87426f385496dae71bc19ee1",
+      "path": "bsnes/target-libretro/resources.hpp"
+    },
+    {
+      "originalSha256": "255ef4386ecca1a0687a2ac40ccc492f7b51f8925ba7efb8010a261e5558d024",
+      "sha256": "8ce23e74631bfdcbf29518c094529ac39eb1c6fb3f78c5cb92f4a80efe11e516",
+      "path": "bsnes/target-libretro/program.cpp"
+    },
+    {
+      "originalSha256": "4ed28ba2f31cdeb5290d97dec5792c74ca4a7d51f19085135c4273cac6463c94",
+      "sha256": "585654a2081007933dd54c64e956dfe583277296c13b7370fdc6b9ef9af17f86",
+      "path": "bsnes/target-libretro/libretro.cpp"
+    },
+    {
+      "originalSha256": "2ba47687aaf8c2affb52c029e150f2a8a3dd28280fad3157b0003a5899f1a8bf",
+      "sha256": "cad0e28d19fd3b586e18cfb53afcf62d6131d86373c1b3b13d7a5698940033ee",
+      "path": "bsnes/sfc/coprocessor/icd/icd.cpp"
+    }
+  ],
+  "rendering": "software-0rgb1555",
+  "bios": {
+    "bytes": 64,
+    "bundled": false,
+    "required": true,
+    "sha256": "c95f88b299030d5afa55b1031e2b5ef2dff650c4b4e6bb6f8b1359436521278f",
+    "name": "ipl.rom"
+  },
+  "androidAbis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "testedDevices": [],
+  "contentScope": "Standard SNES cartridges only; reject coprocessors, RTC, additional slots, SGB and BS-X.",
+  "saveRam": "Libretro RETRO_MEMORY_SAVE_RAM, standard cartridge RAM only. Direct .srm I/O disabled; host owns atomic persistence.",
+  "notices": [
+    "native/cores/bsnes/licenses/",
+    "native/cores/bsnes/license-inventory.tsv",
+    "native/cores/bsnes/notices.sha256"
+  ],
+  "additionalLicenceSources": [
+    {
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt"
+    }
+  ]
+}

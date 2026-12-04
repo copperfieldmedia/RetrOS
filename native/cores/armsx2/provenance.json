@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "armsx2",
+  "version": "3.0.1+b97f4f1.retros1",
+  "commit": "b97f4f1e499da20c6a4e979a9340c26929ea7685",
+  "upstream": "https://github.com/ARMSX2/ARMSX2",
+  "license": "GPL-3.0-or-later",
+  "sourceArchive": {
+    "method": "git archive --format=tar b97f4f1e499da20c6a4e979a9340c26929ea7685",
+    "sha256": "23214cdb1684617c786fa7e8b40f989478edf387e1bdc25a4a72f1b4d5da527f"
+  },
+  "submodules": [],
+  "build": "scripts/build-armsx2.py",
+  "patches": [
+    "retros.patch"
+  ],
+  "dependencySources": [
+    {
+      "path": "platforms/android/app/src/main/cpp/3rdparty/shaderc/third_party/glslang",
+      "commit": "09c541ee5b22bbac307987b50d86ec2b4f683d75",
+      "upstream": "https://github.com/KhronosGroup/glslang",
+      "archiveSha256": "e8dbf161cb49ae882076455d2146fff699b90caa092bcb65938a6cd4bc46ea10"
+    },
+    {
+      "path": "platforms/android/app/src/main/cpp/3rdparty/shaderc/third_party/spirv-tools",
+      "commit": "e4bceacf59fdfe742047e94e41ef65a48999a0dd",
+      "upstream": "https://github.com/KhronosGroup/SPIRV-Tools",
+      "archiveSha256": "92d1ba1042df2a2dcaa1946d12751c18c7c0e6bc71618dc9988ede838c13021e"
+    },
+    {
+      "path": "platforms/android/app/src/main/cpp/3rdparty/shaderc/third_party/spirv-headers",
+      "commit": "465055f6c9128772e20082e893d974146acf7a02",
+      "upstream": "https://github.com/KhronosGroup/SPIRV-Headers",
+      "archiveSha256": "fddd1edaea6e436970efa9a06cdc43f0522b37ba7edfbf042ab076b5ea53527b"
+    }
+  ]
+}

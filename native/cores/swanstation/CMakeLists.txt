@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.22.1)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    project(retros_ps1_core LANGUAGES C CXX)
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/../verify-source.cmake")
+retros_verify_source("${CMAKE_CURRENT_SOURCE_DIR}")
+add_subdirectory(upstream)
+set_target_properties(swanstation_libretro PROPERTIES PREFIX "lib" OUTPUT_NAME "retros_ps1"
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_LIBRARY_OUTPUT_DIRECTORY}")
+target_link_options(swanstation_libretro PRIVATE "-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/upstream/link.T" "-Wl,--no-undefined" "-Wl,-z,max-page-size=16384")

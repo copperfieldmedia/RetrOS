@@ -1,0 +1,219 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index bee4155..b061e38 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -147,7 +147,7 @@ CMAKE_DEPENDENT_OPTION(ENABLE_LIBUSB "Enable libusb for GameCube Adapter support
+ 
+ CMAKE_DEPENDENT_OPTION(ENABLE_FFMPEG "Enable features which require FFmpeg to function" ON "ENABLE_QT" OFF)
+ 
+-CMAKE_DEPENDENT_OPTION(ENABLE_SOFTWARE_RENDERER "Enables the software renderer" ON "NOT ANDROID" OFF)
++CMAKE_DEPENDENT_OPTION(ENABLE_SOFTWARE_RENDERER "Enables the software renderer" ON "NOT ANDROID OR ENABLE_LIBRETRO" OFF)
+ CMAKE_DEPENDENT_OPTION(ENABLE_OPENGL "Enables the OpenGL renderer" ${DEFAULT_ENABLE_OPENGL} "NOT APPLE" OFF)
+ # NetBSD doesn't support Vulkan yet, remove this check when it does.
+ CMAKE_DEPENDENT_OPTION(ENABLE_VULKAN "Enables the Vulkan renderer" ON "NOT (BSD MATCHES \"NetBSD\")" OFF)
+@@ -318,11 +318,12 @@ function(check_submodules_present)
+         endif()
+     endforeach()
+ endfunction()
+-if (EXISTS "${PROJECT_SOURCE_DIR}/.git/objects")
++if (NOT ENABLE_LIBRETRO AND EXISTS "${PROJECT_SOURCE_DIR}/.git/objects")
+     # only check submodules when source is obtained via Git
+     check_submodules_present()
+ endif()
+ 
++if (ENABLE_QT)
+ configure_file(${PROJECT_SOURCE_DIR}/dist/compatibility_list/compatibility_list.qrc
+                ${PROJECT_BINARY_DIR}/dist/compatibility_list/compatibility_list.qrc
+                COPYONLY)
+@@ -333,6 +334,7 @@ endif()
+ if (NOT EXISTS ${PROJECT_BINARY_DIR}/dist/compatibility_list/compatibility_list.json)
+     file(WRITE ${PROJECT_BINARY_DIR}/dist/compatibility_list/compatibility_list.json "")
+ endif()
++endif()
+ 
+ # Detect current compilation architecture and create standard definitions
+ # =======================================================================
+@@ -571,6 +573,9 @@ endfunction()
+ # generate git/build information
+ include(GetGitRevisionDescription)
+ get_git_head_revision(GIT_REF_SPEC GIT_REV)
++if (RETROS_AZAHAR_REVISION)
++    set(GIT_REV "${RETROS_AZAHAR_REVISION}")
++endif()
+ git_describe(GIT_DESC --always --long --dirty)
+ git_branch_name(GIT_BRANCH)
+ get_timestamp(BUILD_DATE)
+diff --git a/src/citra_libretro/citra_libretro.cpp b/src/citra_libretro/citra_libretro.cpp
+index 54df4dc..e192308 100644
+--- a/src/citra_libretro/citra_libretro.cpp
++++ b/src/citra_libretro/citra_libretro.cpp
+@@ -68,6 +68,14 @@ public:
+ 
+ CitraLibRetro* emu_instance;
+ 
++// The host mounts per-title mods before opening the game. Use the same loader
++// as emulation so compressed and uncompressed cartridges resolve identically.
++extern "C" RETRO_API uint64_t retro_retros_title_id(const char* path) {
++    auto loader = Loader::GetLoader(path);
++    uint64_t id{};
++    return loader && loader->ReadProgramId(id) == Loader::ResultStatus::Success ? id : 0;
++}
++
+ void retro_init() {
+     emu_instance = new CitraLibRetro();
+     Common::Log::LibRetroStart(LibRetro::GetLoggingBackend());
+@@ -457,6 +465,8 @@ static void context_reset() {
+ 
+             if (!loaded) {
+                 LOG_CRITICAL(Frontend, "Glad failed to load (frontend-provided symbols)!");
++                LibRetro::DisplayMessage("OpenGL ES could not start. Choose Software in Azahar's Graphics settings.");
++                LibRetro::Shutdown();
+                 return;
+             }
+         } else {
+@@ -482,6 +492,7 @@ static void context_reset() {
+ 
+     if (!emu_instance->game_loaded) {
+         emu_instance->game_loaded = do_load_game();
++        if (!emu_instance->game_loaded) LibRetro::Shutdown();
+     } else {
+         // Game is already loaded, just recreate the renderer for the new GL context
+         if (Settings::values.graphics_api.GetValue() == Settings::GraphicsAPI::OpenGL) {
+diff --git a/src/citra_libretro/core_settings.cpp b/src/citra_libretro/core_settings.cpp
+index c9c9464..7a1fcbd 100644
+--- a/src/citra_libretro/core_settings.cpp
++++ b/src/citra_libretro/core_settings.cpp
+@@ -943,7 +943,7 @@ static Settings::TextureFilter GetTextureFilter(const std::string& name) {
+         return Settings::TextureFilter::Bicubic;
+     if (name == "ScaleForce")
+         return Settings::TextureFilter::ScaleForce;
+-    if (name == "xBRZ freescale")
++    if (name == "xBRZ" || name == "xBRZ freescale")
+         return Settings::TextureFilter::xBRZ;
+     if (name == "MMPX")
+         return Settings::TextureFilter::MMPX;
+@@ -1077,8 +1077,9 @@ static void ParseStorageOptions(void) {
+     auto use_libretro_saves = LibRetro::FetchVariable(config::storage::use_libretro_save_path,
+                                                       "LibRetro Default") == "LibRetro Default";
+ 
+-    if (use_libretro_saves) {
+-        auto target_dir = LibRetro::GetSaveDir();
++    {
++        // Both storage profiles must stay inside Android's application sandbox.
++        auto target_dir = use_libretro_saves ? LibRetro::GetSaveDir() : LibRetro::GetSystemDir();
+         if (target_dir.empty()) {
+             LOG_INFO(Frontend, "No save dir provided; trying system dir...");
+             target_dir = LibRetro::GetSystemDir();
+diff --git a/src/citra_libretro/emu_window/libretro_window.cpp b/src/citra_libretro/emu_window/libretro_window.cpp
+index 307e14a..b4e6a20 100644
+--- a/src/citra_libretro/emu_window/libretro_window.cpp
++++ b/src/citra_libretro/emu_window/libretro_window.cpp
+@@ -289,7 +289,10 @@ LayoutGeometry ComputeLayoutGeometry() {
+         break;
+     }
+ 
+-    return {baseX, baseY, emulated_pointer};
++    // Keep the composed two-screen output inside the host framebuffer budget.
++    // The emulated GPU still uses the player's selected internal resolution.
++    const float scale = std::min(1.0f, 4096.0f / std::max(baseX, baseY));
++    return {static_cast<unsigned>(baseX * scale), static_cast<unsigned>(baseY * scale), emulated_pointer};
+ }
+ 
+ void EmuWindow_LibRetro::UpdateLayout() {
+diff --git a/src/citra_libretro/environment.cpp b/src/citra_libretro/environment.cpp
+index 72aa8d4..27b4677 100644
+--- a/src/citra_libretro/environment.cpp
++++ b/src/citra_libretro/environment.cpp
+@@ -311,8 +311,8 @@ void retro_get_system_av_info(struct retro_system_av_info* info) {
+     auto geom = ComputeLayoutGeometry();
+     info->geometry.base_width = geom.width;
+     info->geometry.base_height = geom.height;
+-    // Max must cover the largest possible layout (SideScreen at 10x = 7200).
+-    info->geometry.max_width = (Core::kScreenBottomWidth + Core::kScreenTopWidth) * 10;
+-    info->geometry.max_height = (Core::kScreenTopHeight + Core::kScreenBottomHeight) * 10;
++    // RetrOS reallocates on SET_GEOMETRY when the layout or resolution changes.
++    info->geometry.max_width = geom.width;
++    info->geometry.max_height = geom.height;
+     info->geometry.aspect_ratio = (float)geom.width / (float)geom.height;
+ }
+diff --git a/src/citra_libretro/input/mouse_tracker.cpp b/src/citra_libretro/input/mouse_tracker.cpp
+index 7766b23..5890330 100644
+--- a/src/citra_libretro/input/mouse_tracker.cpp
++++ b/src/citra_libretro/input/mouse_tracker.cpp
+@@ -116,22 +116,17 @@ void MouseTracker::Update(int bufferWidth, int bufferHeight,
+         auto newX = static_cast<int>((pointerX + 0x7fff) / (float)(0x7fff * 2) * bufferWidth);
+         auto newY = static_cast<int>((pointerY + 0x7fff) / (float)(0x7fff * 2) * bufferHeight);
+ 
+-        if ((pointerX != 0 || pointerY != 0) && (newX != lastMouseX || newY != lastMouseY)) {
+-            if (layout.IsWithinTouchscreen(newX, newY) || isPressed) {
+-                lastMouseX = newX;
+-                lastMouseY = newY;
+-
+-                x = std::clamp(newX, static_cast<int>(layout.bottom_screen.left),
+-                               static_cast<int>(layout.bottom_screen.right)) -
+-                    layout.bottom_screen.left;
+-                y = std::clamp(newY, static_cast<int>(layout.bottom_screen.top),
+-                               static_cast<int>(layout.bottom_screen.bottom)) -
+-                    layout.bottom_screen.top;
+-            } else {
+-                // If touch was already pressed before going off the edge of the screen, keep it
+-                // pressed. Otherwise, ignore the touch entirely.
+-                state = false;
+-            }
++        if (layout.IsWithinTouchscreen(newX, newY) || isPressed) {
++            wasMoved = !isPressed || newX != lastMouseX || newY != lastMouseY;
++            lastMouseX = newX;
++            lastMouseY = newY;
++            // Zero on both libretro axes is a valid press in the centre of the viewport.
++            x = std::clamp(newX, static_cast<int>(layout.bottom_screen.left),
++                           static_cast<int>(layout.bottom_screen.right) - 1) - layout.bottom_screen.left;
++            y = std::clamp(newY, static_cast<int>(layout.bottom_screen.top),
++                           static_cast<int>(layout.bottom_screen.bottom) - 1) - layout.bottom_screen.top;
++        } else {
++            state = false;
+         }
+     }
+ 
+diff --git a/src/common/error.cpp b/src/common/error.cpp
+index 45683c9..0593d89 100644
+--- a/src/common/error.cpp
++++ b/src/common/error.cpp
+@@ -35,7 +35,7 @@ std::string NativeErrorToString(int e) {
+ #else
+     char err_str[255];
+ #if defined(__GLIBC__) && (_GNU_SOURCE || (_POSIX_C_SOURCE < 200112L && _XOPEN_SOURCE < 600)) ||   \
+-    (defined(ANDROID) && !defined(HAVE_LIBRETRO))
++    (defined(__ANDROID__) && defined(_GNU_SOURCE) && __ANDROID_API__ >= 23)
+     // Thread safe (GNU-specific)
+     const char* str = strerror_r(e, err_str, sizeof(err_str));
+     return std::string(str);
+diff --git a/src/video_core/gpu.cpp b/src/video_core/gpu.cpp
+index d91f888..0fb42d1 100644
+--- a/src/video_core/gpu.cpp
++++ b/src/video_core/gpu.cpp
+@@ -315,6 +315,12 @@ void GPU::SetBufferSwap(u32 screen_id, const Service::GSP::FrameBufferInfo& info
+     auto& framebuffer = impl->pica.regs.framebuffer_config[screen_id];
+     if (screen_id == 0) {
+         const bool stereoscopic = (info.format & 0x70) == 0x20;
++        // The top LCD can scan 800 independent columns from a single framebuffer.
++        // libctru sets bit 6 for 2D, bit 5 for stereo, and neither for wide mode.
++        if (framebuffer.width == 240 && (framebuffer.height == 400 || framebuffer.height == 800)) {
++            const bool wide = (info.format & 0x70) == 0 && info.address_left == info.address_right;
++            framebuffer.height.Assign(wide ? 800 : 400);
++        }
+         const PAddr phys_address_right =
+             (!stereoscopic || info.address_right == 0)
+                 ? *phys_address_left
+diff --git a/src/video_core/renderer_software/renderer_software.cpp b/src/video_core/renderer_software/renderer_software.cpp
+index 14aabca..7a270d5 100644
+--- a/src/video_core/renderer_software/renderer_software.cpp
++++ b/src/video_core/renderer_software/renderer_software.cpp
+@@ -51,7 +51,7 @@ void RendererSoftware::LoadFBToScreenInfo(int i, const Pica::ColorFill& color_fi
+ 
+     for (u32 y = 0; y < info.height; y++) {
+         for (u32 x = 0; x < info.width; x++) {
+-            const u8* pixel = framebuffer_data + (y * pixel_stride + pixel_stride - x) * bpp;
++            const u8* pixel = framebuffer_data + (y * pixel_stride + pixel_stride - 1 - x) * bpp;
+             Common::Vec4 color = [&] {
+                 if (color_fill.is_enabled) {
+                     return Common::Vec4<u8>(color_fill.color_r, color_fill.color_g,

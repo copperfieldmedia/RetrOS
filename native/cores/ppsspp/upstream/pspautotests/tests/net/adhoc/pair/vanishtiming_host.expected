@@ -1,0 +1,155 @@
+sceNetAdhocInit: 00000000
+Role: host
+sceNetAdhocctlInit: 00000000
+sceWlanGetEtherAddr: 00000000, switch 1
+Create group: 00000000, event 1 (error 00000000), state 1
+Peers: 1
+
+Keepalive 0:
+  MatchingCreate, mode 1: 80410806
+  MatchingCreate, mode 2: 00000000
+  MatchingCreate, mode 3: 80410806
+
+Round 1: PTP rexmt 200 ms x 5, matching keepalive 500 ms, rexmt 200 ms, init count 5, leaving 200 ms after the sync:
+  MatchingCreate: ok
+  PTP: accepted
+  Matching: established
+  Peer gone from the peer list:         11 ms
+  PTP send fails:                     1244 ms
+  PTP recv fails:                     1244 ms
+  PTP errors: 8041070c 8041070c
+  PTP fails, predicted:               1237 ms
+  Matching TIMEOUT:                   2175 ms
+  SendData at 300 ms: 00000000
+  DATA_TIMEOUT after SendData:        1001 ms
+  Events: 13 8
+
+Round 2: PTP rexmt 500 ms x 2, matching keepalive 250 ms, rexmt 100 ms, init count 10, leaving 200 ms after the sync:
+  MatchingCreate: ok
+  PTP: accepted
+  Matching: established
+  Peer gone from the peer list:         11 ms
+  PTP send fails:                     1661 ms
+  PTP recv fails:                     1661 ms
+  PTP errors: 8041070c 8041070c
+  PTP fails, predicted:               1657 ms
+  Matching TIMEOUT:                   2429 ms
+  SendData at 300 ms: 00000000
+  DATA_TIMEOUT after SendData:        1003 ms
+  Events: 13 8
+
+Round 3: PTP rexmt 100 ms x 10, matching keepalive 1250 ms, rexmt 500 ms, init count 2, leaving 200 ms after the sync:
+  MatchingCreate: ok
+  PTP: accepted
+  Matching: established
+  Peer gone from the peer list:         11 ms
+  PTP send fails:                     1159 ms
+  PTP recv fails:                     1159 ms
+  PTP errors: 8041070c 8041070c
+  PTP fails, predicted:               1157 ms
+  Matching TIMEOUT:                   2173 ms
+  SendData at 300 ms: 00000000
+  DATA_TIMEOUT after SendData:        1000 ms
+  Events: 13 8
+
+Round 4: PTP rexmt 200 ms x 2, matching keepalive 500 ms, rexmt 200 ms, init count 2, leaving 200 ms after the sync:
+  MatchingCreate: ok
+  PTP: accepted
+  Matching: established
+  Peer gone from the peer list:         11 ms
+  PTP send fails:                      667 ms
+  PTP recv fails:                      667 ms
+  PTP errors: 8041070c 8041070c
+  PTP fails, predicted:                657 ms
+  Matching TIMEOUT:                    673 ms
+  SendData at 300 ms: 00000000
+  DATA_TIMEOUT after SendData:       not within 9s
+  Events: 8
+
+Round 5: PTP rexmt 500 ms x 5, matching keepalive 1000 ms, rexmt 400 ms, init count 5, leaving 200 ms after the sync:
+  MatchingCreate: ok
+  PTP: accepted
+  Matching: established
+  Peer gone from the peer list:         11 ms
+  PTP send fails:                     3167 ms
+  PTP recv fails:                     3167 ms
+  PTP errors: 8041070c 8041070c
+  PTP fails, predicted:               3156 ms
+  Matching TIMEOUT:                   4674 ms
+  SendData at 300 ms: 00000000
+  DATA_TIMEOUT after SendData:        2001 ms
+  Events: 13 8
+
+Round 6: PTP rexmt 100 ms x 3, matching keepalive 200 ms, rexmt 100 ms, init count 5, leaving 200 ms after the sync:
+  MatchingCreate: ok
+  PTP: accepted
+  Matching: established
+  Peer gone from the peer list:         11 ms
+  PTP send fails:                      476 ms
+  PTP recv fails:                      476 ms
+  PTP errors: 8041070c 8041070c
+  PTP fails, predicted:                457 ms
+  Matching TIMEOUT:                    875 ms
+  SendData at 300 ms: 00000000
+  DATA_TIMEOUT after SendData:         501 ms
+  Events: 13 8
+(sync 63 timed out)
+
+Round 7: PTP rexmt 500 ms x 2, matching keepalive 1000 ms, rexmt 200 ms, init count 2, leaving 500 ms after the sync:
+  MatchingCreate: ok
+  PTP: accepted
+  Matching: established
+  Peer gone from the peer list:         11 ms
+  PTP send fails:                     1860 ms
+  PTP recv fails:                     1857 ms
+  PTP errors: 8041070c 8041070c
+  PTP fails, predicted:               1856 ms
+  Matching TIMEOUT:                   1373 ms
+  SendData at 300 ms: 00000000
+  DATA_TIMEOUT after SendData:         400 ms
+  Events: 13 8
+(sync 73 timed out)
+
+Round 8: PTP rexmt 500 ms x 2, matching keepalive 1000 ms, rexmt 200 ms, init count 2, leaving 800 ms after the sync:
+  MatchingCreate: ok
+  PTP: accepted
+  Matching: established
+  Peer gone from the peer list:         11 ms
+  PTP send fails:                     1565 ms
+  PTP recv fails:                     1557 ms
+  PTP errors: 8041070c 8041070c
+  PTP fails, predicted:               1556 ms
+  Matching TIMEOUT:                   1073 ms
+  SendData at 300 ms: 00000000
+  DATA_TIMEOUT after SendData:         400 ms
+  Events: 13 8
+(sync 83 timed out)
+
+Round 9: PTP rexmt 500 ms x 2, matching keepalive 1000 ms, rexmt 200 ms, init count 2, leaving 200 ms after the sync:
+  MatchingCreate: ok
+  PTP: accepted
+  Matching: established
+  Peer gone from the peer list:         11 ms
+  PTP send fails:                     1664 ms
+  PTP recv fails:                     1664 ms
+  PTP errors: 8041070c 8041070c
+  PTP fails, predicted:               1656 ms
+  Matching TIMEOUT:                   1675 ms
+  SendData at 300 ms: 00000000
+  DATA_TIMEOUT after SendData:         400 ms
+  Events: 13 8
+
+Round 10: PTP rexmt 200 ms x 5, matching keepalive 500 ms, rexmt 200 ms, init count 5, leaving 200 ms after the sync, the host only receiving on PTP:
+  MatchingCreate: ok
+  PTP: accepted
+  Matching: established
+  Peer gone from the peer list:         11 ms
+  PTP send fails:                    not within 9s
+  PTP recv fails:                    not within 9s
+  PTP errors: 00000000 00000000
+  PTP fails, predicted:               1257 ms
+  Matching TIMEOUT:                   2175 ms
+  SendData at 300 ms: 00000000
+  DATA_TIMEOUT after SendData:        1001 ms
+  Events: 13 8
+Leave group: 00000000, event 2, state 0

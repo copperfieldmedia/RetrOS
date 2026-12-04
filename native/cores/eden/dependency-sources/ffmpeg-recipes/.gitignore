@@ -1,0 +1,14 @@
+build
+out
+artifacts
+/*.tar.gz
+/*.zip
+changelog.md
+/ffmpeg-kit*
+
+*.exe
+nv-codec-headers
+FFmpeg-*
+
+TIMESTAMP
+VERSION

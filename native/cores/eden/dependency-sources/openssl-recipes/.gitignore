@@ -1,0 +1,10 @@
+build
+out
+artifacts
+*.tar.gz
+changelog.md
+cert-cmake
+
+/openssl-*
+TIMESTAMP
+VERSION

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "swanstation",
+  "version": "1.0.0",
+  "commit": "631f0fb31b809e0f889d7c551fe695788e39c1d3",
+  "upstream": "https://github.com/libretro/swanstation",
+  "license": "GPL-3.0-or-later",
+  "sourceArchive": {
+    "method": "git archive --format=tar 631f0fb31b809e0f889d7c551fe695788e39c1d3",
+    "sha256": "1a20ddb1be814e9c0a2af53e14e55be449ea21e854ea4b825083674d59c32e9e"
+  },
+  "sourceModifications": [
+    "CMake modules are relative to the subproject; deterministic version header generated in the build directory.",
+    "Disable libchdr command-line benchmarks on Android; AGP otherwise tries to package them as native targets.",
+    "Append checkout-preservation attributes to nested .gitattributes; emulator source bytes are not normalized or filtered."
+  ],
+  "buildAdapter": "RetrOS CMake, ARM64, built from source",
+  "auditedDate": "2026-11-26",
+  "testedDevices": [],
+  "omittedUnusedBinaries": []
+}

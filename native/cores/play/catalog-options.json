@@ -1,0 +1,116 @@
+{
+  "name": "Play!",
+  "version": "0.30.0+1f27232",
+  "extensions": "elf|iso|cso|isz|cue|chd",
+  "fullpath": true,
+  "options": [
+    {
+      "key": "play_audio_blocks",
+      "label": "Audio Batch Size",
+      "description": "",
+      "category": "",
+      "default": "22",
+      "values": [
+        "22",
+        "8",
+        "16",
+        "32",
+        "64",
+        "100"
+      ]
+    },
+    {
+      "key": "play_bilinear_filtering",
+      "label": "Force Bilinear Filtering",
+      "description": "",
+      "category": "",
+      "default": "false",
+      "values": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "key": "play_blending",
+      "label": "Blending Accuracy",
+      "description": "",
+      "category": "",
+      "default": "Accurate",
+      "values": [
+        "Accurate",
+        "Basic",
+        "Game preset"
+      ]
+    },
+    {
+      "key": "play_ee_clock",
+      "label": "Emotion Engine Clock",
+      "description": "",
+      "category": "",
+      "default": "100%",
+      "values": [
+        "100%",
+        "75%",
+        "50%",
+        "Game preset"
+      ]
+    },
+    {
+      "key": "play_presentation_mode",
+      "label": "Presentation Mode",
+      "description": "",
+      "category": "",
+      "default": "Fit Screen",
+      "values": [
+        "Fit Screen",
+        "Fill Screen",
+        "Original Size"
+      ]
+    },
+    {
+      "key": "play_res_multi",
+      "label": "Resolution Multiplier",
+      "description": "",
+      "category": "",
+      "default": "1x",
+      "values": [
+        "1x",
+        "2x",
+        "4x",
+        "8x"
+      ]
+    },
+    {
+      "key": "play_system_language",
+      "label": "PS2 System Language",
+      "description": "",
+      "category": "",
+      "default": "Japanese",
+      "values": [
+        "Japanese",
+        "English",
+        "French",
+        "Spanish",
+        "German",
+        "Italian",
+        "Dutch",
+        "Portuguese",
+        "Russian",
+        "Korean",
+        "Traditional Chinese",
+        "Simplified Chinese"
+      ]
+    },
+    {
+      "key": "play_widescreen",
+      "label": "PS2 Widescreen Setting",
+      "description": "",
+      "category": "",
+      "default": "false",
+      "values": [
+        "false",
+        "true"
+      ]
+    }
+  ]
+}

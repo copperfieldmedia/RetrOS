@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "mgba",
+  "version": "0.10.5",
+  "commit": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2",
+  "upstream": "https://github.com/mgba-emu/mgba",
+  "tag": "0.10.5",
+  "license": "MPL-2.0 AND LGPL-2.1-or-later AND BSD-3-Clause AND MIT AND LicenseRef-Public-Domain AND LicenseRef-Gary-S-Brown-CRC32",
+  "sourceArchive": {
+    "url": "https://codeload.github.com/mgba-emu/mgba/zip/26b7884bc25a5933960f3cdcd98bac1ae14d42e2",
+    "sha256": "b8232587e6ed4c493b054f02cc4f27448364597975e89dbde2f44b036ef34763"
+  },
+  "sourceModifications": [],
+  "buildAdapter": "RetrOS CMake target reuses unchanged upstream source-list CMake files; source inventory and dependency audit retained",
+  "systemsBuilt": [
+    "gba"
+  ],
+  "optionalComponentsEnabled": [],
+  "runtimeDependencies": [
+    "Android libc",
+    "Android libm",
+    "Android libdl"
+  ],
+  "firmware": "MPL-licensed HLE implementation is included, optional user-owned gba_bios.bin is not distributed",
+  "auditedDate": "2026-11-20",
+  "testedDevices": []
+}

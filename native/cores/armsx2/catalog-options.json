@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "options": [
+    {
+      "key": "armsx2_renderer",
+      "label": "GS Renderer",
+      "type": "choice",
+      "default": "Vulkan",
+      "choices": [
+        "Vulkan",
+        "OpenGL",
+        "Software"
+      ],
+      "description": "Vulkan and OpenGL render on the GPU. Software uses the CPU and is useful for diagnosing graphics errors.",
+      "group": "Video",
+      "restartRequired": true
+    },
+    {
+      "key": "armsx2_upscale",
+      "label": "Internal Resolution",
+      "type": "choice",
+      "default": "1x",
+      "choices": [
+        "1x",
+        "2x",
+        "3x",
+        "4x"
+      ],
+      "description": "Renders the PS2 output at a multiple of native resolution. The output canvas follows this size.",
+      "group": "Video",
+      "restartRequired": false,
+      "choiceLabels": {
+        "1x": "1x (native)"
+      }
+    },
+    {
+      "key": "armsx2_aspect_ratio",
+      "label": "Aspect Ratio",
+      "type": "choice",
+      "default": "Auto 4:3/3:2",
+      "choices": [
+        "Auto 4:3/3:2",
+        "4:3",
+        "16:9",
+        "Stretch"
+      ],
+      "description": "Display aspect ratio. 16:9 is intended for games with widescreen patches or native widescreen modes.",
+      "group": "Video",
+      "restartRequired": false,
+      "choiceLabels": {
+        "Auto 4:3/3:2": "Auto (4:3 / 3:2 progressive)"
+      }
+    },
+    {
+      "key": "armsx2_deinterlacing",
+      "label": "Deinterlacing",
+      "type": "choice",
+      "default": "Automatic",
+      "choices": [
+        "Automatic",
+        "Off",
+        "Weave TFF",
+        "Weave BFF",
+        "Bob TFF",
+        "Bob BFF",
+        "Blend TFF",
+        "Blend BFF",
+        "Adaptive TFF",
+        "Adaptive BFF"
+      ],
+      "description": "How interlaced (480i/576i) output is turned into a full frame. Automatic picks per game; Bob is fast, Adaptive is highest quality; Off shows the raw field.",
+      "group": "Video",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_no_interlacing_patches",
+      "label": "No-Interlacing Patches",
+      "type": "choice",
+      "default": "disabled",
+      "choices": [
+        "disabled",
+        "enabled"
+      ],
+      "description": "Use matching progressive-scan patches imported under Storage & BIOS.",
+      "group": "Patches",
+      "restartRequired": true
+    },
+    {
+      "key": "armsx2_widescreen_patches",
+      "label": "Widescreen Patches",
+      "type": "choice",
+      "default": "disabled",
+      "choices": [
+        "disabled",
+        "enabled"
+      ],
+      "description": "Use matching widescreen patches imported under Storage & BIOS. Set Aspect Ratio to 16:9.",
+      "group": "Patches",
+      "restartRequired": true
+    },
+    {
+      "key": "armsx2_blending_accuracy",
+      "label": "Blending Accuracy",
+      "type": "choice",
+      "default": "Basic",
+      "choices": [
+        "Minimum",
+        "Basic",
+        "Medium",
+        "High",
+        "Full",
+        "Maximum"
+      ],
+      "description": "How accurately PS2 framebuffer blending is emulated on the GPU. Lower levels are faster; raise it only for games with visible blending artifacts.",
+      "group": "Filtering",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_dithering",
+      "label": "Dithering",
+      "type": "choice",
+      "default": "Unscaled",
+      "choices": [
+        "Unscaled",
+        "Off",
+        "Scaled"
+      ],
+      "description": "Unscaled replicates PS2 dithering; Off can reduce banding artifacts at higher internal resolutions.",
+      "group": "Filtering",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_trilinear_filtering",
+      "label": "Trilinear Filtering",
+      "type": "choice",
+      "default": "Automatic",
+      "choices": [
+        "Automatic",
+        "Off",
+        "Trilinear (PS2)",
+        "Trilinear (Forced)"
+      ],
+      "description": "Choose how the renderer blends mipmap levels.",
+      "group": "Filtering",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_mipmapping",
+      "label": "Hardware Mipmapping",
+      "type": "choice",
+      "default": "enabled",
+      "choices": [
+        "enabled",
+        "disabled"
+      ],
+      "description": "Use the mipmap levels provided by the game.",
+      "group": "Filtering",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_fxaa",
+      "label": "FXAA",
+      "type": "choice",
+      "default": "disabled",
+      "choices": [
+        "disabled",
+        "enabled"
+      ],
+      "description": "Cheap post-process anti-aliasing.",
+      "group": "Filtering",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_texture_filtering",
+      "label": "Texture Filtering",
+      "type": "choice",
+      "default": "Bilinear (PS2)",
+      "choices": [
+        "Nearest",
+        "Bilinear (Forced)",
+        "Bilinear (PS2)",
+        "Bilinear (Forced excluding sprites)"
+      ],
+      "description": "Bilinear (PS2) filters as the game requests. Forced filters everything, which smooths textures but can blur 2D elements; the sprite-excluding variant protects UI sprites.",
+      "group": "Filtering",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_anisotropic_filtering",
+      "label": "Anisotropic Filtering",
+      "type": "choice",
+      "default": "0",
+      "choices": [
+        "0",
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "description": "Sharpens textures viewed at an angle. Cheap on the GPU, but can cause artifacts in games that rely on point sampling.",
+      "group": "Filtering",
+      "restartRequired": false,
+      "choiceLabels": {
+        "0": "disabled",
+        "2": "2x",
+        "4": "4x",
+        "8": "8x",
+        "16": "16x"
+      }
+    },
+    {
+      "key": "armsx2_sw_threads",
+      "label": "Software Renderer Threads",
+      "type": "choice",
+      "default": "2",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "description": "Worker threads for the Software renderer (in addition to the GS thread). No effect on Vulkan.",
+      "group": "Video",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_show_fps",
+      "label": "Show FPS",
+      "type": "choice",
+      "default": "disabled",
+      "choices": [
+        "disabled",
+        "enabled"
+      ],
+      "description": "Draws the internal framerate on screen.",
+      "group": "Video",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_ee_cycle_rate",
+      "label": "EE Cycle Rate",
+      "type": "choice",
+      "default": "100%",
+      "choices": [
+        "50%",
+        "60%",
+        "75%",
+        "100%",
+        "130%",
+        "180%",
+        "300%"
+      ],
+      "description": "Underclocks or overclocks the emulated Emotion Engine. Below 100% speeds up emulation but can cause stutter or breakage; above 100% can smooth out games with internal slowdown.",
+      "group": "Performance",
+      "restartRequired": false,
+      "choiceLabels": {
+        "100%": "100% (default)"
+      }
+    },
+    {
+      "key": "armsx2_ee_cycle_skip",
+      "label": "EE Cycle Skip",
+      "type": "choice",
+      "default": "disabled",
+      "choices": [
+        "disabled",
+        "mild",
+        "moderate",
+        "maximum"
+      ],
+      "description": "Makes the emulated EE skip cycles. Helps games with obvious VU-driven slowdown; can cause false FPS readings and breakage.",
+      "group": "Performance",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_hw_download_mode",
+      "label": "Hardware Download Mode",
+      "type": "choice",
+      "default": "Accurate",
+      "choices": [
+        "Accurate",
+        "Disable Readbacks",
+        "Unsynchronized",
+        "Disabled"
+      ],
+      "description": "How GS-to-EE readbacks are handled. Accurate is correct but expensive on mobile GPUs; Disable Readbacks skips the data copy, Unsynchronized doesn't wait for the GPU, Disabled ignores the transfer entirely. Anything but Accurate can break effects that read the framebuffer.",
+      "group": "Performance",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_mtvu",
+      "label": "MTVU (Multi-Threaded VU1)",
+      "type": "choice",
+      "default": "enabled",
+      "choices": [
+        "enabled",
+        "disabled"
+      ],
+      "description": "Runs VU1 on its own thread. Large speedup on multi-core CPUs; a small number of games hang with it.",
+      "group": "Performance",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_instant_vu1",
+      "label": "Instant VU1",
+      "type": "choice",
+      "default": "enabled",
+      "choices": [
+        "enabled",
+        "disabled"
+      ],
+      "description": "Runs VU1 programs to completion instantly instead of interleaving with the EE. Fast and safe for most games.",
+      "group": "Performance",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_bios",
+      "label": "BIOS",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "ps2-bios.bin",
+        "ps2-bios-alt1.bin",
+        "ps2-bios-alt2.bin"
+      ],
+      "description": "Auto uses an imported PS2 BIOS. Import your own BIOS image under Emulation → Storage & BIOS.",
+      "group": "System",
+      "restartRequired": true,
+      "choiceLabels": {
+        "auto": "Auto (first valid image)",
+        "ps2-bios.bin": "BIOS slot 1",
+        "ps2-bios-alt1.bin": "BIOS slot 2",
+        "ps2-bios-alt2.bin": "BIOS slot 3"
+      }
+    },
+    {
+      "key": "armsx2_fast_boot",
+      "label": "Fast Boot",
+      "type": "choice",
+      "default": "enabled",
+      "choices": [
+        "enabled",
+        "disabled"
+      ],
+      "description": "Skips the BIOS boot animation.",
+      "group": "System",
+      "restartRequired": true
+    },
+    {
+      "key": "armsx2_cheats",
+      "label": "Enable Cheats",
+      "type": "choice",
+      "default": "disabled",
+      "choices": [
+        "disabled",
+        "enabled"
+      ],
+      "description": "Load matching user-imported cheat files for this game.",
+      "group": "Patches",
+      "restartRequired": false
+    },
+    {
+      "key": "armsx2_multitap",
+      "label": "Multitap",
+      "type": "choice",
+      "default": "disabled",
+      "choices": [
+        "disabled",
+        "port1",
+        "port2",
+        "both"
+      ],
+      "description": "Configure the emulated PS2 port topology. RetrOS currently supplies input for player one.",
+      "group": "Input",
+      "restartRequired": true,
+      "choiceLabels": {
+        "port1": "Port 1",
+        "port2": "Port 2",
+        "both": "Ports 1 and 2"
+      }
+    }
+  ]
+}

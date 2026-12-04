@@ -1,0 +1,508 @@
+{
+  "name": "Gearsystem",
+  "version": "d89cf70",
+  "extensions": "sms|gg|sg|mv|bin|rom",
+  "fullpath": false,
+  "options": [
+    {
+      "key": "gearsystem_aspect_ratio",
+      "label": "Aspect Ratio",
+      "description": "Select which aspect ratio will be presented by the core. '1:1 PAR' selects an aspect ratio that produces square pixels.",
+      "category": "Video",
+      "default": "1:1 PAR",
+      "values": [
+        "1:1 PAR",
+        "4:3 DAR",
+        "16:9 DAR",
+        "16:10 DAR"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_bios_gg",
+      "label": "Game Gear BIOS (restart)",
+      "description": "Enable or disable the Game Gear BIOS. For this to work, the 'bios.gg' file must exist in the frontend's system directory. When enabled it will execute as in original hardware, which may cause invalid ROMs to lock or fail to boot.",
+      "category": "System",
+      "default": "Disabled",
+      "values": [
+        "Disabled",
+        "Enabled"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_bios_sms",
+      "label": "Master System BIOS (restart)",
+      "description": "Enable or disable the Master System BIOS. For this to work, the 'bios.sms' file must exist in the frontend's system directory. When enabled it will execute as in original hardware, which may cause invalid ROMs to lock or fail to boot.",
+      "category": "System",
+      "default": "Disabled",
+      "values": [
+        "Disabled",
+        "Enabled"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_fm_volume",
+      "label": "FM Volume",
+      "description": "Set the volume of the YM2413 (OPLL) FM sound chip. The value is a percentage from 0 to 200, where 100 is the default volume.",
+      "category": "Audio",
+      "default": "100",
+      "values": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80",
+        "90",
+        "100",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "160",
+        "170",
+        "180",
+        "190",
+        "200"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_glasses",
+      "label": "3D Glasses",
+      "description": "For games with 3D glasses support, select which eye to display. 'Both Eyes / OFF' is required for games without 3D support or to display both eyes simultaneously. 'Side by Side' outputs both eyes next to each other for VR headsets, XR glasses and 3D displays: 'Full' keeps the aspect ratio of each eye, 'Half' squeezes both eyes into the aspect ratio of one. 'Anaglyph' outputs both eyes for red/cyan glasses. Games that are not using the 3D glasses are shown on both eyes.",
+      "category": "Video",
+      "default": "Both Eyes / OFF",
+      "values": [
+        "Both Eyes / OFF",
+        "Left Eye",
+        "Right Eye",
+        "Side by Side (Full)",
+        "Side by Side (Half)",
+        "Anaglyph (Red/Cyan)"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_glasses_swap",
+      "label": "3D Glasses Swap Eyes",
+      "description": "Swap the left and right eyes in the 3D glasses modes.",
+      "category": "Video",
+      "default": "Disabled",
+      "values": [
+        "Disabled",
+        "Enabled"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_hide_left_bar",
+      "label": "Hide Left Bar (SMS only)",
+      "description": "Select when to hide the left column in Master System games. Some games use this column for scrolling artifacts. 'Auto' hides it only when a left bar is detected. 'Always' hides it unconditionally.",
+      "category": "Video",
+      "default": "No",
+      "values": [
+        "No",
+        "Auto",
+        "Always"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_lightgun_color",
+      "label": "Light Gun Crosshair Color",
+      "description": "Select the color of the crosshair overlay for Light Phaser games.",
+      "category": "Input",
+      "default": "White",
+      "values": [
+        "White",
+        "Black",
+        "Red",
+        "Green",
+        "Blue",
+        "Yellow",
+        "Magenta",
+        "Cyan"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_lightgun_crosshair",
+      "label": "Light Gun Crosshair",
+      "description": "Enable or disable the crosshair overlay for Light Phaser games.",
+      "category": "Input",
+      "default": "Disabled",
+      "values": [
+        "Disabled",
+        "Enabled"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_lightgun_crosshair_offset_x",
+      "label": "Light Gun Crosshair Offset X",
+      "description": "Set the horizontal pixel offset of the crosshair for calibration purposes.",
+      "category": "Input",
+      "default": "0",
+      "values": [
+        "-10",
+        "-9",
+        "-8",
+        "-7",
+        "-6",
+        "-5",
+        "-4",
+        "-3",
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_lightgun_crosshair_offset_y",
+      "label": "Light Gun Crosshair Offset Y",
+      "description": "Set the vertical pixel offset of the crosshair for calibration purposes.",
+      "category": "Input",
+      "default": "0",
+      "values": [
+        "-10",
+        "-9",
+        "-8",
+        "-7",
+        "-6",
+        "-5",
+        "-4",
+        "-3",
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_lightgun_input",
+      "label": "Light Gun Input",
+      "description": "Select which input method will be used for Light Phaser games. 'Light Gun' uses a mouse-controlled light gun input. 'Touchscreen' uses pointer-based touchscreen input.",
+      "category": "Input",
+      "default": "Light Gun",
+      "values": [
+        "Light Gun",
+        "Touchscreen"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_lightgun_shape",
+      "label": "Light Gun Crosshair Shape",
+      "description": "Select the shape of the crosshair overlay for Light Phaser games.",
+      "category": "Input",
+      "default": "Cross",
+      "values": [
+        "Cross",
+        "Square"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_link_audio",
+      "label": "Dual Screen Audio",
+      "description": "Choose the system to hear, or mix both systems at half volume each.",
+      "category": "Link Cable",
+      "default": "Screen 1",
+      "values": [
+        "Screen 1",
+        "Screen 2",
+        "Mix"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_link_enable",
+      "label": "Game Link Cable Enable (restart)",
+      "description": "Run two linked Game Gear systems. Loading one ROM runs a separate copy on each screen; use the 2 Player Game Gear Link subsystem to load two different ROMs. Controller ports 1 and 2 control screens 1 and 2. Only native Game Gear mode supports linking; other systems run normally.",
+      "category": "Link Cable",
+      "default": "Disabled",
+      "values": [
+        "Enabled",
+        "Disabled"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_link_placement",
+      "label": "Dual Screen Placement",
+      "description": "Arrange both screens horizontally or vertically.",
+      "category": "Link Cable",
+      "default": "Horizontal",
+      "values": [
+        "Horizontal",
+        "Vertical"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_link_screen",
+      "label": "Dual Screen Selection",
+      "description": "Display both screens or only the selected system. Both systems continue running.",
+      "category": "Link Cable",
+      "default": "Both Screens",
+      "values": [
+        "Both Screens",
+        "Screen 1",
+        "Screen 2"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_link_switch",
+      "label": "Dual Screen Switch",
+      "description": "Swap the positions of the two screens. Controller assignments, screen selection and audio selection still refer to the original screen numbers.",
+      "category": "Link Cable",
+      "default": "Disabled",
+      "values": [
+        "Enabled",
+        "Disabled"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_mapper",
+      "label": "Mapper (restart)",
+      "description": "Select which mapper (memory bank controller) is emulated. 'Auto' automatically detects the appropriate mapper based on the loaded content. Only change this if a game does not work correctly with the default setting.",
+      "category": "System",
+      "default": "Auto",
+      "values": [
+        "Auto",
+        "ROM",
+        "SEGA",
+        "Codemasters",
+        "Korean",
+        "SG-1000",
+        "MSX",
+        "Janggun",
+        "Korean 2000 XOR 1F",
+        "Korean MSX 32KB 2000",
+        "Korean MSX SMS 8000",
+        "Korean SMS 32KB 2000",
+        "Korean MSX 8KB 0300",
+        "Korean 0000 XOR FF",
+        "Korean FFFF HiCom",
+        "Korean FFFE",
+        "Korean BFFC",
+        "Korean FFF3 FFFC",
+        "Korean MD FFF5",
+        "Korean MD FFF0",
+        "Jumbo Dahjee",
+        "EEPROM 93C46",
+        "Multi 4PAK All Action",
+        "Iratahack"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_no_sprite_limit",
+      "label": "No Sprite Limit",
+      "description": "Remove the per-line sprite limit. This reduces flickering but may cause glitches in certain games. It's best to keep this option disabled.",
+      "category": "Video",
+      "default": "Disabled",
+      "values": [
+        "Disabled",
+        "Enabled"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_overscan",
+      "label": "Overscan",
+      "description": "Select which overscan (borders) will be used in emulation. 'Top+Bottom' enables overscan for top and bottom only. 'Full' enables overscan for all sides with the specified width.",
+      "category": "Video",
+      "default": "Disabled",
+      "values": [
+        "Disabled",
+        "Top+Bottom",
+        "Full (284 width)",
+        "Full (320 width)"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_paddle_sensitivity",
+      "label": "Paddle Sensitivity",
+      "description": "Set the sensitivity of the Paddle Control. Higher values result in faster paddle movement.",
+      "category": "Input",
+      "default": "1",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_psg_volume",
+      "label": "PSG Volume",
+      "description": "Set the volume of the PSG (SN76489). The value is a percentage from 0 to 200, where 100 is the default volume.",
+      "category": "Audio",
+      "default": "100",
+      "values": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80",
+        "90",
+        "100",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "160",
+        "170",
+        "180",
+        "190",
+        "200"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_region",
+      "label": "Region (restart)",
+      "description": "Select which region is emulated. 'Auto' automatically detects the appropriate region based on the loaded content.",
+      "category": "System",
+      "default": "Auto",
+      "values": [
+        "Auto",
+        "Master System Japan",
+        "Master System Export",
+        "Game Gear Japan",
+        "Game Gear Export",
+        "Game Gear International"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_sports_pad_sensitivity",
+      "label": "Sports Pad Sensitivity",
+      "description": "Set the sensitivity of the Sports Pad. Higher values result in faster trackball movement.",
+      "category": "Input",
+      "default": "8",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_system",
+      "label": "System (restart)",
+      "description": "Select the console type to emulate. 'Auto' automatically detects the appropriate system based on the loaded content.",
+      "category": "System",
+      "default": "Auto",
+      "values": [
+        "Auto",
+        "Master System / Mark III",
+        "Game Gear (2 ASIC)",
+        "Game Gear (2 ASIC) SMS Mode",
+        "Game Gear (1 ASIC)",
+        "Game Gear (1 ASIC) SMS Mode",
+        "SG-1000 / Multivision",
+        "SG-1000 II"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_timing",
+      "label": "Refresh Rate (restart)",
+      "description": "Select which refresh rate will be used in emulation. 'Auto' selects the best refresh rate based on the loaded content.",
+      "category": "System",
+      "default": "Auto",
+      "values": [
+        "Auto",
+        "NTSC (60 Hz)",
+        "PAL (50 Hz)"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_up_down_allowed",
+      "label": "Allow Up+Down / Left+Right",
+      "description": "Allow pressing, quickly alternating, or holding both left and right (or up and down) directions at the same time. This may cause movement based glitches in certain games.",
+      "category": "Input",
+      "default": "Disabled",
+      "values": [
+        "Disabled",
+        "Enabled"
+      ],
+      "labels": {}
+    },
+    {
+      "key": "gearsystem_ym2413",
+      "label": "YM2413 (restart)",
+      "description": "Enable or disable the YM2413 (OPLL) FM sound chip. 'Auto' enables the chip based on the loaded content. Some Master System games use this chip for enhanced music.",
+      "category": "Audio",
+      "default": "Auto",
+      "values": [
+        "Auto",
+        "Disabled"
+      ],
+      "labels": {}
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "play",
+  "commit": "1f27232772e484bfb79364b751b84f41f4c87481",
+  "upstream": "https://github.com/jpd002/Play-",
+  "license": "BSD-2-Clause",
+  "auditedDate": "2026-11-26",
+  "version": "0.30.0+1f27232.retros2",
+  "sourceArchive": {
+    "method": "git archive --format=tar 1f27232772e484bfb79364b751b84f41f4c87481",
+    "sha256": "36005c05cf732cac2b26998eebd49038ef2996a85e2e208645546a376b4bb427"
+  },
+  "submodules": [
+    {
+      "path": "deps/AltKit",
+      "commit": "f799f60ef6fa8b9676b4102b7dfa169fb40b6c92",
+      "archiveSha256": "b23f968dca59c5ebf55add99030384e186f2866b1b01300d6e5d09654c67fad3"
+    },
+    {
+      "path": "deps/CodeGen",
+      "commit": "a5009f7dca062695b8e5aebbd71e67b4ddfa9251",
+      "archiveSha256": "1af60693e02f8cb6f5271960a71f8ac1333beb234115aaf1b09b5183ae7e8591"
+    },
+    {
+      "path": "deps/Dependencies",
+      "commit": "8a5f6b1dea0b888b5a42b821e79470142bbea4e3",
+      "archiveSha256": "80e3e72883a0467890d485ad100e994f6243375c1e085770bfd7c908f48de8fa"
+    },
+    {
+      "path": "deps/Dependencies/SDWebImage",
+      "commit": "0df32ea232aca587d5b67760b7f877079c51966c",
+      "archiveSha256": "b19cb19e6491ecd9f8fd6a82bba29d6b8b563215f41b32bc9bbfd1e59e170e67"
+    },
+    {
+      "path": "deps/Dependencies/SDWebImage/Vendors/FLAnimatedImage",
+      "commit": "25307796cfcf66cb5b98774e050e93f64e0f2cde",
+      "archiveSha256": "b333a3a26dffa2f52a0ef0999f45cc46572aa973d460f103953512c43d0849bf"
+    },
+    {
+      "path": "deps/Dependencies/SDWebImage/Vendors/libwebp",
+      "commit": "3d97bb75144147e47db278ec76e5e70c6b2243db",
+      "archiveSha256": "eb4a327f798dee27da3d9afa8bb61075530187f7cd00e8608bd2dfa3c6891de6"
+    },
+    {
+      "path": "deps/Dependencies/ghc_filesystem",
+      "commit": "2a8b380f8d4e77b389c42a194ab9c70d8e3a0f1e",
+      "archiveSha256": "5cab5034a3450078f14b68e3d42153b09b396662839bf2830afd21317d749963"
+    },
+    {
+      "path": "deps/Dependencies/xxHash",
+      "commit": "e626a72bc2321cd320e953a0ccf1584cad60f363",
+      "archiveSha256": "e776118585772cdec089191339575ac706e34bc795ce505f370be4e704c69435"
+    },
+    {
+      "path": "deps/Dependencies/zlib",
+      "commit": "5a82f71ed1dfc0bec044d9702463dbdf84ea3b71",
+      "archiveSha256": "e55bcda7f933cdd3f5391be48eed6542e9bbab075245bc7e495089e18e8a0a8c"
+    },
+    {
+      "path": "deps/Dependencies/zstd",
+      "commit": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "archiveSha256": "e43521ef6e50b3c0f42612f6147c2f74c1c3af18e1c2d56fb91b8ddcb590c699"
+    },
+    {
+      "path": "deps/Framework",
+      "commit": "587f278917acc0026bf5fc34b39f995fc26bd015",
+      "archiveSha256": "ca55721277bd4b67ca0efa14814c1ea450cacebb1eebb71656c05ab460fa0976"
+    },
+    {
+      "path": "deps/Nuanceur",
+      "commit": "d96578b5a18edc67a268ed4811f0a035c56de7a0",
+      "archiveSha256": "5749c486f28004c64d66aaf0135c9faf1ddd14e0283c766ee008173b70f5f16e"
+    },
+    {
+      "path": "deps/Nuanceur/deps/vkrunner",
+      "commit": "1b28778d9593d708aaa9dfa579e61c6cb08146dc",
+      "archiveSha256": "c1dc8e4530bc7e5eda99b3581469623db73bdacb11a6df70d6123f4bc4888728"
+    },
+    {
+      "path": "deps/libchdr",
+      "commit": "284e38b6e53e0a7270cc234934e45230ed915a25",
+      "archiveSha256": "27092b3efb574fdce76b95483aa210ed5415c45a247737e1116a0041e4c1800d"
+    }
+  ],
+  "patches": [
+    "retros.patch"
+  ],
+  "build": "Android NDK r28c, ARM64, API 26, 16 KiB ELF alignment; see scripts/build-expanded-cores.py or CMakeLists.txt."
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "eden",
+  "version": "0.2.0-dev+1cd2ecd.retros1",
+  "commit": "1cd2ecd562c5679c3220129259b64d3f38b862cf",
+  "upstream": "https://git.eden-emu.dev/eden-emu/eden",
+  "license": "GPL-3.0-or-later",
+  "auditedDate": "2026-11-26",
+  "sourceArchive": {
+    "method": "git archive --format=tar 1cd2ecd562c5679c3220129259b64d3f38b862cf",
+    "sha256": "ea76ab9a0ddf1c0b9b240369f1817c067fd24d5bce92d6b13c364f15183db247"
+  },
+  "patches": [
+    "retros.patch"
+  ],
+  "submodules": [],
+  "build": "scripts/build-eden-core.py: Android NDK r28c, ARM64 API 30, CMake 3.31.6, Ninja 1.13.2, 16 KiB alignment; source-only adapter with statically linked pinned dependencies.",
+  "dependencySources": "dependency-sources/provenance.json"
+}

@@ -1,0 +1,605 @@
+#include "emu.h"
+
+#include "drivenum.h"
+
+GAME_EXTERN(1944);
+GAME_EXTERN(1944d);
+GAME_EXTERN(1944j);
+GAME_EXTERN(19xx);
+GAME_EXTERN(19xxa);
+GAME_EXTERN(19xxar1);
+GAME_EXTERN(19xxb);
+GAME_EXTERN(19xxd);
+GAME_EXTERN(19xxh);
+GAME_EXTERN(19xxj);
+GAME_EXTERN(19xxjr1);
+GAME_EXTERN(19xxjr2);
+GAME_EXTERN(___empty);
+GAME_EXTERN(armwar);
+GAME_EXTERN(armwar1d);
+GAME_EXTERN(armwara);
+GAME_EXTERN(armwarar1);
+GAME_EXTERN(armwarr1);
+GAME_EXTERN(armwaru);
+GAME_EXTERN(armwaru1);
+GAME_EXTERN(avsp);
+GAME_EXTERN(avspa);
+GAME_EXTERN(avspd);
+GAME_EXTERN(avsph);
+GAME_EXTERN(avspj);
+GAME_EXTERN(avspu);
+GAME_EXTERN(batcir);
+GAME_EXTERN(batcira);
+GAME_EXTERN(batcird);
+GAME_EXTERN(batcirj);
+GAME_EXTERN(choko);
+GAME_EXTERN(csclub);
+GAME_EXTERN(csclub1);
+GAME_EXTERN(csclub1d);
+GAME_EXTERN(cscluba);
+GAME_EXTERN(csclubh);
+GAME_EXTERN(csclubj);
+GAME_EXTERN(csclubjy);
+GAME_EXTERN(cybots);
+GAME_EXTERN(cybotsj);
+GAME_EXTERN(cybotsjd);
+GAME_EXTERN(cybotsu);
+GAME_EXTERN(cybotsud);
+GAME_EXTERN(ddsom);
+GAME_EXTERN(ddsoma);
+GAME_EXTERN(ddsomar1);
+GAME_EXTERN(ddsomb);
+GAME_EXTERN(ddsomh);
+GAME_EXTERN(ddsomj);
+GAME_EXTERN(ddsomjr1);
+GAME_EXTERN(ddsomr1);
+GAME_EXTERN(ddsomr2);
+GAME_EXTERN(ddsomr3);
+GAME_EXTERN(ddsomu);
+GAME_EXTERN(ddsomud);
+GAME_EXTERN(ddsomur1);
+GAME_EXTERN(ddtod);
+GAME_EXTERN(ddtoda);
+GAME_EXTERN(ddtodar1);
+GAME_EXTERN(ddtodd);
+GAME_EXTERN(ddtodh);
+GAME_EXTERN(ddtodhr1);
+GAME_EXTERN(ddtodhr2);
+GAME_EXTERN(ddtodj);
+GAME_EXTERN(ddtodjr1);
+GAME_EXTERN(ddtodjr2);
+GAME_EXTERN(ddtodr1);
+GAME_EXTERN(ddtodu);
+GAME_EXTERN(ddtodur1);
+GAME_EXTERN(dimahoo);
+GAME_EXTERN(dimahoou);
+GAME_EXTERN(dimahoud);
+GAME_EXTERN(dstlk);
+GAME_EXTERN(dstlka);
+GAME_EXTERN(dstlkh);
+GAME_EXTERN(dstlku);
+GAME_EXTERN(dstlku1d);
+GAME_EXTERN(dstlkur1);
+GAME_EXTERN(ecofghtr);
+GAME_EXTERN(ecofghtra);
+GAME_EXTERN(ecofghtrd);
+GAME_EXTERN(ecofghtrh);
+GAME_EXTERN(ecofghtru);
+GAME_EXTERN(ecofghtru1);
+GAME_EXTERN(gigaman2);
+GAME_EXTERN(gigawing);
+GAME_EXTERN(gigawinga);
+GAME_EXTERN(gigawingb);
+GAME_EXTERN(gigawingd);
+GAME_EXTERN(gigawingh);
+GAME_EXTERN(gigawingj);
+GAME_EXTERN(gigawingjd);
+GAME_EXTERN(gmahou);
+GAME_EXTERN(hsf2);
+GAME_EXTERN(hsf2a);
+GAME_EXTERN(hsf2d);
+GAME_EXTERN(hsf2j);
+GAME_EXTERN(hsf2j1);
+GAME_EXTERN(jyangoku);
+GAME_EXTERN(megaman2);
+GAME_EXTERN(megaman2a);
+GAME_EXTERN(megaman2h);
+GAME_EXTERN(megamn2d);
+GAME_EXTERN(mmatrix);
+GAME_EXTERN(mmatrixd);
+GAME_EXTERN(mmatrixj);
+GAME_EXTERN(mpang);
+GAME_EXTERN(mpangj);
+GAME_EXTERN(mpangr1);
+GAME_EXTERN(mpangu);
+GAME_EXTERN(msh);
+GAME_EXTERN(msha);
+GAME_EXTERN(mshb);
+GAME_EXTERN(mshh);
+GAME_EXTERN(mshj);
+GAME_EXTERN(mshjr1);
+GAME_EXTERN(mshu);
+GAME_EXTERN(mshud);
+GAME_EXTERN(mshvsf);
+GAME_EXTERN(mshvsfa);
+GAME_EXTERN(mshvsfa1);
+GAME_EXTERN(mshvsfb);
+GAME_EXTERN(mshvsfb1);
+GAME_EXTERN(mshvsfh);
+GAME_EXTERN(mshvsfj);
+GAME_EXTERN(mshvsfj1);
+GAME_EXTERN(mshvsfj2);
+GAME_EXTERN(mshvsfu);
+GAME_EXTERN(mshvsfu1);
+GAME_EXTERN(mshvsfu1d);
+GAME_EXTERN(mvsc);
+GAME_EXTERN(mvsca);
+GAME_EXTERN(mvscar1);
+GAME_EXTERN(mvscb);
+GAME_EXTERN(mvsch);
+GAME_EXTERN(mvscj);
+GAME_EXTERN(mvscjr1);
+GAME_EXTERN(mvscjsing);
+GAME_EXTERN(mvscr1);
+GAME_EXTERN(mvscu);
+GAME_EXTERN(mvscud);
+GAME_EXTERN(mvscur1);
+GAME_EXTERN(nwarr);
+GAME_EXTERN(nwarra);
+GAME_EXTERN(nwarrb);
+GAME_EXTERN(nwarrh);
+GAME_EXTERN(nwarru);
+GAME_EXTERN(nwarrud);
+GAME_EXTERN(pfghtj);
+GAME_EXTERN(pgear);
+GAME_EXTERN(pgearr1);
+GAME_EXTERN(progear);
+GAME_EXTERN(progeara);
+GAME_EXTERN(progearj);
+GAME_EXTERN(progearjbl);
+GAME_EXTERN(progearjd);
+GAME_EXTERN(progearud);
+GAME_EXTERN(pzloop2);
+GAME_EXTERN(pzloop2j);
+GAME_EXTERN(pzloop2jr1);
+GAME_EXTERN(qndream);
+GAME_EXTERN(ringdest);
+GAME_EXTERN(ringdesta);
+GAME_EXTERN(ringdesth);
+GAME_EXTERN(ringdstd);
+GAME_EXTERN(rockman2j);
+GAME_EXTERN(sfa);
+GAME_EXTERN(sfa2);
+GAME_EXTERN(sfa2u);
+GAME_EXTERN(sfa2ur1);
+GAME_EXTERN(sfa3);
+GAME_EXTERN(sfa3b);
+GAME_EXTERN(sfa3h);
+GAME_EXTERN(sfa3hr1);
+GAME_EXTERN(sfa3u);
+GAME_EXTERN(sfa3ud);
+GAME_EXTERN(sfa3ur1);
+GAME_EXTERN(sfa3us);
+GAME_EXTERN(sfad);
+GAME_EXTERN(sfar1);
+GAME_EXTERN(sfar2);
+GAME_EXTERN(sfar3);
+GAME_EXTERN(sfau);
+GAME_EXTERN(sfz2a);
+GAME_EXTERN(sfz2ad);
+GAME_EXTERN(sfz2al);
+GAME_EXTERN(sfz2alb);
+GAME_EXTERN(sfz2ald);
+GAME_EXTERN(sfz2alh);
+GAME_EXTERN(sfz2alj);
+GAME_EXTERN(sfz2b);
+GAME_EXTERN(sfz2br1);
+GAME_EXTERN(sfz2h);
+GAME_EXTERN(sfz2j);
+GAME_EXTERN(sfz2jd);
+GAME_EXTERN(sfz2jr1);
+GAME_EXTERN(sfz2n);
+GAME_EXTERN(sfz3a);
+GAME_EXTERN(sfz3ar1);
+GAME_EXTERN(sfz3j);
+GAME_EXTERN(sfz3jr1);
+GAME_EXTERN(sfz3jr2);
+GAME_EXTERN(sfz3jr2d);
+GAME_EXTERN(sfza);
+GAME_EXTERN(sfzar1);
+GAME_EXTERN(sfzb);
+GAME_EXTERN(sfzbr1);
+GAME_EXTERN(sfzh);
+GAME_EXTERN(sfzhr1);
+GAME_EXTERN(sfzj);
+GAME_EXTERN(sfzjr1);
+GAME_EXTERN(sfzjr2);
+GAME_EXTERN(sgemf);
+GAME_EXTERN(sgemfa);
+GAME_EXTERN(sgemfd);
+GAME_EXTERN(sgemfh);
+GAME_EXTERN(smbomb);
+GAME_EXTERN(smbombr1);
+GAME_EXTERN(spf2t);
+GAME_EXTERN(spf2ta);
+GAME_EXTERN(spf2td);
+GAME_EXTERN(spf2th);
+GAME_EXTERN(spf2tu);
+GAME_EXTERN(spf2xj);
+GAME_EXTERN(spf2xjd);
+GAME_EXTERN(ssf2);
+GAME_EXTERN(ssf2a);
+GAME_EXTERN(ssf2ar1);
+GAME_EXTERN(ssf2h);
+GAME_EXTERN(ssf2j);
+GAME_EXTERN(ssf2jr1);
+GAME_EXTERN(ssf2jr2);
+GAME_EXTERN(ssf2r1);
+GAME_EXTERN(ssf2t);
+GAME_EXTERN(ssf2ta);
+GAME_EXTERN(ssf2tad);
+GAME_EXTERN(ssf2tb);
+GAME_EXTERN(ssf2tbd);
+GAME_EXTERN(ssf2tbh);
+GAME_EXTERN(ssf2tbj);
+GAME_EXTERN(ssf2tbr1);
+GAME_EXTERN(ssf2th);
+GAME_EXTERN(ssf2tu);
+GAME_EXTERN(ssf2tur1);
+GAME_EXTERN(ssf2u);
+GAME_EXTERN(ssf2ud);
+GAME_EXTERN(ssf2xj);
+GAME_EXTERN(ssf2xjd);
+GAME_EXTERN(ssf2xjr);
+GAME_EXTERN(uecology);
+GAME_EXTERN(vampj);
+GAME_EXTERN(vampja);
+GAME_EXTERN(vampjr1);
+GAME_EXTERN(vhunt2);
+GAME_EXTERN(vhunt2d);
+GAME_EXTERN(vhunt2r1);
+GAME_EXTERN(vhuntj);
+GAME_EXTERN(vhuntjr1);
+GAME_EXTERN(vhuntjr1s);
+GAME_EXTERN(vhuntjr2);
+GAME_EXTERN(vsav);
+GAME_EXTERN(vsav2);
+GAME_EXTERN(vsav2d);
+GAME_EXTERN(vsava);
+GAME_EXTERN(vsavd);
+GAME_EXTERN(vsavh);
+GAME_EXTERN(vsavj);
+GAME_EXTERN(vsavu);
+GAME_EXTERN(xmcota);
+GAME_EXTERN(xmcotaa);
+GAME_EXTERN(xmcotaar1);
+GAME_EXTERN(xmcotah);
+GAME_EXTERN(xmcotahr1);
+GAME_EXTERN(xmcotaj);
+GAME_EXTERN(xmcotaj1);
+GAME_EXTERN(xmcotaj2);
+GAME_EXTERN(xmcotaj3);
+GAME_EXTERN(xmcotajr);
+GAME_EXTERN(xmcotar1);
+GAME_EXTERN(xmcotar1d);
+GAME_EXTERN(xmcotau);
+GAME_EXTERN(xmvsf);
+GAME_EXTERN(xmvsfa);
+GAME_EXTERN(xmvsfar1);
+GAME_EXTERN(xmvsfar2);
+GAME_EXTERN(xmvsfar3);
+GAME_EXTERN(xmvsfb);
+GAME_EXTERN(xmvsfh);
+GAME_EXTERN(xmvsfj);
+GAME_EXTERN(xmvsfjr1);
+GAME_EXTERN(xmvsfjr2);
+GAME_EXTERN(xmvsfjr3);
+GAME_EXTERN(xmvsfr1);
+GAME_EXTERN(xmvsfu);
+GAME_EXTERN(xmvsfu1d);
+GAME_EXTERN(xmvsfur1);
+GAME_EXTERN(xmvsfur2);
+
+const game_driver * const driver_list::s_drivers_sorted[300] =
+{
+	&GAME_NAME(1944),
+	&GAME_NAME(1944d),
+	&GAME_NAME(1944j),
+	&GAME_NAME(19xx),
+	&GAME_NAME(19xxa),
+	&GAME_NAME(19xxar1),
+	&GAME_NAME(19xxb),
+	&GAME_NAME(19xxd),
+	&GAME_NAME(19xxh),
+	&GAME_NAME(19xxj),
+	&GAME_NAME(19xxjr1),
+	&GAME_NAME(19xxjr2),
+	&GAME_NAME(___empty),
+	&GAME_NAME(armwar),
+	&GAME_NAME(armwar1d),
+	&GAME_NAME(armwara),
+	&GAME_NAME(armwarar1),
+	&GAME_NAME(armwarr1),
+	&GAME_NAME(armwaru),
+	&GAME_NAME(armwaru1),
+	&GAME_NAME(avsp),
+	&GAME_NAME(avspa),
+	&GAME_NAME(avspd),
+	&GAME_NAME(avsph),
+	&GAME_NAME(avspj),
+	&GAME_NAME(avspu),
+	&GAME_NAME(batcir),
+	&GAME_NAME(batcira),
+	&GAME_NAME(batcird),
+	&GAME_NAME(batcirj),
+	&GAME_NAME(choko),
+	&GAME_NAME(csclub),
+	&GAME_NAME(csclub1),
+	&GAME_NAME(csclub1d),
+	&GAME_NAME(cscluba),
+	&GAME_NAME(csclubh),
+	&GAME_NAME(csclubj),
+	&GAME_NAME(csclubjy),
+	&GAME_NAME(cybots),
+	&GAME_NAME(cybotsj),
+	&GAME_NAME(cybotsjd),
+	&GAME_NAME(cybotsu),
+	&GAME_NAME(cybotsud),
+	&GAME_NAME(ddsom),
+	&GAME_NAME(ddsoma),
+	&GAME_NAME(ddsomar1),
+	&GAME_NAME(ddsomb),
+	&GAME_NAME(ddsomh),
+	&GAME_NAME(ddsomj),
+	&GAME_NAME(ddsomjr1),
+	&GAME_NAME(ddsomr1),
+	&GAME_NAME(ddsomr2),
+	&GAME_NAME(ddsomr3),
+	&GAME_NAME(ddsomu),
+	&GAME_NAME(ddsomud),
+	&GAME_NAME(ddsomur1),
+	&GAME_NAME(ddtod),
+	&GAME_NAME(ddtoda),
+	&GAME_NAME(ddtodar1),
+	&GAME_NAME(ddtodd),
+	&GAME_NAME(ddtodh),
+	&GAME_NAME(ddtodhr1),
+	&GAME_NAME(ddtodhr2),
+	&GAME_NAME(ddtodj),
+	&GAME_NAME(ddtodjr1),
+	&GAME_NAME(ddtodjr2),
+	&GAME_NAME(ddtodr1),
+	&GAME_NAME(ddtodu),
+	&GAME_NAME(ddtodur1),
+	&GAME_NAME(dimahoo),
+	&GAME_NAME(dimahoou),
+	&GAME_NAME(dimahoud),
+	&GAME_NAME(dstlk),
+	&GAME_NAME(dstlka),
+	&GAME_NAME(dstlkh),
+	&GAME_NAME(dstlku),
+	&GAME_NAME(dstlku1d),
+	&GAME_NAME(dstlkur1),
+	&GAME_NAME(ecofghtr),
+	&GAME_NAME(ecofghtra),
+	&GAME_NAME(ecofghtrd),
+	&GAME_NAME(ecofghtrh),
+	&GAME_NAME(ecofghtru),
+	&GAME_NAME(ecofghtru1),
+	&GAME_NAME(gigaman2),
+	&GAME_NAME(gigawing),
+	&GAME_NAME(gigawinga),
+	&GAME_NAME(gigawingb),
+	&GAME_NAME(gigawingd),
+	&GAME_NAME(gigawingh),
+	&GAME_NAME(gigawingj),
+	&GAME_NAME(gigawingjd),
+	&GAME_NAME(gmahou),
+	&GAME_NAME(hsf2),
+	&GAME_NAME(hsf2a),
+	&GAME_NAME(hsf2d),
+	&GAME_NAME(hsf2j),
+	&GAME_NAME(hsf2j1),
+	&GAME_NAME(jyangoku),
+	&GAME_NAME(megaman2),
+	&GAME_NAME(megaman2a),
+	&GAME_NAME(megaman2h),
+	&GAME_NAME(megamn2d),
+	&GAME_NAME(mmatrix),
+	&GAME_NAME(mmatrixd),
+	&GAME_NAME(mmatrixj),
+	&GAME_NAME(mpang),
+	&GAME_NAME(mpangj),
+	&GAME_NAME(mpangr1),
+	&GAME_NAME(mpangu),
+	&GAME_NAME(msh),
+	&GAME_NAME(msha),
+	&GAME_NAME(mshb),
+	&GAME_NAME(mshh),
+	&GAME_NAME(mshj),
+	&GAME_NAME(mshjr1),
+	&GAME_NAME(mshu),
+	&GAME_NAME(mshud),
+	&GAME_NAME(mshvsf),
+	&GAME_NAME(mshvsfa),
+	&GAME_NAME(mshvsfa1),
+	&GAME_NAME(mshvsfb),
+	&GAME_NAME(mshvsfb1),
+	&GAME_NAME(mshvsfh),
+	&GAME_NAME(mshvsfj),
+	&GAME_NAME(mshvsfj1),
+	&GAME_NAME(mshvsfj2),
+	&GAME_NAME(mshvsfu),
+	&GAME_NAME(mshvsfu1),
+	&GAME_NAME(mshvsfu1d),
+	&GAME_NAME(mvsc),
+	&GAME_NAME(mvsca),
+	&GAME_NAME(mvscar1),
+	&GAME_NAME(mvscb),
+	&GAME_NAME(mvsch),
+	&GAME_NAME(mvscj),
+	&GAME_NAME(mvscjr1),
+	&GAME_NAME(mvscjsing),
+	&GAME_NAME(mvscr1),
+	&GAME_NAME(mvscu),
+	&GAME_NAME(mvscud),
+	&GAME_NAME(mvscur1),
+	&GAME_NAME(nwarr),
+	&GAME_NAME(nwarra),
+	&GAME_NAME(nwarrb),
+	&GAME_NAME(nwarrh),
+	&GAME_NAME(nwarru),
+	&GAME_NAME(nwarrud),
+	&GAME_NAME(pfghtj),
+	&GAME_NAME(pgear),
+	&GAME_NAME(pgearr1),
+	&GAME_NAME(progear),
+	&GAME_NAME(progeara),
+	&GAME_NAME(progearj),
+	&GAME_NAME(progearjbl),
+	&GAME_NAME(progearjd),
+	&GAME_NAME(progearud),
+	&GAME_NAME(pzloop2),
+	&GAME_NAME(pzloop2j),
+	&GAME_NAME(pzloop2jr1),
+	&GAME_NAME(qndream),
+	&GAME_NAME(ringdest),
+	&GAME_NAME(ringdesta),
+	&GAME_NAME(ringdesth),
+	&GAME_NAME(ringdstd),
+	&GAME_NAME(rockman2j),
+	&GAME_NAME(sfa),
+	&GAME_NAME(sfa2),
+	&GAME_NAME(sfa2u),
+	&GAME_NAME(sfa2ur1),
+	&GAME_NAME(sfa3),
+	&GAME_NAME(sfa3b),
+	&GAME_NAME(sfa3h),
+	&GAME_NAME(sfa3hr1),
+	&GAME_NAME(sfa3u),
+	&GAME_NAME(sfa3ud),
+	&GAME_NAME(sfa3ur1),
+	&GAME_NAME(sfa3us),
+	&GAME_NAME(sfad),
+	&GAME_NAME(sfar1),
+	&GAME_NAME(sfar2),
+	&GAME_NAME(sfar3),
+	&GAME_NAME(sfau),
+	&GAME_NAME(sfz2a),
+	&GAME_NAME(sfz2ad),
+	&GAME_NAME(sfz2al),
+	&GAME_NAME(sfz2alb),
+	&GAME_NAME(sfz2ald),
+	&GAME_NAME(sfz2alh),
+	&GAME_NAME(sfz2alj),
+	&GAME_NAME(sfz2b),
+	&GAME_NAME(sfz2br1),
+	&GAME_NAME(sfz2h),
+	&GAME_NAME(sfz2j),
+	&GAME_NAME(sfz2jd),
+	&GAME_NAME(sfz2jr1),
+	&GAME_NAME(sfz2n),
+	&GAME_NAME(sfz3a),
+	&GAME_NAME(sfz3ar1),
+	&GAME_NAME(sfz3j),
+	&GAME_NAME(sfz3jr1),
+	&GAME_NAME(sfz3jr2),
+	&GAME_NAME(sfz3jr2d),
+	&GAME_NAME(sfza),
+	&GAME_NAME(sfzar1),
+	&GAME_NAME(sfzb),
+	&GAME_NAME(sfzbr1),
+	&GAME_NAME(sfzh),
+	&GAME_NAME(sfzhr1),
+	&GAME_NAME(sfzj),
+	&GAME_NAME(sfzjr1),
+	&GAME_NAME(sfzjr2),
+	&GAME_NAME(sgemf),
+	&GAME_NAME(sgemfa),
+	&GAME_NAME(sgemfd),
+	&GAME_NAME(sgemfh),
+	&GAME_NAME(smbomb),
+	&GAME_NAME(smbombr1),
+	&GAME_NAME(spf2t),
+	&GAME_NAME(spf2ta),
+	&GAME_NAME(spf2td),
+	&GAME_NAME(spf2th),
+	&GAME_NAME(spf2tu),
+	&GAME_NAME(spf2xj),
+	&GAME_NAME(spf2xjd),
+	&GAME_NAME(ssf2),
+	&GAME_NAME(ssf2a),
+	&GAME_NAME(ssf2ar1),
+	&GAME_NAME(ssf2h),
+	&GAME_NAME(ssf2j),
+	&GAME_NAME(ssf2jr1),
+	&GAME_NAME(ssf2jr2),
+	&GAME_NAME(ssf2r1),
+	&GAME_NAME(ssf2t),
+	&GAME_NAME(ssf2ta),
+	&GAME_NAME(ssf2tad),
+	&GAME_NAME(ssf2tb),
+	&GAME_NAME(ssf2tbd),
+	&GAME_NAME(ssf2tbh),
+	&GAME_NAME(ssf2tbj),
+	&GAME_NAME(ssf2tbr1),
+	&GAME_NAME(ssf2th),
+	&GAME_NAME(ssf2tu),
+	&GAME_NAME(ssf2tur1),
+	&GAME_NAME(ssf2u),
+	&GAME_NAME(ssf2ud),
+	&GAME_NAME(ssf2xj),
+	&GAME_NAME(ssf2xjd),
+	&GAME_NAME(ssf2xjr),
+	&GAME_NAME(uecology),
+	&GAME_NAME(vampj),
+	&GAME_NAME(vampja),
+	&GAME_NAME(vampjr1),
+	&GAME_NAME(vhunt2),
+	&GAME_NAME(vhunt2d),
+	&GAME_NAME(vhunt2r1),
+	&GAME_NAME(vhuntj),
+	&GAME_NAME(vhuntjr1),
+	&GAME_NAME(vhuntjr1s),
+	&GAME_NAME(vhuntjr2),
+	&GAME_NAME(vsav),
+	&GAME_NAME(vsav2),
+	&GAME_NAME(vsav2d),
+	&GAME_NAME(vsava),
+	&GAME_NAME(vsavd),
+	&GAME_NAME(vsavh),
+	&GAME_NAME(vsavj),
+	&GAME_NAME(vsavu),
+	&GAME_NAME(xmcota),
+	&GAME_NAME(xmcotaa),
+	&GAME_NAME(xmcotaar1),
+	&GAME_NAME(xmcotah),
+	&GAME_NAME(xmcotahr1),
+	&GAME_NAME(xmcotaj),
+	&GAME_NAME(xmcotaj1),
+	&GAME_NAME(xmcotaj2),
+	&GAME_NAME(xmcotaj3),
+	&GAME_NAME(xmcotajr),
+	&GAME_NAME(xmcotar1),
+	&GAME_NAME(xmcotar1d),
+	&GAME_NAME(xmcotau),
+	&GAME_NAME(xmvsf),
+	&GAME_NAME(xmvsfa),
+	&GAME_NAME(xmvsfar1),
+	&GAME_NAME(xmvsfar2),
+	&GAME_NAME(xmvsfar3),
+	&GAME_NAME(xmvsfb),
+	&GAME_NAME(xmvsfh),
+	&GAME_NAME(xmvsfj),
+	&GAME_NAME(xmvsfjr1),
+	&GAME_NAME(xmvsfjr2),
+	&GAME_NAME(xmvsfjr3),
+	&GAME_NAME(xmvsfr1),
+	&GAME_NAME(xmvsfu),
+	&GAME_NAME(xmvsfu1d),
+	&GAME_NAME(xmvsfur1),
+	&GAME_NAME(xmvsfur2),
+};
+
+int driver_list::s_driver_count = 297;
+

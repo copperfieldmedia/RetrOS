@@ -1,0 +1,4 @@
+*.ref binary
+
+# RetrOS: preserve the inventoried source bytes on every checkout.
+* -text -eol -filter -ident -working-tree-encoding

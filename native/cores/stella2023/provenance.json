@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "stella2023",
+  "commit": "ba52c43b9eda950eb0c0eec69cda9b17dee8c39b",
+  "upstream": "https://github.com/libretro/stella2023",
+  "license": "GPL-2.0-or-later",
+  "auditedDate": "2026-11-26",
+  "sourcePolicy": "Pinned Git source with per-file SHA-256 inventory; no binaries downloaded.",
+  "build": "Android NDK r28c, ARM64, API 26, 16 KiB ELF alignment; see scripts/build-expanded-cores.py or CMakeLists.txt.",
+  "version": "7.0.0-pre+ba52c43",
+  "sourceArchive": {
+    "method": "git archive --format=tar ba52c43b9eda950eb0c0eec69cda9b17dee8c39b",
+    "sha256": "15566cab3fcf7d4f82cf7b864ca14e403517e3ddcccbcc4c3c7cc48f6c509cce"
+  },
+  "submodules": []
+}

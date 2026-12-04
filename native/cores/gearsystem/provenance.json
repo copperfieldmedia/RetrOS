@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "gearsystem",
+  "version": "2026.12.4+d89cf70",
+  "commit": "d89cf70d6fb58fbe1cc1b06ba3db00994b8a7e18",
+  "upstream": "https://github.com/drhelius/Gearsystem",
+  "license": "GPL-3.0-or-later",
+  "sourceArchive": {
+    "method": "Pinned Git archive",
+    "sha256": "201256f107484ab97a00f9b780704ca4ada889a28798dc5843a068b0635ffbc9"
+  }
+}

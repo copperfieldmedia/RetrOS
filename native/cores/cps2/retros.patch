@@ -1,0 +1,407 @@
+diff --git a/src/devices/sound/qsound.cpp b/src/devices/sound/qsound.cpp
+index cc5fc285..29106307 100644
+--- a/src/devices/sound/qsound.cpp
++++ b/src/devices/sound/qsound.cpp
+@@ -30,34 +30,7 @@
+ const device_type QSOUND = &device_creator<qsound_device>;
+ 
+ 
+-// program map for the DSP (points to internal 4096 words of internal ROM)
+-static ADDRESS_MAP_START( dsp16_program_map, AS_PROGRAM, 16, qsound_device )
+-	AM_RANGE(0x0000, 0x0fff) AM_ROM
+-ADDRESS_MAP_END
+-
+-
+-// data map for the DSP (the dsp16 appears to use 2048 words of internal RAM)
+-static ADDRESS_MAP_START( dsp16_data_map, AS_DATA, 16, qsound_device )
+-	ADDRESS_MAP_UNMAP_HIGH
+-	AM_RANGE(0x0000, 0x07ff) AM_RAM
+-ADDRESS_MAP_END
+-
+-
+-// machine fragment
+-static MACHINE_CONFIG_FRAGMENT( qsound )
+-	MCFG_CPU_ADD("qsound", DSP16, QSOUND_CLOCK)
+-	MCFG_CPU_PROGRAM_MAP(dsp16_program_map)
+-	MCFG_CPU_DATA_MAP(dsp16_data_map)
+-MACHINE_CONFIG_END
+-
+-
+-// ROM definition for the Qsound program ROM
+-// NOTE: ROM is marked as bad since a handful of questionable bits haven't been fully examined.
+-ROM_START( qsound )
+-	ROM_REGION( 0x2000, "qsound", 0 )
+-	ROM_LOAD16_WORD( "qsound.bin", 0x0000, 0x2000, BAD_DUMP CRC(059c847d) SHA1(229cead1be2f86733dd80573d4983ba482355ece) )
+-ROM_END
+-
++// Stereo sample mixing is implemented by this device in software.
+ 
+ //**************************************************************************
+ //  LIVE DEVICE
+@@ -70,7 +43,6 @@ ROM_END
+ qsound_device::qsound_device(const machine_config &mconfig, const char *tag, device_t *owner, UINT32 clock)
+ 	: device_t(mconfig, QSOUND, "Q-Sound", tag, owner, clock, "qsound", __FILE__),
+ 		device_sound_interface(mconfig, *this),
+-		m_cpu(*this, "qsound"),
+ 		m_sample_rom(*this, DEVICE_SELF),
+ 		m_data(0),
+ 		m_stream(nullptr)
+@@ -78,28 +50,6 @@ qsound_device::qsound_device(const machine_config &mconfig, const char *tag, dev
+ }
+ 
+ 
+-//-------------------------------------------------
+-//  rom_region - return a pointer to the device's
+-//  internal ROM region
+-//-------------------------------------------------
+-
+-const rom_entry *qsound_device::device_rom_region() const
+-{
+-	return ROM_NAME( qsound );
+-}
+-
+-
+-//-------------------------------------------------
+-//  machine_config_additions - return a pointer to
+-//  the device's machine fragment
+-//-------------------------------------------------
+-
+-machine_config_constructor qsound_device::device_mconfig_additions() const
+-{
+-	return MACHINE_CONFIG_NAME( qsound );
+-}
+-
+-
+ //-------------------------------------------------
+ //  device_start - device-specific startup
+ //-------------------------------------------------
+diff --git a/src/devices/sound/qsound.h b/src/devices/sound/qsound.h
+index cd901362..1ea273e0 100644
+--- a/src/devices/sound/qsound.h
++++ b/src/devices/sound/qsound.h
+@@ -11,7 +11,6 @@
+ #ifndef __QSOUND_H__
+ #define __QSOUND_H__
+ 
+-#include "cpu/dsp16/dsp16.h"
+ 
+ #define QSOUND_CLOCK 4000000    /* default 4MHz clock (60MHz/15?) */
+ 
+@@ -40,8 +39,6 @@ public:
+ 
+ protected:
+ 	// device-level overrides
+-	const rom_entry *device_rom_region() const override;
+-	machine_config_constructor device_mconfig_additions() const override;
+ 	virtual void device_start() override;
+ 
+ 	// sound stream update overrides
+@@ -64,7 +61,6 @@ private:
+ 		UINT32 step_ptr;    // current offset counter
+ 	} m_channel[16];
+ 
+-	required_device<dsp16_device> m_cpu;
+ 	required_region_ptr<INT8> m_sample_rom;
+ 
+ 	int m_pan_table[33];    // pan volume table
+diff --git a/src/emu/ioport.cpp b/src/emu/ioport.cpp
+index 8d4f6f97..7569c519 100644
+--- a/src/emu/ioport.cpp
++++ b/src/emu/ioport.cpp
+@@ -2377,6 +2377,17 @@ void ioport_port::insert_field(ioport_field &newfield, ioport_value &disallowedb
+ void ioport_port::init_live_state()
+ {
+ 	m_live = std::make_unique<ioport_port_live>(*this);
++	// The board reads these latched inputs until its next vertical blank.
++	// Restore them with the CPU so a previously held direction cannot leak into a state.
++	auto &save = machine().save();
++	save.save_item(&device(), "ioport", tag(), 0, m_live->digital, "digital");
++	int index = 0;
++	for (ioport_field &field : fields())
++	{
++		save.save_item(&device(), "ioport", tag(), index, field.live().last, "pressed");
++		save.save_item(&device(), "ioport", tag(), index, field.live().impulse, "impulse");
++		++index;
++	}
+ }
+ 
+ 
+diff --git a/src/osd/retro/libretro.cpp b/src/osd/retro/libretro.cpp
+index d75c12c0..5ff672f0 100755
+--- a/src/osd/retro/libretro.cpp
++++ b/src/osd/retro/libretro.cpp
+@@ -528,6 +528,7 @@ void retro_deinit(void)
+ {
+     printf("RETRO DEINIT\n");
+     if(retro_load_ok)retro_finish();
++    retro_load_ok = false;
+ }
+ 
+ void retro_reset (void)
+@@ -537,7 +538,7 @@ void retro_reset (void)
+ 
+ void retro_run (void)
+ {  
+-   static int mfirst=1;
++
+    bool updated = false;
+ 
+    if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE, &updated) && updated) {
+@@ -545,16 +546,6 @@ void retro_run (void)
+       update_runtime_variables();
+    }
+ 
+-   if(mfirst==1)
+-   {
+-      mfirst++;
+-      mmain(1,RPATH);
+-      printf("MAIN FIRST\n");
+-      retro_load_ok=true;
+-      update_runtime_variables();
+-      return;
+-   }
+-
+    if (NEWGAME_FROM_OSD == 1)
+    {
+       struct retro_system_av_info ninfo;
+@@ -581,9 +572,10 @@ void retro_run (void)
+    process_keyboard_state();
+    process_joypad_state();
+ 
+-   if(retro_pause==0)retro_main_loop();
+-
++   // Startup UI draws may already have cleared this flag before the first frontend
++   // frame. Always advance one emulated frame, including immediately after a load.
+    RLOOP=1;
++   if(retro_pause==0)retro_main_loop();
+ 
+ #ifdef HAVE_GL
+    do_glflush();
+@@ -625,11 +617,14 @@ bool retro_load_game(const struct retro_game_info *info)
+        return false;
+ #endif
+ 
++    if (!info || !info->path || strlen(info->path) >= sizeof(RPATH) || strlen(info->path) >= sizeof(g_rom_dir)) return false;
+     extract_basename(basename, info->path, sizeof(basename));
+     extract_directory(g_rom_dir, info->path, sizeof(g_rom_dir));
+     strcpy(RPATH,info->path);
+-
+-    return true;
++    retro_pause = 0;
++    retro_load_ok = mmain(1, RPATH) >= 0 && mame_machine_manager::instance() && mame_machine_manager::instance()->machine();
++    if (retro_load_ok) update_runtime_variables();
++    return retro_load_ok;
+ }
+ 
+ void retro_unload_game(void)
+@@ -657,14 +652,14 @@ size_t retro_serialize_size(void)
+ bool retro_serialize(void *data, size_t size)
+ {
+ 	if ( mame_machine_manager::instance() != NULL && mame_machine_manager::instance()->machine() != NULL &&
+-			mame_machine_manager::instance()->machine()->save().state_size() > 0)
++		data && size && size == retro_serialize_size())
+ 		return (mame_machine_manager::instance()->machine()->save().write_data(data, size) == STATERR_NONE);
+ 	return false;
+ }
+ bool retro_unserialize(const void * data, size_t size)
+ {
+ 	if ( mame_machine_manager::instance() != NULL && mame_machine_manager::instance()->machine() != NULL &&
+-			mame_machine_manager::instance()->machine()->save().state_size() > 0)
++		data && size && size == retro_serialize_size())
+ 		return (mame_machine_manager::instance()->machine()->save().read_data((void*)data, size) == STATERR_NONE);
+ 	return false;
+ }
+diff --git a/src/osd/retro/retromain.cpp b/src/osd/retro/retromain.cpp
+index 8f499b26..f4bd607e 100755
+--- a/src/osd/retro/retromain.cpp
++++ b/src/osd/retro/retromain.cpp
+@@ -1,6 +1,9 @@
+ #include <unistd.h>
+ #include <stdint.h>
+ #include <string.h>
++#include <algorithm>
++#include <string>
++#include <vector>
+ 
+ #include "osdepend.h"
+ #include "emu.h"
+@@ -118,9 +121,7 @@ static char MsystemName[512];
+ static char gameName[1024];
+ 
+ // args for cores
+-static char XARGV[64][1024];
+-static const char* xargv_cmd[64];
+-int PARAMCOUNT=0;
++static std::vector<std::string> launch_options;
+ 
+ 
+ // path configuration
+@@ -542,6 +543,13 @@ static void initInput(running_machine &machine)
+ 
+ static void Input_Binding(running_machine &machine)
+ {
++   if (strstr(machine.system().source_file, "cps2.cpp"))
++   {
++      // Cabinet buttons 1–6 match the numbered RetrOS arcade touch panel and controller profile.
++      const int cabinet[] = { RETROPAD_B, RETROPAD_A, RETROPAD_Y, RETROPAD_X, RETROPAD_L, RETROPAD_R };
++      std::copy(cabinet, cabinet + 6, Buttons_mapping);
++      return;
++   }
+    fprintf(stderr, "SOURCE FILE: %s\n", machine.system().source_file);
+    fprintf(stderr, "PARENT: %s\n", machine.system().parent);
+    fprintf(stderr, "NAME: %s\n", machine.system().name);
+@@ -1175,17 +1183,9 @@ void Extract_AllPath(char *srcpath)
+ 
+ }
+ 
+-static void Add_Option(const char* option)
++static void Add_Option(const std::string& option)
+ {
+-   static int first = 0;
+-
+-   if (first == 0)
+-   {
+-      PARAMCOUNT=0;
+-      first++;
+-   }
+-
+-   sprintf(XARGV[PARAMCOUNT++], "%s", option);
++   launch_options.push_back(option);
+ }
+ 
+ static void Set_Default_Option(void)
+@@ -1235,41 +1235,18 @@ static void Set_Default_Option(void)
+ 
+    if(game_specific_saves_enable)
+    {
+-      char option[50];
+       Add_Option("-statename");
+-      sprintf(option,"%%g/%s",MgameName);
+-      Add_Option(option);
++      Add_Option(std::string("%g/") + MgameName);
+    }
+ }
+ 
+ static void Set_Path_Option(void)
+ {
+-   int i;
+-   char tmp_dir[256];
+-
+-   /*Setup path option according to retro (save/system) directory,
+-    * or current if NULL. */
+-
+-   for(i = 0; i < NB_OPTPATH; i++)
++   for(int i = 0; i < NB_OPTPATH; i++)
+    {
+-      Add_Option((char*)(opt_name[i]));
+-
+-      if(opt_type[i] == 0)
+-      {
+-         if (retro_save_directory)
+-            sprintf(tmp_dir, "%s%c%s%c%s", retro_save_directory, slash, core, slash,dir_name[i]);
+-         else
+-            sprintf(tmp_dir, "%s%c%s%c%s%c", ".", slash, core, slash,dir_name[i],slash);
+-      }
+-      else
+-      {
+-         if(retro_system_directory)
+-            sprintf(tmp_dir, "%s%c%s%c%s", retro_system_directory, slash, core, slash,dir_name[i]);
+-         else
+-            sprintf(tmp_dir, "%s%c%s%c%s%c", ".", slash, core, slash,dir_name[i],slash);
+-      }
+-
+-      Add_Option((char*)(tmp_dir));
++      const char* root = opt_type[i] == 0 ? retro_save_directory : retro_system_directory;
++      Add_Option(opt_name[i]);
++      Add_Option(std::string(root ? root : ".") + slash + core + slash + dir_name[i]);
+    }
+ 
+ }
+@@ -1280,8 +1257,6 @@ static void Set_Path_Option(void)
+ 
+ static int execute_game(char* path)
+ {
+-   unsigned i;
+-   char tmp_dir[256];
+    int gameRot=0;
+    int driverIndex;
+ 
+@@ -1289,9 +1264,6 @@ static int execute_game(char* path)
+ 
+    screenRot = 0;
+ 
+-   for (i = 0; i < 64; i++)
+-      xargv_cmd[i]=NULL;
+-
+    Extract_AllPath(path);
+ 
+    /* Find if the driver exists for MgameName.
+@@ -1365,8 +1337,7 @@ static int execute_game(char* path)
+ 
+    if(!boot_to_osd_enable)
+    {
+-      sprintf(tmp_dir, "%s", MgamePath);
+-      Add_Option((char*)(tmp_dir));
++      Add_Option(MgamePath);
+ 
+       if(softlist_enable)
+       {
+@@ -1397,8 +1368,7 @@ static int execute_game(char* path)
+    }
+    else
+    {
+-      sprintf(tmp_dir, "%s;%s", MgamePath,MparentPath);
+-      Add_Option((char*)(tmp_dir));
++      Add_Option(std::string(MgamePath) + ";" + MparentPath);
+    }
+ 
+    return 0;
+@@ -1487,9 +1457,6 @@ static int execute_game_cmd(char* path)
+ 
+    screenRot = 0;
+ 
+-   for (i = 0; i < 64; i++)
+-      xargv_cmd[i]=NULL;
+-
+    /* split the path to directory and the name without the zip extension */
+    if (parsePath(Only1Arg?path:ARGUV[ARGUC-1], MgamePath, MgameName) == 0)
+    {
+@@ -1625,6 +1592,7 @@ int mmain(int argc, const char *argv)
+ 
+    static osd_options retro_global_options;
+ 
++   launch_options.clear();
+    strcpy(gameName,argv);
+ 
+  // handle cmd file 
+@@ -1664,24 +1632,19 @@ int mmain(int argc, const char *argv)
+    if (log_cb)
+       log_cb(RETRO_LOG_DEBUG, "Parameters:\n");
+ 
+-   for (i = 0; i < PARAMCOUNT; i++)
++   std::vector<char*> arguments;
++   for (auto& option : launch_options)
+    {
+-      xargv_cmd[i] = (char*)(XARGV[i]);
++      arguments.push_back(&option[0]);
+       if (log_cb)
+-         log_cb(RETRO_LOG_DEBUG, " %s\n",XARGV[i]);
++         log_cb(RETRO_LOG_DEBUG, " %s\n",option.c_str());
+    }
++   arguments.push_back(nullptr);
+ 
+   retro_global_osd= global_alloc(retro_osd_interface(retro_global_options));
+   retro_global_osd->register_options();
+ 
+-  // retro_osd_interface osd(options);
+-  // osd.register_options();
+-
+-  // cli_frontend frontend(options, osd);
+-   //result =  emulator_info::start_frontend(options, osd,PARAMCOUNT, ( char **)xargv_cmd);
+-  result =  emulator_info::start_frontend(retro_global_options, *retro_global_osd,PARAMCOUNT, ( char **)xargv_cmd);
+-
+-   xargv_cmd[PARAMCOUNT - 2] = NULL;
++  result = emulator_info::start_frontend(retro_global_options, *retro_global_osd, launch_options.size(), arguments.data());
+ 
+    return 1;
+ }

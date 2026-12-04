@@ -1,0 +1,242 @@
+{
+  "name": "MAME 2016",
+  "version": "0.174",
+  "extensions": "zip|chd|7z|cmd",
+  "fullpath": true,
+  "options": [
+    {
+      "key": "mame2016_alternate_renderer",
+      "label": "Alternate render method",
+      "description": "",
+      "category": "",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "mame2016_auto_save",
+      "label": "Auto save/load states",
+      "description": "",
+      "category": "",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "mame2016_boot_from_cli",
+      "label": "Boot from CLI",
+      "description": "",
+      "category": "",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "mame2016_boot_to_bios",
+      "label": "Boot to BIOS",
+      "description": "",
+      "category": "",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "mame2016_boot_to_osd",
+      "label": "Boot to OSD",
+      "description": "",
+      "category": "",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "mame2016_cheats_enable",
+      "label": "Enable cheats",
+      "description": "",
+      "category": "",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "mame2016_cpu_overclock",
+      "label": "Main CPU Overclock",
+      "description": "",
+      "category": "",
+      "default": "default",
+      "values": [
+        "default",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "60",
+        "65",
+        "70",
+        "75",
+        "80",
+        "85",
+        "90",
+        "95",
+        "100",
+        "105",
+        "110",
+        "115",
+        "120",
+        "125",
+        "130",
+        "135",
+        "140",
+        "145",
+        "150"
+      ]
+    },
+    {
+      "key": "mame2016_media_type",
+      "label": "Media type",
+      "description": "",
+      "category": "",
+      "default": "rom",
+      "values": [
+        "rom",
+        "cart",
+        "flop",
+        "cdrm",
+        "cass",
+        "hard",
+        "serl",
+        "prin"
+      ]
+    },
+    {
+      "key": "mame2016_mouse_enable",
+      "label": "Enable in-game mouse",
+      "description": "",
+      "category": "",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "mame2016_read_config",
+      "label": "Read configuration",
+      "description": "",
+      "category": "",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "mame2016_saves",
+      "label": "Save state naming",
+      "description": "",
+      "category": "",
+      "default": "game",
+      "values": [
+        "game",
+        "system"
+      ]
+    },
+    {
+      "key": "mame2016_softlists_auto_media",
+      "label": "Softlist automatic media type",
+      "description": "",
+      "category": "",
+      "default": "enabled",
+      "values": [
+        "enabled",
+        "disabled"
+      ]
+    },
+    {
+      "key": "mame2016_softlists_enable",
+      "label": "Enable softlists",
+      "description": "",
+      "category": "",
+      "default": "enabled",
+      "values": [
+        "enabled",
+        "disabled"
+      ]
+    },
+    {
+      "key": "mame2016_throttle",
+      "label": "Enable throttle",
+      "description": "",
+      "category": "",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "mame2016_write_config",
+      "label": "Write configuration",
+      "description": "",
+      "category": "",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    }
+  ]
+}

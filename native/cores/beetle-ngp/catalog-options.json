@@ -1,0 +1,19 @@
+{
+  "name": "Beetle NeoPop",
+  "version": "v1.29.0.0 a50d5ac",
+  "extensions": "ngp|ngc|ngpc|npc",
+  "fullpath": true,
+  "options": [
+    {
+      "key": "ngp_language",
+      "label": "Language (*)",
+      "description": "Language games should display text in.\n(*) Core restart required.",
+      "category": "System",
+      "default": "english",
+      "values": [
+        "english",
+        "japanese"
+      ]
+    }
+  ]
+}

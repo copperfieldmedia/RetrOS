@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "beetle-ngp",
+  "commit": "a50d5ac288a81f2104ddf43195a4efdd15c72227",
+  "upstream": "https://github.com/libretro/beetle-ngp-libretro",
+  "license": "GPL-2.0-or-later",
+  "auditedDate": "2026-11-26",
+  "sourcePolicy": "Pinned Git source with per-file SHA-256 inventory; no binaries downloaded.",
+  "build": "Android NDK r28c, ARM64, API 26, 16 KiB ELF alignment; see scripts/build-expanded-cores.py or CMakeLists.txt.",
+  "version": "1.29.0+a50d5ac",
+  "sourceArchive": {
+    "method": "git archive --format=tar a50d5ac288a81f2104ddf43195a4efdd15c72227",
+    "sha256": "ad05c5ea8438b19fcb98c56514787b30048d2c48187f4d620e27813a49cbd9ca"
+  },
+  "submodules": []
+}

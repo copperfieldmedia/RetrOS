@@ -1,0 +1,369 @@
+--- a/platforms/android/app/src/main/cpp/CMakeLists.txt
++++ b/platforms/android/app/src/main/cpp/CMakeLists.txt
+@@ -65,7 +65,10 @@
+ include(BuildParameters)
+ include(SearchForStuff)
+ 
+-get_git_version_info()
++set(PCSX2_GIT_TAG "3.0.1")
++set(PCSX2_GIT_REV "b97f4f1")
++set(PCSX2_GIT_HASH "b97f4f1e499da20c6a4e979a9340c26929ea7685")
++set(PCSX2_GIT_DATE "2026-12-02")
+ write_svnrev_h()
+ 
+ # Build the shared core from the repository root. Each add_subdirectory needs an
+@@ -83,9 +86,12 @@
+ add_subdirectory("${ARMSX2_ROOT}/3rdparty/libretro" "${CMAKE_BINARY_DIR}/3rdparty/libretro")
+ add_subdirectory("${ARMSX2_ROOT}/pcsx2"    "${CMAKE_BINARY_DIR}/pcsx2")
+ 
+-# RetrOS prototype: build the engine's own libretro entry point, no Android app frontend.
++# RetrOS owns input, audio, save states and the Android game Surface.
+ target_compile_definitions(PCSX2_FLAGS INTERFACE ENABLE_LIBRETRO USE_GLES)
+ add_subdirectory("${ARMSX2_ROOT}/pcsx2-libretro" "${CMAKE_BINARY_DIR}/pcsx2-libretro")
+ target_include_directories(pcsx2-libretro PRIVATE "${ARMSX2_ROOT}/pcsx2")
++target_include_directories(pcsx2-libretro PRIVATE "${ARMSX2_ROOT}/../adapter")
++target_compile_definitions(pcsx2-libretro PRIVATE RETROS_ANDROID_SURFACE)
+ target_link_libraries(pcsx2-libretro PRIVATE log android EGL GLESv3)
++target_link_libraries(pcsx2-libretro PRIVATE shaderc)
+ target_link_options(pcsx2-libretro PRIVATE "-Wl,--version-script=${ARMSX2_ROOT}/pcsx2-libretro/link.T")
+--- a/pcsx2-libretro/Main.cpp
++++ b/pcsx2-libretro/Main.cpp
+@@ -187,6 +187,10 @@
+ static std::condition_variable s_cpu_queue_cv;
+ static std::atomic<std::thread::id> s_cpu_thread_id{};
+ 
++#ifdef RETROS_ANDROID_SURFACE
++#include "retros_android.inc"
++#endif
++
+ static void FallbackLog(enum retro_log_level level, const char* fmt, ...)
+ {
+ 	va_list va;
+@@ -214,6 +218,12 @@
+ 	EmuFolders::AppRoot = Path::Combine(system_base, "pcsx2");
+ 	EmuFolders::Resources = Path::Combine(EmuFolders::AppRoot, "resources");
+ 	EmuFolders::DataRoot = EmuFolders::AppRoot;
++#ifdef RETROS_ANDROID_SURFACE
++	const char* game_saves = nullptr;
++	if (!environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &game_saves) || !game_saves)
++		return false;
++	EmuFolders::DataRoot = Path::Combine(game_saves, "pcsx2");
++#endif
+ 	// Normally derived inside SetDataDirectory(), which the libretro path
+ 	// bypasses (the frontend dictates the root) -- set it explicitly or the
+ 	// INI lands in the process cwd.
+@@ -269,6 +279,9 @@
+ 	// input/audio replaced by the libretro paths.
+ 	{
+ 		auto lock = Host::GetSettingsLock();
++		s_base_settings->SetStringValue("Folders", "Bios", Path::Combine(EmuFolders::AppRoot, "bios").c_str());
++		s_base_settings->SetStringValue("Folders", "Cheats", Path::Combine(EmuFolders::AppRoot, "cheats").c_str());
++		s_base_settings->SetStringValue("Folders", "Patches", Path::Combine(EmuFolders::AppRoot, "patches").c_str());
+ 		s_base_settings->SetIntValue("EmuCore/GS", "Renderer",
+ 			static_cast<int>(GSRendererType::VK));
+ 		s_base_settings->SetBoolValue("InputSources", "SDL", false);
+@@ -437,15 +450,25 @@
+ 
+ std::optional<WindowInfo> Host::AcquireRenderWindow(bool recreate_window)
+ {
++#ifdef RETROS_ANDROID_SURFACE
++	return RetrosAndroid::acquireWindow();
++#else
+ 	return BuildLibretroWindowInfo();
++#endif
+ }
+ 
+ void Host::ReleaseRenderWindow()
+ {
++#ifdef RETROS_ANDROID_SURFACE
++	RetrosAndroid::releaseWindow();
++#endif
+ }
+ 
+ void Host::BeginPresentFrame()
+ {
++#ifdef RETROS_ANDROID_SURFACE
++    RetrosAndroid::presented();
++#endif
+ }
+ 
+ void Host::RequestResizeHostDisplay(s32 width, s32 height)
+@@ -541,6 +564,8 @@
+ 		};
+ 		{
+ 			std::lock_guard<std::mutex> lock(s_cpu_queue_lock);
++			if (s_shutdown_requested.load(std::memory_order_acquire))
++				return;
+ 			s_cpu_queue.emplace_back(std::move(wrapped));
+ 		}
+ 		s_cpu_queue_cv.notify_all();
+@@ -551,6 +576,8 @@
+ 
+ 	{
+ 		std::lock_guard<std::mutex> lock(s_cpu_queue_lock);
++		if (s_shutdown_requested.load(std::memory_order_acquire))
++			return;
+ 		s_cpu_queue.emplace_back(std::move(function));
+ 	}
+ 	s_cpu_queue_cv.notify_all();
+@@ -779,7 +806,12 @@
+ 						s_shutdown_requested.store(true, std::memory_order_release);
+ 						break;
+ 					}
++#ifdef RETROS_ANDROID_SURFACE
++					VMManager::SetState(VMState::Paused);
++					RetrosAndroid::booted.store(true, std::memory_order_release);
++#else
+ 					VMManager::SetState(VMState::Running);
++#endif
+ 					continue;
+ 				}
+ 
+@@ -801,6 +833,11 @@
+ 		}
+ 	}
+ 
++#ifdef RETROS_ANDROID_SURFACE
++	RetrosAndroid::booted.store(false, std::memory_order_release);
++#endif
++	// Finish callers that queued before shutdown. Later callers see s_shutdown_requested under the lock.
++	DrainCPUThreadQueue();
+ 	if (VMManager::HasValidVM())
+ 		VMManager::Shutdown(false);
+ 	if (MTGS::IsOpen())
+@@ -1798,8 +1835,25 @@
+ 		LibretroCore::kFrameWidth * LibretroCore::kFrameHeight, 0);
+ }
+ 
++#ifdef RETROS_ANDROID_SURFACE
++static void ReleaseFrontendSettings()
++{
++	// Android can retain the core library between sessions. Detach its non-owning
++	// settings layers before destroying the per-game INI objects.
++	auto lock = Host::GetSettingsLock();
++	Host::Internal::SetSecretsSettingsLayer(nullptr);
++	Host::Internal::SetBaseSettingsLayer(nullptr);
++	s_secrets_settings.reset();
++	s_base_settings.reset();
++}
++#endif
++
+ RETRO_API void retro_deinit(void)
+ {
++#ifdef RETROS_ANDROID_SURFACE
++	// Also handles early content-load failures that never reached retro_unload_game.
++	ReleaseFrontendSettings();
++#endif
+ 	LibretroCore::s_frame_buffer.clear();
+ 	LibretroCore::s_frame_buffer.shrink_to_fit();
+ }
+@@ -1886,10 +1940,11 @@
+ 	{
+ 		params.source_type = CDVD_SourceType::NoDisc;
+ 	}
+-	params.fast_boot = true;
++	params.fast_boot = s_base_settings->GetBoolValue("EmuCore", "EnableFastBoot", true);
+ 
+ 	s_shutdown_requested.store(false, std::memory_order_release);
+ 
++#ifndef RETROS_ANDROID_SURFACE
+ 	// Which hardware context to ask for.
+ 	//
+ 	// Neither API is guaranteed to be there. A frontend can be built without
+@@ -2135,6 +2190,9 @@
+ 		VMManager::Internal::LoadStartupSettings();
+ 	}
+ 
++#else
++	RetrosAndroid::booted.store(false, std::memory_order_release);
++#endif
+ 	SysMemory::ReserveMemory();
+ 
+ 	LibretroCore::s_cpu_thread = std::thread([params = std::move(params)]() mutable {
+@@ -2145,6 +2203,18 @@
+ 	// global state it depends on comes from CPUThreadInitialize — wait for it.
+ 	while (!LibretroCore::s_cpu_thread_initialized.load(std::memory_order_acquire))
+ 		std::this_thread::sleep_for(std::chrono::milliseconds(1));
++
++#ifdef RETROS_ANDROID_SURFACE
++	// The owner may restore a snapshot immediately after load. Return only once the VM exists.
++	while (!RetrosAndroid::booted.load(std::memory_order_acquire) &&
++		LibretroCore::s_vm_thread_running.load(std::memory_order_acquire) && !s_shutdown_requested.load())
++		std::this_thread::sleep_for(std::chrono::milliseconds(2));
++	if (!RetrosAndroid::booted.load())
++	{
++		retro_unload_game();
++		return false;
++	}
++#endif
+ 
+ 	return true;
+ }
+@@ -2177,9 +2247,14 @@
+ 	s_cpu_queue_cv.notify_all();
+ 	if (LibretroCore::s_cpu_thread.joinable())
+ 		LibretroCore::s_cpu_thread.join();
+-
++#ifdef RETROS_ANDROID_SURFACE
++	Patch::ClosePatchArchive();
++	RetrosAndroid::shutdown();
++	ReleaseFrontendSettings();
++#else
+ 	s_base_settings.reset();
+ 	s_secrets_settings.reset();
++#endif
+ 	LibretroCore::s_content_path.clear();
+ 	s_disk_images.clear();
+ 	s_disk_index = 0;
+@@ -2198,6 +2273,12 @@
+ 
+ RETRO_API void retro_run(void)
+ {
++#ifdef RETROS_ANDROID_SURFACE
++	if (s_shutdown_requested.load(std::memory_order_acquire)) {
++		environ_cb(RETRO_ENVIRONMENT_SHUTDOWN, nullptr);
++		return;
++	}
++#endif
+ 	input_poll_cb();
+ 
+ 	bool options_updated = false;
+@@ -2374,9 +2455,14 @@
+ 	}
+ 	else
+ 	{
++		#ifdef RETROS_ANDROID_SURFACE
++		// The GS presents directly to the Android window; the frontend still pulls audio and input here.
++		video_cb(nullptr, LibretroCore::kFrameWidth, LibretroCore::kFrameHeight, 0);
++		#else
+ 		// Null-GS fallback: placeholder software frame.
+ 		video_cb(LibretroCore::s_frame_buffer.data(), LibretroCore::kFrameWidth,
+ 			LibretroCore::kFrameHeight, LibretroCore::kFrameWidth * sizeof(u32));
++		#endif
+ 	}
+ 
+ 	// PAL/NTSC: retro_get_system_av_info runs before the VM boots, so the
+@@ -2550,6 +2636,13 @@
+ 	return 0;
+ }
+ 
+-// RetrOS diagnostic build: report actual emulation timing, not frontend polls.
+-#include "PerformanceMetrics.h"
+-extern "C" RETRO_API float retro_retros_speed(void) { return PerformanceMetrics::GetSpeed(); }
++#ifdef RETROS_ANDROID_SURFACE
++extern "C" JNIEXPORT void JNICALL ARMSX_JNI(applyOptions)(JNIEnv*, jobject)
++{
++    if (RetrosAndroid::booted.load()) {
++        bool changed = false;
++        if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE, &changed) && changed)
++            ApplyCoreOptions(false);
++    }
++}
++#endif
+--- a/pcsx2-libretro/link.T
++++ b/pcsx2-libretro/link.T
+@@ -1,4 +1,4 @@
+ {
+-	global: retro_*;
++	global: retro_*; Java_org_retros_console_emulation_runtime_ArmsxNative_*;
+ 	local: *;
+ };
+--- a/pcsx2/Patch.h
++++ b/pcsx2/Patch.h
+@@ -164,6 +164,7 @@
+ 	extern const char* PATCH_DISABLE_CONFIG_KEY;
+ 
+ 	extern std::vector<PatchInfo> GetPatchInfo(const std::string_view serial, u32 crc, bool cheats, bool showAllCRCS, u32* num_unlabelled_patches);
++	void ClosePatchArchive();
+ 
+ 	/// Returns the path to a new cheat/patch pnach for the specified serial and CRC.
+ 	extern std::string GetPnachFilename(const std::string_view serial, u32 crc, bool cheats);
+--- a/pcsx2/Patch.cpp
++++ b/pcsx2/Patch.cpp
+@@ -298,6 +298,11 @@
+ 		return true;
+ 
+ 	const std::string filename = Path::Combine(EmuFolders::Resources, PATCHES_ZIP_NAME);
++#if defined(__ANDROID__) && defined(ENABLE_LIBRETRO)
++	// RetrOS imports individual PNACH files. An absent optional collection is a normal installation.
++	if (!FileSystem::FileExists(filename.c_str()))
++		return false;
++#endif
+ 
+ 	zip_error ze = {};
+ 	zip_source_t* zs = zip_source_file_create(filename.c_str(), 0, 0, &ze);
+@@ -341,8 +346,16 @@
+ 		return false;
+ 	}
+ 
+-	std::atexit([]() { zip_close(s_patches_zip); });
++	static const bool cleanup_registered = [] { std::atexit(&Patch::ClosePatchArchive); return true; }();
+ 	return true;
++}
++
++void Patch::ClosePatchArchive()
++{
++	if (s_patches_zip) {
++		zip_close(s_patches_zip);
++		s_patches_zip = nullptr;
++	}
+ }
+ 
+ std::string Patch::GetPnachTemplate(const std::string_view serial, u32 crc, bool include_serial, bool add_wildcard, bool all_crcs)
+--- a/pcsx2/Host.cpp
++++ b/pcsx2/Host.cpp
+@@ -427,14 +427,14 @@
+ 
+ void Host::Internal::SetBaseSettingsLayer(SettingsInterface* sif)
+ {
+-	pxAssertRel(s_layered_settings_interface.GetLayer(LayeredSettingsInterface::LAYER_BASE) == nullptr,
++	pxAssertRel(sif == nullptr || s_layered_settings_interface.GetLayer(LayeredSettingsInterface::LAYER_BASE) == nullptr,
+ 		"Base layer has already been set");
+ 	s_layered_settings_interface.SetLayer(LayeredSettingsInterface::LAYER_BASE, sif);
+ }
+ 
+ void Host::Internal::SetSecretsSettingsLayer(SettingsInterface* sif)
+ {
+-	pxAssertRel(s_layered_settings_interface.GetLayer(LayeredSettingsInterface::LAYER_SECRETS) == nullptr,
++	pxAssertRel(sif == nullptr || s_layered_settings_interface.GetLayer(LayeredSettingsInterface::LAYER_SECRETS) == nullptr,
+ 		"Secrets layer has already been set");
+ 	s_layered_settings_interface.SetLayer(LayeredSettingsInterface::LAYER_SECRETS, sif);
+ }
+--- a/pcsx2/ImGui/ImGuiManager.cpp
++++ b/pcsx2/ImGui/ImGuiManager.cpp
+@@ -230,7 +230,12 @@
+ 
+ bool ImGuiManager::InitializeFullscreenUI()
+ {
+-	s_fullscreen_ui_was_initialized = !ImGui::GetCurrentContext() || FullscreenUI::Initialize();
++#if defined(ENABLE_LIBRETRO) && defined(__ANDROID__)
++	// The embedding Android frontend owns the loading screen, library and pause menu.
++	s_fullscreen_ui_was_initialized = false;
++#else
++	s_fullscreen_ui_was_initialized = !ImGui::GetCurrentContext() || FullscreenUI::Initialize();
++#endif
+ 	return s_fullscreen_ui_was_initialized;
+ }
+ 
+--- a/pcsx2-libretro/Main.cpp
++++ b/pcsx2-libretro/Main.cpp
+@@ -2628,11 +2628,19 @@
+ 
+ RETRO_API void* retro_get_memory_data(unsigned id)
+ {
++#ifdef RETROS_ANDROID_SURFACE
++	if (id == RETRO_MEMORY_SYSTEM_RAM && eeMem && RetrosAndroid::booted.load())
++		return eeMem->Main;
++#endif
+ 	return nullptr;
+ }
+ 
+ RETRO_API size_t retro_get_memory_size(unsigned id)
+ {
++#ifdef RETROS_ANDROID_SURFACE
++	if (id == RETRO_MEMORY_SYSTEM_RAM && eeMem && RetrosAndroid::booted.load())
++		return Ps2MemSize::MainRam;
++#endif
+ 	return 0;
+ }
+ 

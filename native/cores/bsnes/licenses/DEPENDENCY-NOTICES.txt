@@ -1,0 +1,360 @@
+Original dependency notices preserved verbatim below. Full GPL/LGPL texts accompany this file.
+
+--- bsnes/sfc/dsp/SPC_DSP.cpp ---
+// snes_spc 0.9.0. http://www.slack.net/~ant/
+
+#include "SPC_DSP.h"
+
+#include "blargg_endian.h"
+#include <string.h>
+
+/* Copyright (C) 2007 Shay Green. This module is free software; you
+can redistribute it and/or modify it under the terms of the GNU Lesser
+General Public License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version. This
+module is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+details. You should have received a copy of the GNU Lesser General Public
+License along with this module; if not, write to the Free Software Foundation,
+Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA */
+
+#include "blargg_source.h"
+
+--- bsnes/filter/snes_ntsc/snes_ntsc.c ---
+/* snes_ntsc 0.2.2. http://www.slack.net/~ant/ */
+
+#include "snes_ntsc.h"
+
+/* Copyright (C) 2006-2007 Shay Green. This module is free software; you
+can redistribute it and/or modify it under the terms of the GNU Lesser
+General Public License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version. This
+module is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+details. You should have received a copy of the GNU Lesser General Public
+License along with this module; if not, write to the Free Software Foundation,
+Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA */
+
+snes_ntsc_setup_t const snes_ntsc_monochrome = { 0,-1, 0, 0,.2,  0,.2,-.2,-.2,-1,  1, 0, 0 };
+snes_ntsc_setup_t const snes_ntsc_composite  = { 0, 0, 0, 0, 0,  0, 0,  0,  0, 0,  1, 0, 0 };
+snes_ntsc_setup_t const snes_ntsc_svideo     = { 0, 0, 0, 0,.2,  0,.2, -1, -1, 0,  1, 0, 0 };
+snes_ntsc_setup_t const snes_ntsc_rgb        = { 0, 0, 0, 0,.2,  0,.7, -1, -1,-1,  1, 0, 0 };
+
+--- bsnes/filter/snes_ntsc/snes_ntsc_impl.h ---
+/* snes_ntsc 0.2.2. http://www.slack.net/~ant/ */
+
+/* Common implementation of NTSC filters */
+
+#include <assert.h>
+#include <math.h>
+
+/* Copyright (C) 2006 Shay Green. This module is free software; you
+can redistribute it and/or modify it under the terms of the GNU Lesser
+General Public License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version. This
+module is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+details. You should have received a copy of the GNU Lesser General Public
+License along with this module; if not, write to the Free Software Foundation,
+Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA */
+
+#define DISABLE_CORRECTION 0
+
+--- bsnes/sfc/coprocessor/dsp4/dsp4emu.c ---
+#ifdef DSP4_CPP
+
+//DSP-4 emulator code
+//Copyright (c) 2004-2006 Dreamer Nom, John Weidman, Kris Bleakley, Nach, z80 gaiden
+
+/*
+Due recognition and credit are given on Overload's DSP website.
+Thank those contributors for their hard work on this chip.
+
+
+Fixed-point math reminder:
+
+[sign, integer, fraction]
+1.15.00 * 1.15.00 = 2.30.00 -> 1.30.00 (DSP) -> 1.31.00 (LSB is '0')
+1.15.00 * 1.00.15 = 2.15.15 -> 1.15.15 (DSP) -> 1.15.16 (LSB is '0')
+*/
+
+#include "dsp4emu.h"
+
+struct DSP4_t DSP4;
+--- bsnes/sfc/coprocessor/st0010/opcodes.cpp ---
+//ST-0010 emulation code - Copyright (C) 2003 The Dumper, Matthew Kendora, Overload, Feather
+//bsnes port - Copyright (C) 2007 byuu
+--- bsnes/sfc/coprocessor/sdd1/decompressor.cpp ---
+//S-DD1 decompression algorithm implementation
+//original code written by Andreas Naive (public domain license)
+//bsnes port written by byuu
+
+//note: decompression module does not need to be serialized with bsnes
+//this is because decompression only runs during DMA, and bsnes will complete
+//any pending DMA transfers prior to serialization.
+
+//input manager
+
+auto SDD1::Decompressor::IM::init(uint offset_) -> void {
+  offset = offset_;
+  bitCount = 4;
+}
+
+auto SDD1::Decompressor::IM::getCodeWord(uint8 codeLength) -> uint8 {
+  uint8 codeWord;
+  uint8 compCount;
+
+  codeWord = sdd1.mmcRead(offset) << bitCount;
+--- bsnes/lzma/7z.h ---
+/* 7z.h -- 7z interface
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zAlloc.c ---
+/* 7zAlloc.c -- Allocation functions
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zAlloc.h ---
+/* 7zAlloc.h -- Allocation functions
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zArcIn.c ---
+/* 7zArcIn.c -- 7z Input functions
+2018-12-31 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zBuf.c ---
+/* 7zBuf.c -- Byte Buffer
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zBuf.h ---
+/* 7zBuf.h -- Byte Buffer
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zBuf2.c ---
+/* 7zBuf2.c -- Byte Buffer
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zCrc.c ---
+/* 7zCrc.c -- CRC32 init
+2017-06-06 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zCrc.h ---
+/* 7zCrc.h -- CRC32 calculation
+2013-01-18 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zCrcOpt.c ---
+/* 7zCrcOpt.c -- CRC32 calculation
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zDec.c ---
+/* 7zDec.c -- Decoding from 7z folder
+2019-02-02 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zFile.c ---
+/* 7zFile.c -- File IO
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zFile.h ---
+/* 7zFile.h -- File IO
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zStream.c ---
+/* 7zStream.c -- 7z Stream functions
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zTypes.h ---
+/* 7zTypes.h -- Basic types
+2018-08-04 : Igor Pavlov : Public domain */
+--- bsnes/lzma/7zVersion.h ---
+--- bsnes/lzma/7zVersion.rc ---
+--- bsnes/lzma/Aes.c ---
+/* Aes.c -- AES encryption / decryption
+2017-01-24 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Aes.h ---
+/* Aes.h -- AES encryption / decryption
+2013-01-18 : Igor Pavlov : Public domain */
+--- bsnes/lzma/AesOpt.c ---
+/* AesOpt.c -- Intel's AES
+2017-06-08 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Alloc.c ---
+/* Alloc.c -- Memory allocation functions
+2018-04-27 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Alloc.h ---
+/* Alloc.h -- Memory allocation functions
+2018-02-19 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Bcj2.c ---
+/* Bcj2.c -- BCJ2 Decoder (Converter for x86 code)
+2018-04-28 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Bcj2.h ---
+/* Bcj2.h -- BCJ2 Converter for x86 code
+2014-11-10 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Bcj2Enc.c ---
+/* Bcj2Enc.c -- BCJ2 Encoder (Converter for x86 code)
+2019-02-02 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Bra.c ---
+/* Bra.c -- Converters for RISC code
+2017-04-04 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Bra.h ---
+/* Bra.h -- Branch converters for executables
+2013-01-18 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Bra86.c ---
+/* Bra86.c -- Converter for x86 code (BCJ)
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/BraIA64.c ---
+/* BraIA64.c -- Converter for IA-64 code
+2017-01-26 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Compiler.h ---
+/* Compiler.h
+2017-04-03 : Igor Pavlov : Public domain */
+--- bsnes/lzma/CpuArch.c ---
+/* CpuArch.c -- CPU specific code
+2018-02-18: Igor Pavlov : Public domain */
+--- bsnes/lzma/CpuArch.h ---
+/* CpuArch.h -- CPU specific code
+2018-02-18 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Delta.c ---
+/* Delta.c -- Delta converter
+2009-05-26 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Delta.h ---
+/* Delta.h -- Delta converter
+2013-01-18 : Igor Pavlov : Public domain */
+--- bsnes/lzma/DllSecur.c ---
+/* DllSecur.c -- DLL loading security
+2018-02-21 : Igor Pavlov : Public domain */
+--- bsnes/lzma/DllSecur.h ---
+/* DllSecur.h -- DLL loading for security
+2018-02-19 : Igor Pavlov : Public domain */
+--- bsnes/lzma/LzFind.c ---
+/* LzFind.c -- Match finder for LZ algorithms
+2018-07-08 : Igor Pavlov : Public domain */
+--- bsnes/lzma/LzFind.h ---
+/* LzFind.h -- Match finder for LZ algorithms
+2017-06-10 : Igor Pavlov : Public domain */
+--- bsnes/lzma/LzFindMt.c ---
+/* LzFindMt.c -- multithreaded Match finder for LZ algorithms
+2018-12-29 : Igor Pavlov : Public domain */
+--- bsnes/lzma/LzFindMt.h ---
+/* LzFindMt.h -- multithreaded Match finder for LZ algorithms
+2018-07-04 : Igor Pavlov : Public domain */
+--- bsnes/lzma/LzHash.h ---
+/* LzHash.h -- HASH functions for LZ algorithms
+2015-04-12 : Igor Pavlov : Public domain */
+--- bsnes/lzma/lzma.cpp ---
+--- bsnes/lzma/lzma.hpp ---
+--- bsnes/lzma/Lzma2Dec.c ---
+/* Lzma2Dec.c -- LZMA2 Decoder
+2019-02-02 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Lzma2Dec.h ---
+/* Lzma2Dec.h -- LZMA2 Decoder
+2018-02-19 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Lzma2DecMt.c ---
+/* Lzma2DecMt.c -- LZMA2 Decoder Multi-thread
+2019-02-02 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Lzma2DecMt.h ---
+/* Lzma2DecMt.h -- LZMA2 Decoder Multi-thread
+2018-02-17 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Lzma2Enc.c ---
+/* Lzma2Enc.c -- LZMA2 Encoder
+2018-07-04 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Lzma2Enc.h ---
+/* Lzma2Enc.h -- LZMA2 Encoder
+2017-07-27 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Lzma86.h ---
+/* Lzma86.h -- LZMA + x86 (BCJ) Filter
+2013-01-18 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Lzma86Dec.c ---
+/* Lzma86Dec.c -- LZMA + x86 (BCJ) Filter Decoder
+2016-05-16 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Lzma86Enc.c ---
+/* Lzma86Enc.c -- LZMA + x86 (BCJ) Filter Encoder
+2018-07-04 : Igor Pavlov : Public domain */
+--- bsnes/lzma/LzmaDec.c ---
+/* LzmaDec.c -- LZMA Decoder
+2018-07-04 : Igor Pavlov : Public domain */
+--- bsnes/lzma/LzmaDec.h ---
+/* LzmaDec.h -- LZMA Decoder
+2018-04-21 : Igor Pavlov : Public domain */
+--- bsnes/lzma/LzmaEnc.c ---
+/* LzmaEnc.c -- LZMA Encoder
+2019-01-10: Igor Pavlov : Public domain */
+--- bsnes/lzma/LzmaEnc.h ---
+/*  LzmaEnc.h -- LZMA Encoder
+2017-07-27 : Igor Pavlov : Public domain */
+--- bsnes/lzma/LzmaLib.c ---
+/* LzmaLib.c -- LZMA library wrapper
+2015-06-13 : Igor Pavlov : Public domain */
+--- bsnes/lzma/LzmaLib.h ---
+/* LzmaLib.h -- LZMA library interface
+2013-01-18 : Igor Pavlov : Public domain */
+--- bsnes/lzma/MtCoder.c ---
+/* MtCoder.c -- Multi-thread Coder
+2018-07-04 : Igor Pavlov : Public domain */
+--- bsnes/lzma/MtCoder.h ---
+/* MtCoder.h -- Multi-thread Coder
+2018-07-04 : Igor Pavlov : Public domain */
+--- bsnes/lzma/MtDec.c ---
+/* MtDec.c -- Multi-thread Decoder
+2019-02-02 : Igor Pavlov : Public domain */
+--- bsnes/lzma/MtDec.h ---
+/* MtDec.h -- Multi-thread Decoder
+2018-07-04 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Ppmd.h ---
+/* Ppmd.h -- PPMD codec common code
+2017-04-03 : Igor Pavlov : Public domain
+This code is based on PPMd var.H (2001): Dmitry Shkarin : Public domain */
+--- bsnes/lzma/Ppmd7.c ---
+/* Ppmd7.c -- PPMdH codec
+2018-07-04 : Igor Pavlov : Public domain
+This code is based on PPMd var.H (2001): Dmitry Shkarin : Public domain */
+--- bsnes/lzma/Ppmd7.h ---
+/* Ppmd7.h -- PPMdH compression codec
+2018-07-04 : Igor Pavlov : Public domain
+This code is based on PPMd var.H (2001): Dmitry Shkarin : Public domain */
+--- bsnes/lzma/Ppmd7Dec.c ---
+/* Ppmd7Dec.c -- PPMdH Decoder
+2018-07-04 : Igor Pavlov : Public domain
+This code is based on PPMd var.H (2001): Dmitry Shkarin : Public domain */
+--- bsnes/lzma/Ppmd7Enc.c ---
+/* Ppmd7Enc.c -- PPMdH Encoder
+2017-04-03 : Igor Pavlov : Public domain
+This code is based on PPMd var.H (2001): Dmitry Shkarin : Public domain */
+--- bsnes/lzma/Precomp.h ---
+/* Precomp.h -- StdAfx
+2013-11-12 : Igor Pavlov : Public domain */
+--- bsnes/lzma/RotateDefs.h ---
+/* RotateDefs.h -- Rotate functions
+2015-03-25 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Sha256.c ---
+/* Crypto/Sha256.c -- SHA-256 Hash
+2017-04-03 : Igor Pavlov : Public domain
+This code is based on public domain code from Wei Dai's Crypto++ library. */
+--- bsnes/lzma/Sha256.h ---
+/* Sha256.h -- SHA-256 Hash
+2013-01-18 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Sort.c ---
+/* Sort.c -- Sort functions
+2014-04-05 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Sort.h ---
+/* Sort.h -- Sort functions
+2014-04-05 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Threads.c ---
+/* Threads.c -- multithreading library
+2017-06-26 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Threads.h ---
+/* Threads.h -- multithreading library
+2017-06-18 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Xz.c ---
+/* Xz.c - Xz
+2017-05-12 : Igor Pavlov : Public domain */
+--- bsnes/lzma/Xz.h ---
+/* Xz.h - Xz interface
+2018-07-04 : Igor Pavlov : Public domain */
+--- bsnes/lzma/XzCrc64.c ---
+/* XzCrc64.c -- CRC64 calculation
+2017-05-23 : Igor Pavlov : Public domain */
+--- bsnes/lzma/XzCrc64.h ---
+/* XzCrc64.h -- CRC64 calculation
+2013-01-18 : Igor Pavlov : Public domain */
+--- bsnes/lzma/XzCrc64Opt.c ---
+/* XzCrc64Opt.c -- CRC64 calculation
+2017-06-30 : Igor Pavlov : Public domain */
+--- bsnes/lzma/XzDec.c ---
+/* XzDec.c -- Xz Decode
+2019-02-02 : Igor Pavlov : Public domain */
+--- bsnes/lzma/XzEnc.c ---
+/* XzEnc.c -- Xz Encode
+2019-02-02 : Igor Pavlov : Public domain */
+--- bsnes/lzma/XzEnc.h ---
+/* XzEnc.h -- Xz Encode
+2017-06-27 : Igor Pavlov : Public domain */
+--- bsnes/lzma/XzIn.c ---
+/* XzIn.c - Xz input
+2018-07-04 : Igor Pavlov : Public domain */

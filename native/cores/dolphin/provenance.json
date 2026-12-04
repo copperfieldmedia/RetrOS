@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "id": "dolphin",
+  "version": "2026.11.26",
+  "commit": "44a1e006d172b426c489581ee1c362b82438438d",
+  "upstream": "https://github.com/dolphin-emu/dolphin",
+  "license": "GPL-2.0-or-later",
+  "sourceArchive": {
+    "method": "git archive --format=tar 44a1e006d172b426c489581ee1c362b82438438d",
+    "sha256": "7416b1d97d10587b9cffe2126f5641bbe5b6396cb599ed8f2f6b6000c53cb738"
+  },
+  "submodules": [
+    {
+      "path": "Externals/SFML/SFML",
+      "commit": "0fa201c969e48ecc253581c5841ce73f44d42f49",
+      "archiveSha256": "d96ad318f6879d0f152cb144d18aac9a633cce3ccc9ec14bf121473060442e60"
+    },
+    {
+      "path": "Externals/Vulkan-Headers",
+      "commit": "39f924b810e561fd86b2558b6711ca68d4363f68",
+      "archiveSha256": "d43955bf65e673bfeb7059c32a8dac5acf4aeecc538427d27d59b0c416a056d1"
+    },
+    {
+      "path": "Externals/VulkanMemoryAllocator",
+      "commit": "3bab6924988e5f19bf36586a496156cf72f70d9f",
+      "archiveSha256": "3ccb7251aa1c6c05aecc69b11a69e048062f85c62abb6226ad16aa2cef54a857"
+    },
+    {
+      "path": "Externals/bzip2/bzip2",
+      "commit": "6a8690fc8d26c815e798c588f796eabe9d684cf0",
+      "archiveSha256": "5074f8774ee8f309b143b10cedaca596e399eb5181f69cf4b298370a6a954617"
+    },
+    {
+      "path": "Externals/cpp-ipc/cpp-ipc",
+      "commit": "b6cbbc940e25ff898f09a40b107781cef6027b13",
+      "archiveSha256": "f5f02e1ba616be5cefda770ceccc4fc79ba2e5c5882d72e75b3bf50765e98b29"
+    },
+    {
+      "path": "Externals/cpp-optparse/cpp-optparse",
+      "commit": "2265d647232249a53a03b411099863ceca35f0d3",
+      "archiveSha256": "8618d7b9789f3369b7f59ab4825411e99d60f3548208812eec8be5dabc455a36"
+    },
+    {
+      "path": "Externals/curl/curl",
+      "commit": "cfbfb65047e85e6b08af65fe9cdbcf68e9ad496a",
+      "archiveSha256": "c5ca9e954df6d8f1531d655e861cacd69baebf88bb21ad2ff2441ce77ef92e8e"
+    },
+    {
+      "path": "Externals/enet/enet",
+      "commit": "2662c0de09e36f2a2030ccc2c528a3e4c9e8138a",
+      "archiveSha256": "7cd83f79789087508f848e1eda19b04e6d3cd3832ded52cb210cfe924023347e"
+    },
+    {
+      "path": "Externals/fmt/fmt",
+      "commit": "e424e3f2e607da02742f73db84873b8084fc714c",
+      "archiveSha256": "96fa6975f0f0654b87fd27467c273d0d1127aa06e11d9244e28716d455b38900"
+    },
+    {
+      "path": "Externals/glslang/glslang",
+      "commit": "a57276bf558f5cf94d3a9854ebdf5a2236849a5a",
+      "archiveSha256": "1fa01874a0991ef9f34bc7bf944a390c008982d4d6fa58ced3668e195016d6ff"
+    },
+    {
+      "path": "Externals/imgui/imgui",
+      "commit": "45acd5e0e82f4c954432533ae9985ff0e1aad6d5",
+      "archiveSha256": "6c543c65d9030b50b0323f68e9e8dead4415ba5c4564978bc1ad05ad37c7f1dd"
+    },
+    {
+      "path": "Externals/implot/implot",
+      "commit": "3da8bd34299965d3b0ab124df743fe3e076fa222",
+      "archiveSha256": "059a8bea0abdd8c5b2067b5616f459e1764685981d45d0a6097750b47e86a0be"
+    },
+    {
+      "path": "Externals/libadrenotools",
+      "commit": "8fae8ce254dfc1344527e05301e43f37dea2df80",
+      "archiveSha256": "e88f1ea8f2e55949b80f8c09f5e9837a16d7512e7f05e5274ead0e68bdc43576"
+    },
+    {
+      "path": "Externals/libadrenotools/lib/linkernsbypass",
+      "commit": "aa3975893d83ef1bc84c321ec60c65fbf1287887",
+      "archiveSha256": "d41bc4efcc98ac8aa5264bb05532691f40c62c64b47861fcdeb9bac387f94177"
+    },
+    {
+      "path": "Externals/libspng/libspng",
+      "commit": "fb768002d4288590083a476af628e51c3f1d47cd",
+      "archiveSha256": "8c206c85195b6ef88298e8860ff2592883744da8d1e1bab436e7d5966c753557"
+    },
+    {
+      "path": "Externals/lz4/lz4",
+      "commit": "5fc0630a0ed55e9755b0fe3990cd021ae1c3edc1",
+      "archiveSha256": "bd8a130ce55b0abf78da42048fc122017659adc9ce0906a2645be929865542c1"
+    },
+    {
+      "path": "Externals/minizip-ng/minizip-ng",
+      "commit": "55db144e03027b43263e5ebcb599bf0878ba58de",
+      "archiveSha256": "fd138d39cf1e22c171d2d6b6a614fbd7b7e0f26279a8746da841fe29d4e08d87"
+    },
+    {
+      "path": "Externals/pugixml/pugixml",
+      "commit": "ee86beb30e4973f5feffe3ce63bfa4fbadf72f38",
+      "archiveSha256": "ffdf6904c8e96486afd51e0373b1690c8efe827396286b69d4e879457dea45fe"
+    },
+    {
+      "path": "Externals/spirv_cross/SPIRV-Cross",
+      "commit": "ebe2aa0cd80f5eb5cd8a605da604cacf72205f3b",
+      "archiveSha256": "8faac62b8861533f5d0c389555007864b0a0ea02c70229738653b915b0c07707"
+    },
+    {
+      "path": "Externals/tinygltf/tinygltf",
+      "commit": "c5641f2c22d117da7971504591a8f6a41ece488b",
+      "archiveSha256": "1505b284b4d4489bd8f89a7f8052c6d297eaa69f9018ddca7c4456fca197c915"
+    },
+    {
+      "path": "Externals/watcher/watcher",
+      "commit": "b03bdcfc11549df595b77239cefe2643943a3e2f",
+      "archiveSha256": "5539511343bddc038f67b6b795095a64eb1e41f3b40f72621a0a2d931e13a534"
+    },
+    {
+      "path": "Externals/xxhash/xxHash",
+      "commit": "e626a72bc2321cd320e953a0ccf1584cad60f363",
+      "archiveSha256": "e776118585772cdec089191339575ac706e34bc795ce505f370be4e704c69435"
+    },
+    {
+      "path": "Externals/zlib-ng/zlib-ng",
+      "commit": "ce01b1e41da298334f8214389cc9369540a7560f",
+      "archiveSha256": "05757f88343e7af22f8d645c3510b44eeebc4cd1a778400eb2a291d42fda6e70"
+    },
+    {
+      "path": "Externals/zstd/zstd",
+      "commit": "711e17da98510a3567bf47f85a08a76f64811474",
+      "archiveSha256": "a6dcf3fef8068c7307f1e0ce59c6c88c3e5d55a85e87604069d7f6f4d08a3d6b"
+    },
+    {
+      "path": "Externals/cubeb/retros-source",
+      "commit": "dcd7cddafa4b95776cf5d117549ad58e17f23764",
+      "archiveSha256": "bbcae32874632432f70b50a2dc34706899cd359c34a8e06e861f8d11616bc7c1",
+      "upstream": "https://github.com/mozilla/cubeb",
+      "patch": "Externals/cubeb/cubeb.patch"
+    }
+  ],
+  "sourceModifications": [
+    "Complete BlobReader/PCAP types in owning headers for NDK 28 libc++ C++23.",
+    "Disable the standalone Android controller backend; RetrOS owns controller profiles.",
+    "Expose bounded transactional state buffers through the existing Dolphin serialization implementation.",
+    "Register the separate RetrOS adapter target.",
+    "Skip standalone Android application JNI/assets and pin generated SCM revision/date to the embedded source.",
+    "Vendor the pinned Cubeb FetchContent dependency with Dolphin upstream patch for offline builds.",
+    "Append checkout-preservation attributes to nested .gitattributes; emulator source bytes are not normalized or filtered."
+  ],
+  "buildAdapter": "Dedicated JNI adapter, official Dolphin core libraries, ARM64",
+  "auditedDate": "2026-11-26",
+  "testedDevices": [],
+  "omittedUnusedBinaries": [
+    {
+      "path": "upstream/.FetchContent/cubeb/.github/tools/windows/devcon.exe",
+      "sha256": "97cff42f8c0fe4fbdf991273159516bf78090625a933c3983ebd6f62284e329a",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/docs/WiiMote/Dumps/WiiMote_AttribTree_0x10000.bin",
+      "sha256": "65c5df69ff20830bd19aed64744a08dce693f0d2dd5f676e3f8a2470e91e5f53",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/docs/WiiMote/Dumps/WiiMote_AttribTree_0x10000.txt",
+      "sha256": "39982d594f7716e7a2fe03f63bbcac8b349d7bf2a8fcb856fdf1e3854c82afe4",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/docs/WiiMote/Dumps/WiiMote_AttribTree_0x10000_strip.bin",
+      "sha256": "bbbae925049de31ea3828203e66d23e5902f7532d588afc50be4f44f0f38c391",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/docs/WiiMote/Dumps/WiiMote_AttribTree_0x10001.bin",
+      "sha256": "fcd024284a9d83dc0ea4a583dd895b43f0fec71a3e52e0f2d16241b5bc92f0d5",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/docs/WiiMote/Dumps/WiiMote_AttribTree_0x10001.txt",
+      "sha256": "8d4edbe9b8777f3d5ae02f625dec7eca8c22c1ddf68fc2aaf5c23f8d1958a32f",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/docs/WiiMote/Dumps/WiiMote_AttribTree_0x10001_strip.bin",
+      "sha256": "924750ce38d18ab24a14db987c111ca6aa206674908c4acdf7f0df6940913c15",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/docs/WiiMote/Dumps/WiiMote_ServiceScan.bin",
+      "sha256": "5fa8f0ed29d108ecd5d1cab017abe177399cee76973765940cfcd3f3522f327c",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/docs/WiiMote/Dumps/WiiMote_ServiceScan.txt",
+      "sha256": "fa80ebe4870598870d31ff41d275f0a197c4210e7ad889e50c1cecd6f4d37649",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/docs/WiiMote/HID_SPEC_V10.rar",
+      "sha256": "01d73ad06c6e5fac8c8a2d4b3a92617d4c828124ab4feb43852245a7f7c3cdf4",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/Externals/cubeb/retros-source/.github/tools/windows/devcon.exe",
+      "sha256": "97cff42f8c0fe4fbdf991273159516bf78090625a933c3983ebd6f62284e329a",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/Externals/gettext/msgfmt.exe",
+      "sha256": "0ab0a3de6f39abf7b7a67f182ed576546b80a98a55e2770702e177117eb8bd9c",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/Externals/imgui/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib",
+      "sha256": "2e00d21cfb87d1a390d8e31237b1cc7dd6aeb00ff7eaade82640412496259b9c",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/Externals/imgui/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib",
+      "sha256": "aa4f5523a503e1c2aee397f9c252cb78d1c5c85be39e325d5723bd8969152e7b",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/Externals/SFML/SFML/examples/android/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "0336f591bc0ec9aa0c9988929b93ecc916b3c1d52aed202c7381db144aa0ef15",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/Externals/tinygltf/tinygltf/tools/windows/premake5.exe",
+      "sha256": "5b9cb9a2ffb775b1c7f7d4e2b979e9007fe25c4887f4aed7aee68f88f2815149",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/Externals/VulkanMemoryAllocator/bin/VmaSample_Release_vs2022.exe",
+      "sha256": "a806aafd7725f79b541df3af3175036715523318705e8658a04559db378090a9",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    },
+    {
+      "path": "upstream/Source/Android/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7",
+      "reason": "Unused desktop bootstrap/prebuilt library or protocol reference dump; not part of the Android build."
+    }
+  ]
+}

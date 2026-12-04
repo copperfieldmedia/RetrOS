@@ -1,0 +1,44 @@
+sceNetAdhocInit: 00000000
+Role: host
+sceNetAdhocctlInit: 00000000
+sceWlanGetEtherAddr: 00000000, switch 1
+Create group: 00000000, event 1 (error 00000000), state 1
+Peers: 1
+
+PDP:
+  (echoed)
+
+PTP:
+  Accept waiting since the client's sync       n= 10 min     3555 med     8233 avg    29875 max   203534 us
+  (echoed)
+
+Matching:
+  Host context: ok
+  Host got REQUEST: yes
+  Host: REQUEST event -> SelectTarget returned    15827 us
+  Host SelectTarget 00000000, ESTABLISHED: yes
+  Host: REQUEST -> ESTABLISHED                    30624 us
+  Host answered 19
+  Host context: ok
+
+Game mode:
+Leave group: 00000000, event 2, state 0
+  CreateEnterGameMode -> GAMEMODE event         4425001 us
+  UpdateMaster                                       98.63 us each (100 calls)
+  UpdateReplica                                      10.93 us each (100 calls)
+  Replica changes (276, 3402 master updates skipped) n=200 min     8130 med    12386 avg    14500 max   221090 us
+  Own master updates in 4s: 3358
+  ExitGameMode -> event                          645393 us
+
+Scanning and joining:
+  Round 0: client in the peer list  after CONNECT
+  Round 1: client in the peer list  after CONNECT
+  Round 2: client in the peer list  after CONNECT
+  Round 3: client in the peer list  after CONNECT
+  Round 4: client in the peer list  after CONNECT
+  Round 5: client in the peer list  after CONNECT
+  Round 6: client in the peer list  after CONNECT
+  Round 7: client in the peer list  after CONNECT
+  Round 8: client in the peer list  after CONNECT
+  Round 9: client in the peer list  after CONNECT
+  Create -> CONNECT event                      n= 10 min  1100588 med  1105260 avg  1116913 max  1142013 us

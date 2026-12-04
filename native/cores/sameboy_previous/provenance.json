@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "sameboy_previous",
+  "version": "1.0.4",
+  "commit": "98da08c3117a7bf39c7329fc662c0d18cb54707d",
+  "upstream": "https://github.com/LIJI32/SameBoy",
+  "tag": "v1.0.4",
+  "releaseDate": "2026-10-09",
+  "auditedDate": "2026-11-20",
+  "license": "MIT",
+  "additionalNotices": [
+    "libretro/libretro.h and retro_inline.h: MIT, RetroArch team",
+    "BootROMs/hardware.inc: CC0-1.0"
+  ],
+  "sourceArchive": {
+    "url": "https://codeload.github.com/LIJI32/SameBoy/zip/98da08c3117a7bf39c7329fc662c0d18cb54707d",
+    "sha256": "11d0cc43d7d8ace2379692aa658ca54df6c4ff85dc5655e36da75c879f158548"
+  },
+  "bootstrapArchive": {
+    "url": "https://github.com/LIJI32/SameBoy/releases/download/v1.0.4/sameboy_winsdl_v1.0.4.zip",
+    "sha256": "777a29211e17443435dd0956b7ab775e6e9f40ee859ed4f2f14b43f7587d5a38",
+    "publisherChecksums": "https://github.com/LIJI32/SameBoy/releases/download/v1.0.4/SHA2-256SUMS",
+    "extractionPolicy": "Only the seven SameBoy-authored bootstrap .bin assets below; never the executable, DLLs, or other platform frontend assets."
+  },
+  "bootstraps": [
+    {
+      "file": "agb_boot.bin",
+      "bytes": 2304,
+      "sha256": "648fd2ade35a77ce93fb4ceac754b0f0465f1eaf0db0cbef1bed55bfd8a71794"
+    },
+    {
+      "file": "cgb_boot.bin",
+      "bytes": 2304,
+      "sha256": "f767b8e7e510a255f81328c89dba6e0c996b370e1bc86aebb8584a7da47a5bba"
+    },
+    {
+      "file": "cgb0_boot.bin",
+      "bytes": 2304,
+      "sha256": "2c297b6cb762cd0a50253449fd026ae30c76f0cc30b919e2ff498bca7682eacc"
+    },
+    {
+      "file": "dmg_boot.bin",
+      "bytes": 256,
+      "sha256": "6f64da4cecd7e54e2f928eb3e3ba7810a7a567d0d247cc71737d1771e073a916"
+    },
+    {
+      "file": "mgb_boot.bin",
+      "bytes": 256,
+      "sha256": "12eb4b96f8c2c19cd51c209af1f0a5aa19e01f886114ae848258a592f408ef4e"
+    },
+    {
+      "file": "sgb_boot.bin",
+      "bytes": 256,
+      "sha256": "b60d493a7944ccf74c81f1e7b6bf38c2c7029e296648ea0e74cb22b10dd1fcb8"
+    },
+    {
+      "file": "sgb2_boot.bin",
+      "bytes": 256,
+      "sha256": "8a65465a9da7ec657726a671da9a85963cf19d2c975e499aea6b97eb37e0b6ea"
+    }
+  ],
+  "compiledSourceDirectories": [
+    "upstream/Core",
+    "upstream/libretro"
+  ],
+  "excludedDirectories": [
+    "iOS",
+    "HexFiend",
+    "Cocoa",
+    "SDL",
+    "Windows",
+    "AppleCommon",
+    "JoyKit"
+  ],
+  "sourceModifications": [],
+  "buildAdapter": "RetrOS CMakeLists.txt and generated bootstrap C arrays; upstream source files remain byte-for-byte unchanged",
+  "runtimeDependencies": [
+    "Android Bionic libc",
+    "Android libm",
+    "Android libdl"
+  ],
+  "bootstrapReproducibility": "Official release assets are hash-pinned and deterministically converted to C. Bootstrap assembly sources are retained. Independent RGBDS source-to-binary reproduction has not yet been verified.",
+  "testedDevices": [],
+  "status": "build-inputs-audited; runtime validation tracked by RetrOS host diagnostics",
+  "family": "sameboy",
+  "libraryName": "libretros_sameboy_previous.so",
+  "rollbackPolicy": "Separate bundled prior library. Host must stop/unload current core, back up and reuse battery RAM by game identity, and isolate states by exact core version/ABI. Never auto-import states across versions."
+}

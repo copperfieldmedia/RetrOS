@@ -1,0 +1,127 @@
+Startup:
+  LoadNetModule(COMMON)                           51477 us
+  LoadNetModule(ADHOC)                           151137 us
+  sceNetInit                                        523 us
+  sceNetAdhocInit                                    32 us
+  sceNetAdhocctlInit                               9549 us
+  sceNetAdhocctlAddHandler                           35 us
+
+Baseline:
+  sceKernelGetSystemTimeWide                          0.90 us each (1000 calls)
+  sceKernelDelayThread(0)                      n= 20 min        2 med        4 avg       90 max      224 us
+  sceKernelDelayThread(50)                     n= 20 min      220 med      221 avg      221 max      228 us
+  sceKernelDelayThread(100)                    n= 20 min      220 med      221 avg      221 max      230 us
+  sceKernelDelayThread(1000)                   n= 20 min     1018 med     1019 avg     1019 max     1023 us
+  sceKernelDelayThread(10000)                  n= 20 min    10019 med    10026 avg    10034 max    10221 us
+
+Create / Disconnect (10 rounds):
+  Create returns                               n= 10 min       17 med       18 avg       18 max       21 us
+  Create -> state CONNECTED                    n= 10 min  1081103 med  1116936 avg  1113357 max  1117127 us
+  Create -> CONNECT event                      n= 10 min  1080893 med  1116728 avg  1113147 max  1116916 us
+  Disconnect returns                           n= 10 min       13 med       14 avg       13 max       15 us
+  Disconnect -> state DISCONNECTED             n= 10 min   104515 med   104680 avg   104645 max   104835 us
+  Disconnect -> DISCONNECT event               n= 10 min   104474 med   104638 avg   104592 max   104698 us
+
+Scan (10 rounds, nothing around):
+  Scan returns                                 n= 10 min       20 med       21 avg       21 max       23 us
+  Scan -> SCAN event                           n= 10 min   991449 med   991527 avg   991977 max   995971 us
+  Scan -> state DISCONNECTED again             n= 10 min   991497 med   991575 avg   992037 max   996018 us
+
+Calls while disconnected:
+  GetState                                            0.25 us each (1000 calls)
+  GetScanInfo (size)                                  1.61 us each (1000 calls)
+  GetPeerList (size)                                  4.38 us each (1000 calls)
+
+State changes after a call (sampled every ms):
+  Create: [0 ms: state 0] [1111 ms: state 1] [1111 ms: event 1]
+  Disconnect: [0 ms: state 1] [105 ms: state 0] [105 ms: event 2]
+  Connect, nobody there: [0 ms: state 0] [4326 ms: state 1] [4326 ms: event 1]
+  Scan: [0 ms: state 2] [1016 ms: state 0] [1015 ms: event 3]
+
+Connect with nobody there (10 rounds):
+  Connect returns                              n= 10 min       18 med       19 avg       19 max       20 us
+  Connect -> CONNECT event                     n= 10 min  3756944 med  4087045 avg  4031688 max  4417420 us
+
+Calls in a group:
+  GetState                                            0.25 us each (1000 calls)
+  GetParameter                                     9391.27 us each (100 calls)
+  GetParameter, one call at a time             n= 20 min     9311 med     9411 avg     9387 max     9476 us
+  sceKernelDelayThread(10000), same clock      n=  5 min    10020 med    10024 avg    10024 max    10027 us
+  GetPeerList (size)                                  4.32 us each (1000 calls)
+  GetPeerList (buffer)                                4.33 us each (1000 calls)
+  sceNetGetLocalEtherAddr                             1.29 us each (1000 calls)
+
+PDP:
+  PdpCreate                                    n= 20 min       23 med       24 avg       24 max       42 us
+  PdpDelete                                    n= 20 min       13 med       13 avg       13 max       17 us
+  PdpSend 16 to another MAC, non-blocking            21.39 us each (200 calls)
+  PdpSend 1024 to another MAC, non-blocking          29.13 us each (200 calls)
+  PdpSend 16 broadcast, non-blocking                 10.16 us each (200 calls)
+  PdpSend 16 to another MAC, blocking                 8.61 us each (200 calls)
+  PdpRecv, empty, non-blocking                        2.41 us each (1000 calls)
+  PdpRecv blocking, empty, timeout 1           n= 20 min        5 med        6 avg       85 max      341 us
+  PdpRecv blocking, empty, timeout 50          n= 20 min      316 med      319 avg      320 max      341 us
+  PdpRecv blocking, empty, timeout 100         n= 20 min      316 med      318 avg      319 max      340 us
+  PdpRecv blocking, empty, timeout 500         n= 20 min      600 med      604 avg      604 max      617 us
+  PdpRecv blocking, empty, timeout 1000        n= 20 min     1101 med     1103 avg     1107 max     1147 us
+  PdpRecv blocking, empty, timeout 5000        n= 20 min     5100 med     5111 avg     5109 max     5119 us
+  PdpRecv blocking, empty, timeout 10000       n= 20 min    10108 med    10118 avg    10120 max    10160 us
+  GetPdpStat                                          1.10 us each (1000 calls)
+
+PollSocket (one PDP socket, polled for RECV with nothing to read):
+  PollSocket, non-blocking                           17.96 us each (1000 calls)
+  PollSocket blocking, timeout 1 (80410715 0000) n= 20 min       21 med       22 avg       72 max      369 us
+  PollSocket blocking, timeout 50 (80410715 0000) n= 20 min      339 med      341 avg      342 max      366 us
+  PollSocket blocking, timeout 100 (80410715 0000) n= 20 min      339 med      342 avg      343 max      364 us
+  PollSocket blocking, timeout 500 (80410715 0000) n= 20 min      621 med      624 avg      625 max      643 us
+  PollSocket blocking, timeout 1000 (80410715 0000) n= 20 min     1122 med     1126 avg     1137 max     1311 us
+  PollSocket blocking, timeout 5000 (80410715 0000) n= 20 min     5124 med     5132 avg     5133 max     5145 us
+  PollSocket blocking, timeout 10000 (80410715 0000) n= 20 min    10129 med    10139 avg    10138 max    10151 us
+  PollSocket for SEND, non-blocking (ready)          18.60 us each (1000 calls)
+
+PTP, connecting to itself:
+  PtpListen                                    n= 10 min       25 med       25 avg       26 max       38 us
+  PtpOpen returns                              n= 10 min      101 med      112 avg      110 max      118 us
+  PtpOpen -> blocking PtpAccept returns        n= 10 min      455 med      469 avg      466 max      478 us
+  PtpConnect after that                        n= 10 min        7 med        8 avg        7 max        8 us
+  PtpClose (connected)                         n= 10 min       60 med       61 avg       67 max      125 us
+  PtpSend 16 -> PtpRecv on the other end       n= 50 min      291 med      293 avg      292 max      295 us
+  PtpSend 1024 -> all received                 n= 50 min      326 med      327 avg      330 max      400 us
+  PtpFlush after sending 1024                  n= 20 min      194 med      196 avg      195 max      200 us
+  PtpRecv, empty, non-blocking                        2.35 us each (1000 calls)
+  PtpSend 16, non-blocking                          121.89 us each (200 calls)
+  PtpRecv blocking, empty, timeout 1           n= 20 min        6 med        6 avg       23 max      347 us
+  PtpRecv blocking, empty, timeout 50          n= 20 min      313 med      315 avg      320 max      381 us
+  PtpRecv blocking, empty, timeout 100         n= 20 min      313 med      315 avg      324 max      412 us
+  PtpRecv blocking, empty, timeout 500         n= 20 min      600 med      602 avg      607 max      699 us
+  PtpRecv blocking, empty, timeout 1000        n= 20 min     1101 med     1102 avg     1103 max     1118 us
+  PtpRecv blocking, empty, timeout 5000        n= 20 min       98 med     5108 avg     5608 max    20032 us
+  PtpRecv blocking, empty, timeout 10000       n= 20 min    10104 med    10114 avg    10113 max    10127 us
+  PtpAccept blocking, none, timeout 1          n= 20 min        5 med        5 avg       22 max      341 us
+  PtpAccept blocking, none, timeout 50         n= 20 min      312 med      315 avg      315 max      340 us
+  PtpAccept blocking, none, timeout 100        n= 20 min      312 med      315 avg      316 max      337 us
+  PtpAccept blocking, none, timeout 500        n= 20 min      598 med      601 avg      602 max      622 us
+  PtpAccept blocking, none, timeout 1000       n= 20 min     1098 med     1104 avg     1107 max     1132 us
+  PtpAccept blocking, none, timeout 5000       n= 20 min     5100 med     5115 avg     5117 max     5166 us
+  PtpAccept blocking, none, timeout 10000      n= 20 min    10107 med    10117 avg    10116 max    10131 us
+  GetPtpStat (3 sockets)                              2.32 us each (1000 calls)
+
+PTP, connecting to a port nobody listens on:
+  Blocking PtpConnect -> CONNECTION_REFUSED    n= 10 min      205 med      207 avg      207 max      209 us
+
+Matching:
+  MatchingInit                                       92 us
+  SetHelloOpt                                        13.21 us each (200 calls)
+  GetHelloOpt                                         1.11 us each (200 calls)
+  GetMembers (size)                                   4.17 us each (200 calls)
+  MatchingCreate                               n= 10 min       55 med       56 avg       56 max       64 us
+  MatchingStart                                n= 10 min      414 med      416 avg      423 max      483 us
+  MatchingStop (started 50ms before)           n= 10 min      370 med      372 avg      383 max      450 us
+  MatchingDelete                               n= 10 min       10 med       11 avg       10 max       12 us
+  MatchingTerm                                       38 us
+
+Shutdown:
+  Disconnect returns                                 12 us
+  sceNetAdhocctlTerm                                154 us
+  sceNetAdhocTerm                                    10 us
+  sceNetTerm                                        209 us

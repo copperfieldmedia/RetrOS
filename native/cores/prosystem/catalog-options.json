@@ -1,0 +1,69 @@
+{
+  "name": "ProSystem",
+  "version": "1.3e 8a88014",
+  "extensions": "a78|bin|cdf",
+  "fullpath": false,
+  "options": [
+    {
+      "key": "prosystem_color_depth",
+      "label": "Color Depth (Restart)",
+      "description": "Specifies number of colors to display on-screen. 24-bit may increase performance overheads on some platforms.",
+      "category": "Video",
+      "default": "16bit",
+      "values": [
+        "16bit",
+        "24bit"
+      ]
+    },
+    {
+      "key": "prosystem_gamepad_dual_stick_hack",
+      "label": "Dual Stick Controller",
+      "description": "Maps Player 2's joystick to the right analog stick of Player 1's RetroPad. Enables dual stick control in supported games (e.g. Robotron: 2084, T:ME Salvo).",
+      "category": "Input",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "prosystem_low_pass_filter",
+      "label": "Audio Filter",
+      "description": "Enables a low pass audio filter to soften the 'harsh' sound produced by the Atari 7800's TIA chip.",
+      "category": "Audio",
+      "default": "disabled",
+      "values": [
+        "disabled",
+        "enabled"
+      ]
+    },
+    {
+      "key": "prosystem_low_pass_range",
+      "label": "Audio Filter Level",
+      "description": "Specifies the cut-off frequency of the low pass audio filter. A higher value increases the perceived 'strength' of the filter, since a wider range of the high frequency spectrum is attenuated.",
+      "category": "Audio",
+      "default": "60",
+      "values": [
+        "5",
+        "10",
+        "15",
+        "20",
+        "25",
+        "30",
+        "35",
+        "40",
+        "45",
+        "50",
+        "55",
+        "60",
+        "65",
+        "70",
+        "75",
+        "80",
+        "85",
+        "90",
+        "95"
+      ]
+    }
+  ]
+}

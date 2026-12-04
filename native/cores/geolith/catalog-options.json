@@ -1,0 +1,259 @@
+{
+  "name": "Geolith",
+  "version": "0.5.0",
+  "extensions": "neo|chd|cue",
+  "fullpath": true,
+  "options": [
+    {
+      "key": "geolith_4player",
+      "label": "Four Player Mode (Restart, Asia/Japan MVS Only)",
+      "description": "Set Four Player (dual MVS cabinet) mode for Asia/Japan MVS systems",
+      "category": "System",
+      "default": "off",
+      "values": [
+        "off",
+        "on"
+      ]
+    },
+    {
+      "key": "geolith_aspect",
+      "label": "Aspect Ratio",
+      "description": "Set the Aspect Ratio",
+      "category": "Video",
+      "default": "1:1",
+      "values": [
+        "1:1",
+        "45:44",
+        "4:3"
+      ]
+    },
+    {
+      "key": "geolith_cd_dma_len_limit",
+      "label": "CD DMA Length Limit",
+      "description": "Correct the BIOS upload pointers when a CD buffer DMA is larger than one sector, fixing corrupted sound in Art of Fighting's bonus stage. This is a hack, and real hardware behaviour is unconfirmed.",
+      "category": "Hacks",
+      "default": "disabled",
+      "values": [
+        "enabled",
+        "disabled"
+      ]
+    },
+    {
+      "key": "geolith_cd_skip_loading",
+      "label": "Skip CD Loading",
+      "description": "Fast-forward through CD loading screens",
+      "category": "Hacks",
+      "default": "disabled",
+      "values": [
+        "enabled",
+        "disabled"
+      ]
+    },
+    {
+      "key": "geolith_cd_speed_hack",
+      "label": "CD Speed Hack",
+      "description": "Patch BIOS busy-wait loops to reduce loading times (Does not work for Universe BIOS)",
+      "category": "Hacks",
+      "default": "disabled",
+      "values": [
+        "enabled",
+        "disabled"
+      ]
+    },
+    {
+      "key": "geolith_cd_system_type",
+      "label": "CD System Type (Restart)",
+      "description": "Specify the CD System Type when loading Neo Geo CD disc images",
+      "category": "System",
+      "default": "cdz",
+      "values": [
+        "cd_front",
+        "cd_top",
+        "cdz",
+        "cdz_unibios"
+      ]
+    },
+    {
+      "key": "geolith_disable_adpcm_wrap",
+      "label": "Disable ADPCM Accumulator Wrap (Hack)",
+      "description": "ADPCM Accumulator Wrap may be disabled to fix sound effects in buggy games, for example Ganryu and Nightmare in the Dark. This is a hack, and should remain Off for most games.",
+      "category": "Hacks",
+      "default": "off",
+      "values": [
+        "off",
+        "on"
+      ]
+    },
+    {
+      "key": "geolith_freeplay",
+      "label": "Freeplay (DIP Switch)",
+      "description": "Play MVS games without the need to insert coins",
+      "category": "System",
+      "default": "off",
+      "values": [
+        "off",
+        "on"
+      ]
+    },
+    {
+      "key": "geolith_memcard",
+      "label": "Memory Card",
+      "description": "Enable or Disable the Memory Card",
+      "category": "System",
+      "default": "on",
+      "values": [
+        "off",
+        "on"
+      ]
+    },
+    {
+      "key": "geolith_memcard_wp",
+      "label": "Memory Card Write Protect",
+      "description": "Enable or Disable the Memory Card Write Protect pin",
+      "category": "System",
+      "default": "off",
+      "values": [
+        "off",
+        "on"
+      ]
+    },
+    {
+      "key": "geolith_oc",
+      "label": "Overclocking (Hack)",
+      "description": "Annihilate your accuracy with The 24MHz Shock - expect glitches",
+      "category": "Hacks",
+      "default": "off",
+      "values": [
+        "off",
+        "on"
+      ]
+    },
+    {
+      "key": "geolith_overscan_b",
+      "label": "Mask Overscan (Bottom)",
+      "description": "Mask off pixels hidden by a bezel or border on original CRTs (bottom)",
+      "category": "Video",
+      "default": "8",
+      "values": [
+        "16",
+        "12",
+        "8",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "key": "geolith_overscan_l",
+      "label": "Mask Overscan (Left)",
+      "description": "Mask off pixels hidden by a bezel or border on original CRTs (left)",
+      "category": "Video",
+      "default": "8",
+      "values": [
+        "16",
+        "12",
+        "8",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "key": "geolith_overscan_r",
+      "label": "Mask Overscan (Right)",
+      "description": "Mask off pixels hidden by a bezel or border on original CRTs (right)",
+      "category": "Video",
+      "default": "8",
+      "values": [
+        "16",
+        "12",
+        "8",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "key": "geolith_overscan_t",
+      "label": "Mask Overscan (Top)",
+      "description": "Mask off pixels hidden by a bezel or border on original CRTs (top)",
+      "category": "Video",
+      "default": "8",
+      "values": [
+        "16",
+        "12",
+        "8",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "key": "geolith_palette",
+      "label": "Palette",
+      "description": "Set the Palette",
+      "category": "Video",
+      "default": "resnet",
+      "values": [
+        "resnet",
+        "raw"
+      ]
+    },
+    {
+      "key": "geolith_region",
+      "label": "Region (Restart)",
+      "description": "Specify the Region: USA, Japan, Asia, Europe",
+      "category": "System",
+      "default": "us",
+      "values": [
+        "us",
+        "jp",
+        "as",
+        "eu"
+      ]
+    },
+    {
+      "key": "geolith_settingmode",
+      "label": "Setting Mode (Restart, DIP Switch)",
+      "description": "Bring up the System ROM menu at boot on arcade systems",
+      "category": "System",
+      "default": "off",
+      "values": [
+        "off",
+        "on"
+      ]
+    },
+    {
+      "key": "geolith_sprlimit",
+      "label": "Sprites-per-line limit (Hack)",
+      "description": "Set the sprites-per-line limit - increasing causes glitches in some games",
+      "category": "Hacks",
+      "default": "96",
+      "values": [
+        "96",
+        "192",
+        "288",
+        "381"
+      ]
+    },
+    {
+      "key": "geolith_system_type",
+      "label": "System Type (Restart)",
+      "description": "Specify the System Type: AES, MVS, or Universe BIOS System",
+      "category": "System",
+      "default": "aes",
+      "values": [
+        "aes",
+        "mvs",
+        "uni"
+      ]
+    },
+    {
+      "key": "geolith_unibios_hw",
+      "label": "Universe BIOS Hardware (Restart)",
+      "description": "Specify the hardware the Universe BIOS should detect",
+      "category": "System",
+      "default": "mvs",
+      "values": [
+        "aes",
+        "mvs"
+      ]
+    }
+  ]
+}

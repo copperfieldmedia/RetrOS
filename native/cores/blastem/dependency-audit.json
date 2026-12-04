@@ -1,0 +1,1203 @@
+{
+  "schemaVersion": 1,
+  "core": "blastem",
+  "commit": "ec73825ece2a134beb7825a5fd6fd21a398ff12e",
+  "auditedDate": "2026-11-20",
+  "method": "Union of Ninja compiler dependency traces for Android arm64-v8a and x86_64 Release builds; every vendored source/header classified and hashed. Generated inputs compared across ABIs. Android toolchain/system headers excluded as system dependencies.",
+  "files": [
+    {
+      "path": "upstream/32x_video.c",
+      "sha256": "ad6e588df56c11825346a2532eaf8d5c2907c4300f06edc931ab76579fa17b9f",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/32x_video.h",
+      "sha256": "b4b856dd00d0c4c4961ea1638b4769d4fbd05414d279dfb833f06475eed247ae",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/32x.c",
+      "sha256": "fb3b997a8e6266dee7018ba990a20c7aebd75668e116f9db535cad079c4ab527",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/32x.h",
+      "sha256": "467655f0c03a491994a7919a45a3fe0a0265dcd841b14db147d82d36754faf14",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/68kinst.c",
+      "sha256": "61dd3a83ec4f5e484a39d7d3e512354b59347c38df9be07d9158ae06bc82d36e",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/68kinst.h",
+      "sha256": "03e5fdb86f6475ea123a9ddc4fdb3275956d0be8dd295eaaf3ffb142bdd95b5c",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/arena.c",
+      "sha256": "a7f54c058e05cbe9bfd2f78d91dddd4618a64786800249dda4b1679477cceada",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/arena.h",
+      "sha256": "317df3da11b23524aad3cbaa207eac0b317bd8534720132d92913cdbfacd1f57",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/backend.c",
+      "sha256": "afa756c413f6eb075f0eff3bb8d983fac6dac915c82d1ad78527345902912465",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/backend.h",
+      "sha256": "c4377a3610772708341f4e2bd119fa5a881732ad52d187e53030ccf4a1e4d486",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/bindings.h",
+      "sha256": "43cf14308a3d7f03ba2ef25b84e2808e62e8835023e13f6cf82f4974e55895e9",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/blastem.h",
+      "sha256": "4446c615ccc697f9127dcd45eed8c20d2a3b4361020cf1cbebd7a02d3bd711d0",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/cd_graphics.c",
+      "sha256": "92c77cffeaef306fdc985af4fcc5d449b233311bc573839319bcccc8a48ff912",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/cd_graphics.h",
+      "sha256": "0e3793c2102837d77fe2679d2f9370530465020971832dd54a44cbf392ec69a8",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/cdd_fader.c",
+      "sha256": "12fa8662992f7375d8ef5b39c614f9fb8b4683302e2203c5edb752db4136085c",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/cdd_fader.h",
+      "sha256": "1d46db8ff919e481e85c6e39d00579d883ffcb140abf0f894ea1523ad6d639e6",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/cdd_mcu.c",
+      "sha256": "ba0cbeca3f8929d44aa6d453cbc2cf6c52c2d3938e92fc5bef6bccc15baa9b88",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/cdd_mcu.h",
+      "sha256": "99e384e0785ffd73ced0347d31f793c060b90afff61ee12116bf3e03c8161db1",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/cdimage.c",
+      "sha256": "9453c56b45a739e9ac111e5a9d91ab2e0da4d14750f26081868e9adefdd5697a",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/cdimage.h",
+      "sha256": "00c81801da6049b6cbc3192e719f226a18be99bc3a27465269ee8363bc343525",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/chdimage.c",
+      "sha256": "aadd16cc0054d1106b0395cf51af794bc99c0b7c1c1b3059045ea5d591f95de1",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/coleco.c",
+      "sha256": "276bbfe325602d010177bd2b6439d0edf88668d90bf8321594d4246372d509db",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/coleco.h",
+      "sha256": "8797ea93878e08fafeb2ddfa85de697f7c7a870996ee857e8c0b77b3844ec81b",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/config.c",
+      "sha256": "7285e06d5cc04b90f5f7a6864a8cfb8738a6b9c6a65157ce6c1c5bc84ec476a8",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/config.h",
+      "sha256": "ee7160f8c10a333575676c93aaece6c352e44392e8f3adc1e7023975c4c5901c",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/controller_info.h",
+      "sha256": "0479bfdbbee266e3b096980cc4b09589fd818b15bbdb4c2537858cf90c2d75ea",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/debug.h",
+      "sha256": "f9fd6d25c52bfc36ddad90019010f365632b815a0578010f4e6565bb614d6047",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/disasm.c",
+      "sha256": "3e50f0e91a9652a52d12e56decd87fde70f3d5e3b5f54f30a9c299d98b1f539c",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/disasm.h",
+      "sha256": "96ebb359c36634479a54331891e14c7312b7e2bebb3c4442e77aee96cd1d13e0",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/event_log.c",
+      "sha256": "a328d4640e7dc2ea9f91c8bf83f11d2f3caea7fc01186cf5c52ea54dd6a87dfe",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/event_log.h",
+      "sha256": "34913e0f3ac425333d46eb117caaa0c33f84f7d3af9a8b7b3e2c11ad41125b13",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/flac.c",
+      "sha256": "7fd4ba157f9301b82cdbd5982b52af05a4ccd57d6bd5244a4013f164a353c81c",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/flac.h",
+      "sha256": "9dd5a8e83d8e6d841e3390f6f6189141b859bad92098265b4dcfaad07d54d2b8",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/gdb_remote.h",
+      "sha256": "54e4a30c02bc26b2717cd9b671a9b7140c3ad094e09e077c8c585e99c20410d1",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/gen_player.c",
+      "sha256": "3837a5618f1fb72b34cc8fd8ff83e5a8b9eb041eddb534073b17900a66e7dc56",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/gen_player.h",
+      "sha256": "9d69ea20f580fc7170c1d21b3a86acaf4963c8b268af10a34d6221e9dd45eb44",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/gen.c",
+      "sha256": "3490d5f732cb6772679c880adcd66f16f75d14b2754039d663ee98555d94301e",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/gen.h",
+      "sha256": "2366678ea88e35d137cfda6baa7c5cb496dbeaad45f5da49e29457edf13409fd",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/genesis.c",
+      "sha256": "b612a55972790182b8d1417e1ca1d58dd86432a87cf390f085b4894c51843a64",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/genesis.h",
+      "sha256": "c1a4016c18d1a5b191b594e8569b5fa1e72854e3a8cd0a0562818e6f93c721d9",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/gst.c",
+      "sha256": "73288c42e7c04c3ca5825b778b3db3b20fad9bfe97d1ad2e58433d2606879f5b",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/gst.h",
+      "sha256": "09fc3829097e6bf9b1bf6784fc4f958792708087d1a2e8d957986f472342c62e",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/hash.c",
+      "sha256": "f1aa0aef176d1b33a13fe90018eed6d6de5bc3eedf3becb43afa8e0972ef0496",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/hash.h",
+      "sha256": "4db1cd417687bef5f8fd8f0255549dee1a99ab7077ef11abf215f99e8545976a",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/i2c.c",
+      "sha256": "d7ab0234b45a8b2342128b567fd4cd1b72b1f0a51b2aeb82c29f214175e95bb3",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/i2c.h",
+      "sha256": "5ffa0b7269a5a833c54d30a9cd2e158b626d43dfee36d3a80c435f0cfe0a71cc",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/i8255.c",
+      "sha256": "a1acccca4c7348911223a1eaf3c3c42db4db8b50878c631230f99276db06e806",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/i8255.h",
+      "sha256": "cf3521f983a3aca9f786147f1be724fdb1ad48f7633020535341011661895e4d",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/io.c",
+      "sha256": "5be88a09e7d1d928465050241a65bf01af0947bcb09ddcf17875ca70493befb9",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/io.h",
+      "sha256": "3746226866ec2bb4b45cb834e414b3dce6b4c63d6dc252e395fcd509c33ed0b2",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/jcart.c",
+      "sha256": "eb667b93dbd00da6329ba7e93ef84449f9bfe00ce25de03b02fdfa29003b03a5",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/jcart.h",
+      "sha256": "e945126bcc8906eb5602967a9fc49b61f1d6f6e78e8ab1db34bbc972c8db0553",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/korean_sms_multi.c",
+      "sha256": "11691649e27c0b7fddb0c3f6c19e43ef560bee8b47d3c4d795abeee45c2fff13",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/korean_sms_multi.h",
+      "sha256": "e4720be1fd0d1636970154e0e8176de192e1a5241bf6abed8cf5fd75cc224574",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/lc8951.c",
+      "sha256": "d07b5d8ef463c767575a0a4d80cfc422639da23a7810a6e67d147694c3cf792f",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/lc8951.h",
+      "sha256": "79689b724d4d66d95f9e2f523285ef14a2e6d648b3aeab152f5f163f5436235d",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/lib_stubs.c",
+      "sha256": "1abe4559f2d5cbb40a784a458e8884b22d80d3fa97e99505dd918cb6bd178b12",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/libblastem.c",
+      "sha256": "87aadc123322fef59931c5574b9a5f87ab85fbb552bb1a5c79678990eb49ed68",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/libchdr/include/dr_libs/dr_flac.h",
+      "sha256": "3c579b159fb3d3dc639f7f5404fa373e515bcd2b6c7616cf0b297debd809ef76",
+      "spdx": "MIT-0",
+      "evidence": "Explicit alternative 2 MIT No Attribution licence, Copyright 2023 David Reid"
+    },
+    {
+      "path": "upstream/libchdr/include/libchdr/bitstream.h",
+      "sha256": "160d5c8f2753eabc21b26959c91ff0c0fc6d7ea64c6c9eb30b34839f3652fc12",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/include/libchdr/cdrom.h",
+      "sha256": "ff31637ed3c6b411d92529db6e631a85fff4cbc48404cdf47032016d7c6c0e56",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/include/libchdr/chd.h",
+      "sha256": "954a424f9cf44c4abbbec3450f2cb1f2ba522f50ba348117865ec5b5ccd34649",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/include/libchdr/chdconfig.h",
+      "sha256": "019ef53c3a3acddbfa20e20dd2264e5d4fe3f56656691f180c673684e533abe1",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/include/libchdr/coretypes.h",
+      "sha256": "7550c50ef5a294713dc038a9765b96daf82ccfed5b27a4e93abde0594916c0cf",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/include/libchdr/flac.h",
+      "sha256": "c7cd8068692160065141e981adfac6b3223e4ccedf0e43dd73e2381cdf583b7f",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/include/libchdr/huffman.h",
+      "sha256": "7a5a8a34d4a0d7f20e4cfdc6d61521dc6d4fbafa75be2aeeb33f06fd3ca699ad",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/libchdr_bitstream.c",
+      "sha256": "f915540b06a487edb3a717de0409c84ca0ae4eb8ee41aa659f67e94500487d0b",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/libchdr_cdrom.c",
+      "sha256": "7c54e747e0abf04629eee5841a52bdc6ef207b1005ab495315614b2dc3b4fbee",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/libchdr_chd.c",
+      "sha256": "69204d1a519c54cb7fbf877aa75ed18fb1738fdd2cb16f71865cee5d1fb4e387",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/libchdr_flac.c",
+      "sha256": "3b7b765871efd717a9884ff2dea4cee08bf0950b8c1472face06e21177407dc5",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/libchdr_huffman.c",
+      "sha256": "71659c71b375c576d62aaea32577347b3791dcff1e6bff105636f6462641832a",
+      "spdx": "BSD-3-Clause",
+      "evidence": "libchdr/LICENSE.txt (Romain Tisserand) and explicit Aaron Giles BSD-3-Clause source/header notices"
+    },
+    {
+      "path": "upstream/libchdr/zstd_stub.c",
+      "sha256": "2db87c8e2d165034e4352c0bfd42e5955df9cc0487700ff0f03bf9062ef60a6f",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm-authored unsupported-codec shim, project GPL; this is not the Zstandard implementation"
+    },
+    {
+      "path": "upstream/libchdr/zstd.h",
+      "sha256": "358f1c65fa4f7c500138c5517a3d79ff577b77f9606a9203b660e346d2de9770",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm-authored unsupported-codec shim, project GPL; this is not the Zstandard implementation"
+    },
+    {
+      "path": "upstream/libretro.h",
+      "sha256": "063e295dffaad157216507f58c20d7f5c64a572fc74888502520683d2a453e42",
+      "spdx": "MIT",
+      "evidence": "Explicit RetroArch-team MIT header"
+    },
+    {
+      "path": "upstream/lzma/7zTypes.h",
+      "sha256": "b166eeaf8e4cab98c1403177736a127c55c5665c4be8897b777d237cb3e36763",
+      "spdx": "LicenseRef-Public-Domain",
+      "evidence": "LZMA SDK public-domain dedication in lzma/LICENSE.txt and Igor Pavlov file headers"
+    },
+    {
+      "path": "upstream/lzma/Compiler.h",
+      "sha256": "dd01c93007205891084ceb096b5e1a0a289d157e5c5049e71c4b9979e7c0abd0",
+      "spdx": "LicenseRef-Public-Domain",
+      "evidence": "LZMA SDK public-domain dedication in lzma/LICENSE.txt and Igor Pavlov file headers"
+    },
+    {
+      "path": "upstream/lzma/LzmaDec.c",
+      "sha256": "b9ca2b8707400347c75d6fef288d1354a3b4cf93e8da42f26207b8bd4c4d5e59",
+      "spdx": "LicenseRef-Public-Domain",
+      "evidence": "LZMA SDK public-domain dedication in lzma/LICENSE.txt and Igor Pavlov file headers"
+    },
+    {
+      "path": "upstream/lzma/LzmaDec.h",
+      "sha256": "3aaf07b4ae4173a2d103179455dc7089b5ddbc7fc3db3c0e40964a7499c69266",
+      "spdx": "LicenseRef-Public-Domain",
+      "evidence": "LZMA SDK public-domain dedication in lzma/LICENSE.txt and Igor Pavlov file headers"
+    },
+    {
+      "path": "upstream/lzma/Precomp.h",
+      "sha256": "c8903f2e36a771a272d8981e1e9ffed5ba16ca3d2f3dca6d1414d2340a6829d0",
+      "spdx": "LicenseRef-Public-Domain",
+      "evidence": "LZMA SDK public-domain dedication in lzma/LICENSE.txt and Igor Pavlov file headers"
+    },
+    {
+      "path": "upstream/m68k_util.c",
+      "sha256": "e586fee85b449c4d346320aaaccb863738496d86a26dc242150821a6670d746e",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/media_file.h",
+      "sha256": "b9e5bea0ea6557bb266b698a64ed572d35f7f3c04e05d7a31f2c50ef1b3af7ff",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/mediaplayer.c",
+      "sha256": "58a02a77fe1015ac41501fa455d128ee2423f73c54dc80f2eb9c09dfe18657d3",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/mediaplayer.h",
+      "sha256": "ea61f9b5182afe16490252ab5620d659ef86fc060bfa1452d7a22f28333efe3c",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/megawifi.c",
+      "sha256": "d26bd90851fe9a68f96b4f18fb36addcb74efb4751f773dfbb5ce97b87272f95",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/megawifi.h",
+      "sha256": "809a3333098d4b2b4bf5055226bc4f93f75422d061cd30f2e99cb7afc81547ae",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/mem.c",
+      "sha256": "2e98e8570e08e29cfeae440f26a4ad1b4bbd8ed4c86eb782c258bfca40610e9f",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/mem.h",
+      "sha256": "debd845541a79a5ac3815aefeb8396cce100ed66a8fcc42a9a0eb9610094191a",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/memmap.h",
+      "sha256": "5a7e1d92c7e0e2e9522fc45b698767b4901adb4b5ddb80cbfcce44fd43b9ec12",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/menu.h",
+      "sha256": "1b176e7a7eb1680325483e81e9a076bd06559102f2ecb01a84823186f4ed2aa3",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/multi_game.c",
+      "sha256": "a9ddaf3e5713105ae10be5c3a53b0048699d7aa2b8ea30382ce81afff9e6e751",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/multi_game.h",
+      "sha256": "afa8bbb4caecc44c63d1998a174c5c34dfbf7166d13d7fc7087421b40df79d39",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/mw_commands.c",
+      "sha256": "a117069e5ec907c3dd15cf1c1368e0a1af17051e413e428f65b0f8877a2a208b",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/net.c",
+      "sha256": "4c07f3cbdedeaa1ea7a5972e44fc2046ab5ed4cf7791cd1a4ba3a1f3e353cfda",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/net.h",
+      "sha256": "a4b2e136d85549618a73cd1bc6e523cce05bd800c28c42813ea7198ba32a9a81",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/nor.c",
+      "sha256": "df6336ad58b7932f5a44a60aba8df2b92f60b84b8384d53097ab340e8fdb1d63",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/nor.h",
+      "sha256": "9ac2250afe15f9a1cbfe51301564d75af53d85a7306fbab968b38efea07dee46",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/oscilloscope.h",
+      "sha256": "6da75534974ae101e6dd832cad4af643d68836633c82af531f86b77fc1ce8062",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/paths.c",
+      "sha256": "14298aa17eabe3282146fadc630f9fceb5f2a8409b1d998a1f3733c166ad16a4",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/paths.h",
+      "sha256": "917ff61e41cd5a989b82e4d3c16bcb30de1e45580b83af04e230a712ef5edc72",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/pico_pcm.c",
+      "sha256": "54f4832196cdf617a809ba2549e20e593bc7b6cb1cd91386c8a6ac0d7cfb2062",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/pico_pcm.h",
+      "sha256": "8c52bb624ccaafd6458a14d0b0240668a3659f0d22f8b87e313ec96915f35239",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/pixel.h",
+      "sha256": "f37fb74140371b5cb2b27c0db7c04b20231525fb7440652c4e9de67707084baa",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/psg.c",
+      "sha256": "6cf1c92472b03d38694a818d4f47df22b792fb64bf7587b344e30df43d273d72",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/psg.h",
+      "sha256": "bd1773b826f67743d44e6719bdfb6e624054ba7f04964d17557fce587cfc6626",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/radica.c",
+      "sha256": "56a5692ecee6cae6aae8a410d67c077c21b9528ed7c91a3c5db03ecdb849d415",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/radica.h",
+      "sha256": "6e278bb6b25396187133ba3f0168ac9a575b050931a265199af28a3d341cdcd6",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/realtec.c",
+      "sha256": "c2de8f3d24ffc558e0cb91c4c4c294d34fdda0a44e7934b7ffaebdf4f1af84bc",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/realtec.h",
+      "sha256": "cc977fd1ed37ed8af218921c99727a494d9071d88c58bf8f386ae11d052c0d35",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/render_audio.c",
+      "sha256": "cfa540500bf151eb130f2bb14d1463cf6faf3b47d85ad153e4bbb53a8bc1e874",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/render_audio.h",
+      "sha256": "75edaf7f33d333963631d88dd36eba9eac90c6d705753049cd13536049e2c36f",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/render.h",
+      "sha256": "32556d60065b1a896047da8be8d405c6bc9672388400f51e097cd146716eddc1",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/rf5c164.c",
+      "sha256": "c13b399e529573789e0eb50119e11e51a2ad53a202ebe3b6595f9139fc7dc239",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/rf5c164.h",
+      "sha256": "1a5a6d1d7c569b17a7426488863814375302dfb8862c4155a0b5aece4de0f6c6",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/romdb.c",
+      "sha256": "6ac6d5f5abd1dafbe1afae489425776e48c6be4ea8cbf558667bd4c614254526",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/romdb.h",
+      "sha256": "7bbd1dd689f4d8307a0fc86cd46c902738f680b06be2342873a702e424132a00",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/saves.c",
+      "sha256": "38606983c2e4b2e2da3e8fd0b031c160589041ebf8a5dffd964a82d2f722ba74",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/saves.h",
+      "sha256": "046c047dfde3ced4ed79d86ca4f5cc8c430b0a20618a52a2cb941d1be97c804a",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/sega_mapper.c",
+      "sha256": "6d043f042d317d1433a9e8f56a616aff3040448be1c35ac7a8f0c3661f25544c",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/sega_mapper.h",
+      "sha256": "054db4141324bf887bfb884f2ef51bd910d3ee0ccfaa3b5ffc71a1b8c2735c6b",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/segacd.c",
+      "sha256": "fcb07ef668ee7ec451d85219613943fce79550efbdd27e6e3b27fa9ebf2f2770",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/segacd.h",
+      "sha256": "938d1de3cd767c45b7f7fd7f6a61c6df1072350bd23bea07f389ece50b3d6d3c",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/serialize.c",
+      "sha256": "61f5ed9924947e5ca990eaa62b27de3958c44c31f4583d1f9c05d064ab9b367b",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/serialize.h",
+      "sha256": "f627372ddedad455c2ab811d69f559123f35389b5b7253f0bda6d507a4ab5cc0",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/sft_mapper.c",
+      "sha256": "1980e408f4d204755abbb94a0ff73abc8aaec5e830e2d86db3fedb8c61fe78ba",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/sft_mapper.h",
+      "sha256": "9258a733b5b4df636cfc579c224f8364d07e4c9bdc5bb175ecbe173c4307f0eb",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/sh2_decode.c",
+      "sha256": "816470dc336d4b1e1e3ac6965dee7bb3ab0d0f9d3d8ad2445ce110f146e85d3a",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/sh2_decode.h",
+      "sha256": "1bb88c76ef1e5ed009217ea68508b9ce195eadbbd1db61783366741a703e47c1",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/sh2_util.c",
+      "sha256": "07658fbb3901a836b610ed01265283545b91caf57910032c8c5d9f99db4d8399",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/sh7095.c",
+      "sha256": "3fdd6f9c035307dfe85e69763d80335212a4d9087809be087b176e902fbf2d1b",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/sh7095.h",
+      "sha256": "91f25281e459948e26ccc1689afdabe742d32d3e7ebde24b07a52924b1d0c993",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/sms.c",
+      "sha256": "9e9769e8f11aa28f79663d933206e7bf067a0e8715bf24a37280bcab6a2fd819",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/sms.h",
+      "sha256": "296282233ea921299519dc9af42e53d4ab492972d8ed6ca0f83914e8083fed2f",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/system.h",
+      "sha256": "a5637bd800e887a2a206e24ef886763869e160c4ca8de1498d83012c1b820c15",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/terminal.c",
+      "sha256": "7cf44af73752cf9e47731b9edaac934b4456b2c96864a477d67cb3ff3ee34ad6",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/terminal.h",
+      "sha256": "c9d4946e36228cd8b2e50ddf580d3af97a9a2cd3f68dca456159c52050b5602d",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/tern.c",
+      "sha256": "0a0d6468bdace7d907cc9c11ae6bb7007363d5c5fe30f23f2a18afc859427056",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/tern.h",
+      "sha256": "229ce4e6312c4b5d7c42ccf27f76ab029d048126b74f17f18db2e178cac53568",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/util.c",
+      "sha256": "3419d7edd0deab26d15d379f7128c44861edf1094049645784aec29f488bcb71",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/util.h",
+      "sha256": "4d385149a97cecfd4953448caeb9682476c8f9ab9278a58998ab5cb6a4bf9081",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/vdp.c",
+      "sha256": "a4b5ac4ffbf4e63668ea5135319b186dbe31465005f7863980b273fd1c49d406",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/vdp.h",
+      "sha256": "3f16125610f91bb7cfe4c59d8482ebb5c1debc70bbe54cc4b5a020db23009c2b",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/version.inc",
+      "sha256": "523e712aa063460731b25c26dbd5638ede6a6e00eab2a526263ff7931162dbdd",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/vfs_file.c",
+      "sha256": "40ed0e9c2224f6c3d450442aafe9f4a77d84b17e9a515da30653873b3a887d09",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/vfs_file.h",
+      "sha256": "dacc733290915dc5032b583aec9cf48aeee9712cf4c4499ec17edf6e1d8ca497",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/vgm.c",
+      "sha256": "bf04fef97abad45c65e0808cafb8f3783a23bcb3dec5ffbe8accd0a1e9bebb30",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/vgm.h",
+      "sha256": "45335f6c04608319f45e45e6d4eac6cbc9447e452aebafbcc2c0ca5bc3470db8",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/wave.c",
+      "sha256": "0bc4b9fa880c515b247da2f293c3cdf18be90b49c0f128a89c848b35d15523b0",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/wave.h",
+      "sha256": "b0c6c5372c15b0420f2ef63f2cfa6b4dc327623e9f0572006b9dc4755fd1c9dc",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/xband.c",
+      "sha256": "eb04de465204c838b9d38fd241d7c5e6d2bdba24f6e0addb06c49893a16e12c2",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/xband.h",
+      "sha256": "fa22e80f1af8b107b5ad70186c0f3a0c722c4eed953d18c5339b60d8612ac8e5",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/ym_common.c",
+      "sha256": "a1bfd6569b21c58ff8c20e124861764003c5d7fd810e09c49d0213b33e89dfec",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/ym_common.h",
+      "sha256": "16af1d88f4391a2e0778aa69dcb67610b7abbda30c79a13203de134a64822346",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/ym2612.c",
+      "sha256": "dadea9aa389407bef26ef5203a4c227d1d07c5a1c198c9966f391dbf4be19e8e",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/ym2612.h",
+      "sha256": "2fcaa19ec84ccdb2f530856a8729f7035b783cb4bb362ae0124e1327e399f968",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/ymf262.c",
+      "sha256": "cff8d94c924332935e93460e084df04eef6cbff9470dce0138cb0f50adfa6c91",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/ymf262.h",
+      "sha256": "06e6fa342917bedd89831027b45955cda9474ace9b15610c1486ba6872caefb2",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/ymz263b.c",
+      "sha256": "17b0885bcf00947b1813c3b139a734cacef7db606bdf84e247439a5958cf360b",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/ymz263b.h",
+      "sha256": "143674dd539894304d979c92d436c8f70064113b1f066a0f7df6f7dc770fd6af",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/z80_util.c",
+      "sha256": "390b57b881e1968fd276282ef9cc441844e7c1593ae3e98ee3b01bb6c34e4e04",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/z80inst.c",
+      "sha256": "ed7592d863405edf805bcbaeb584ebed6086230537bf0f285cf69ba685652dbf",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/z80inst.h",
+      "sha256": "9445dc435095a31147189b5a9d17e7f72d60eae4c77667aebbb3f39931ed1a4e",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Explicit GPL version 3-or-greater file header"
+    },
+    {
+      "path": "upstream/zip.h",
+      "sha256": "1677b4bbf0d692acb0c5343c0ccf0cbecb5865abf7e1a070b2d86875bf90e20c",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "BlastEm project COPYING and GPL version 3-or-greater statement in core source headers; no separate licence in this project file"
+    },
+    {
+      "path": "upstream/zlib/adler32.c",
+      "sha256": "9cd1443a24ff2a3053961695bd432035c58347386a420d3388232376ebabe211",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/compress.c",
+      "sha256": "86f802c16a965e7a28737e3730b4e576c5ba40981753967e3e30916f4dc1b4b1",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/crc32.c",
+      "sha256": "8fd16f0a7714d51c89c2eb37eb98ec15e8a4dc57ba343e7b7398b19144039fda",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/crc32.h",
+      "sha256": "9a2223575183ac2ee8a247f20bf3ac066e8bd0140369556bdbdffc777435749e",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/deflate.c",
+      "sha256": "3b956337350f94c34987750f785587ef33d9c89ceaebb7c2afb189c956360cbe",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/deflate.h",
+      "sha256": "48baf016326d8d5e3e32ac8153cc7e22f854b8e6834830b167b998a7fb1e7989",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/gzclose.c",
+      "sha256": "35ea6e991a63095f797d8c4cc25817fac7a7155c2ba7dcdbbf648f7871c7ea40",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/gzguts.h",
+      "sha256": "716fa648aca1bb06c219d7b97ad4846d8479206143bc39557bfd8283f5783e04",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/gzlib.c",
+      "sha256": "042c2be8ec67ad525a2812e508de7381c6766dde903acf5ae6ac4fa6b541946d",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/gzread.c",
+      "sha256": "72e481aca07b0b85a9783237b85dc67ff3a4c1d19878d0cec69f58d38634867b",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/gzwrite.c",
+      "sha256": "469b1e58932ea11bdda2a153f6655f7b3c13254240fae157181b49ed1bc93b47",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/infback.c",
+      "sha256": "62df9a6dd3eef126f1d81d0ad7a534504610dec44482b0a472b61c93cbab6554",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/inffast.c",
+      "sha256": "e6ef64ce5dc0a4cd5c7ad08ceeb2b2a698b8447f6bd156057caeb2edab68c0cb",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/inffast.h",
+      "sha256": "05cc5dc9ff1da7b8b52a4bd8bda0d8a5c236a2f39efe84b941516ea13857e6c5",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/inffixed.h",
+      "sha256": "237ba710f090e432b62ebf963bee8b302867e9691406b2d3f8ee89ee7bfef9b0",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/inflate.c",
+      "sha256": "34c998ce0037c0537c04b03b276f680b945f9b2c9d1e01b287605bd6879f7fd2",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/inflate.h",
+      "sha256": "e8d4a51b07694bf48cb91979c19974cf6a5ab0b8a09d26ec0d14df349230673e",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/inftrees.c",
+      "sha256": "5d4f335221d2dc76f17abd2577d92c2d7baf68fa6d7f23373b360830493d1563",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/inftrees.h",
+      "sha256": "0a0fcaf2ae2fae57426bdc06637270e9bba974f35202cadbdba479d946e6409d",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/trees.c",
+      "sha256": "f63c68c16c05fcd196050529d1a0e7657960e4136b9987d90a6ac3e58a964b0f",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/trees.h",
+      "sha256": "bb0a9d3ca88ee00c81adb7c636e73b97085f6ef1b52d6d58edbe2b6dc3adeb4d",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/uncompr.c",
+      "sha256": "04dca5e31b3b8a17d1806426f66f0c539f4184d657e149d40be07070c6227b52",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/zconf.h",
+      "sha256": "f5134250a67d57459234b63858f0d9d3ef8dcc48e9e1028d3f4fdcf6eae677ae",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/zlib.h",
+      "sha256": "8a5579af72ea4f427ff00a4150f0ccb3fc5c1e4379f726e101133b1ab9fc600c",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/zutil.c",
+      "sha256": "8ced40d8c88588811edd2bdb35b7439983d5e1f8e9e32b8a3b244731f3c317b7",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    },
+    {
+      "path": "upstream/zlib/zutil.h",
+      "sha256": "dddb2dc7a1dc339ecf2c8e089b366f08bb731c0839c7110240d17ce731bb4fea",
+      "spdx": "Zlib",
+      "evidence": "zlib/LICENSE and original per-file notices, Jean-loup Gailly and Mark Adler"
+    }
+  ],
+  "generatedFiles": [
+    {
+      "path": "generated/m68k.c",
+      "sha256": "3a661ba810abdb419ebe9d6fbbe1b43eb9dc44432d00a14b247ea86406bc60b3",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Reconstructed from pinned upstream DSL/data or documented system.c exclusion by generate.py; identical bytes across both ABI builds"
+    },
+    {
+      "path": "generated/m68k.h",
+      "sha256": "605b847850273fc1efe456b7476ea11ea029582a603b83049cb5eef89465f33f",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Reconstructed from pinned upstream DSL/data or documented system.c exclusion by generate.py; identical bytes across both ABI builds"
+    },
+    {
+      "path": "generated/z80.c",
+      "sha256": "228627ac6eb37daca8e3513f592c13d78eb893db2e423086818bafd0d351fbdb",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Reconstructed from pinned upstream DSL/data or documented system.c exclusion by generate.py; identical bytes across both ABI builds"
+    },
+    {
+      "path": "generated/z80.h",
+      "sha256": "29f78d7b1eb61662afb976dcac9c9b456a376f0ec23a924c9f2cddd3713d05dd",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Reconstructed from pinned upstream DSL/data or documented system.c exclusion by generate.py; identical bytes across both ABI builds"
+    },
+    {
+      "path": "generated/sh2.c",
+      "sha256": "6549751ac2d1014778317691f7cd0cd11390f7d274c7909613b2ecd375e16ed7",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Reconstructed from pinned upstream DSL/data or documented system.c exclusion by generate.py; identical bytes across both ABI builds"
+    },
+    {
+      "path": "generated/sh2.h",
+      "sha256": "436a0755b2dc44cfc2c12960a4d4e47572cbb74ba4cce72d722e494b2bdcc8ff",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Reconstructed from pinned upstream DSL/data or documented system.c exclusion by generate.py; identical bytes across both ABI builds"
+    },
+    {
+      "path": "generated/upd78k2.h",
+      "sha256": "d71100c6fdbbea29de94c8b44dbe1ab99daad09077b07effb67b6a9283535801",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Reconstructed from pinned upstream DSL/data or documented system.c exclusion by generate.py; identical bytes across both ABI builds"
+    },
+    {
+      "path": "generated/rom.db.c",
+      "sha256": "44c6c9794d0c1c0de4eaec6dbcb0db051647e852a81434265716d23df3977d97",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Reconstructed from pinned upstream DSL/data or documented system.c exclusion by generate.py; identical bytes across both ABI builds"
+    },
+    {
+      "path": "generated/systems.cfg.c",
+      "sha256": "b87b6207f223e61d19bb817739073ff0585848f6c37a8769506986c806b4d979",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Reconstructed from pinned upstream DSL/data or documented system.c exclusion by generate.py; identical bytes across both ABI builds"
+    },
+    {
+      "path": "generated/system.c",
+      "sha256": "5e19bb079b759e846b729d7dbb3bc9aeb25f7a827d7d3939a592b0fd95d5ff72",
+      "spdx": "GPL-3.0-or-later",
+      "evidence": "Reconstructed from pinned upstream DSL/data or documented system.c exclusion by generate.py; identical bytes across both ABI builds"
+    }
+  ],
+  "excluded": [
+    "LaserActive and osd_font.c (no sufficient font redistribution grant)",
+    "SDL/OpenGL/Nuklear/GLEW frontend code and artwork"
+  ]
+}

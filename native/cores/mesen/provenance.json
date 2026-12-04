@@ -1,0 +1,79 @@
+{
+  "name": "Mesen",
+  "version": "0.9.9-retros1",
+  "upstream": "https://github.com/libretro/Mesen",
+  "commit": "0102910c39ad1a62bc3f784466f3f67ca9eae335",
+  "commitDate": "2026-04-20",
+  "auditDate": "2026-11-20",
+  "license": "GPL-3.0-only",
+  "upstreamLicense": "GPL-3.0-or-later",
+  "sourceArchive": {
+    "url": "https://codeload.github.com/libretro/Mesen/zip/0102910c39ad1a62bc3f784466f3f67ca9eae335",
+    "sha256": "375a885c397685a5aad82bd14f68e1b30d8e78405471344629a6f2a04c8a9e04"
+  },
+  "sourceSelection": [
+    "Core/",
+    "Utilities/",
+    "SevenZip/",
+    "Libretro/",
+    "LICENSE",
+    "README.md",
+    "COMPILING.md"
+  ],
+  "modifications": [
+    {
+      "path": "Libretro/libretro.cpp",
+      "originalSha256": "5a08e1ba0dc7977f5557d0c016d242169be91ca5b1eeeca5aa82b34c2a399105",
+      "modifiedBy": "RetrOS contributors",
+      "modifiedDate": "2026-11-20",
+      "reason": "Libretro callback lifecycle and host-only atomic SRAM persistence; reject unexposed persistent storage",
+      "sha256": "9f49cd07bb64ed3ab3241d0108257241136d54a1b6a7a92b90c581fcf07d9774"
+    },
+    {
+      "path": "Core/BatteryManager.h",
+      "originalSha256": "ccda18c787c6c73b326224f3ad8c042283dae4b1f89d747846cae6f48c35b164",
+      "modifiedBy": "RetrOS contributors",
+      "modifiedDate": "2026-11-20",
+      "reason": "Libretro callback lifecycle and host-only atomic SRAM persistence; reject unexposed persistent storage",
+      "sha256": "cd0fcfbcd50caa2605c761ab3fce7c7ca1d949721984a71e05d9e828e61b671f"
+    },
+    {
+      "path": "Core/BatteryManager.cpp",
+      "originalSha256": "475146b77e2936e08a280d7979fbe2ba96fd46343dd6d87d9e9b509662b2a485",
+      "modifiedBy": "RetrOS contributors",
+      "modifiedDate": "2026-11-20",
+      "reason": "Libretro callback lifecycle and host-only atomic SRAM persistence; reject unexposed persistent storage",
+      "sha256": "00d626ed52896b1bef76b767b72a5045c3aac9fc6ebf5773355798ff470b6edb"
+    }
+  ],
+  "rendering": "software-xrgb8888",
+  "bios": {
+    "fds": "User-supplied disksys.rom; FDS not in initial supported content list.",
+    "cartridge": "none"
+  },
+  "androidAbis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "testedDevices": [],
+  "notices": [
+    "native/cores/mesen/licenses/",
+    "native/cores/mesen/license-inventory.tsv",
+    "native/cores/mesen/notices.sha256"
+  ],
+  "additionalLicenceSources": [
+    {
+      "sha256": "ec641331ce2a5e7152e056a5afc5c92823a068aa79ee09ff7db6bd5f0b64d0f7",
+      "url": "https://raw.githubusercontent.com/stbrumme/crc32/7a028136d54f8fe93b7cf533ca098f0bf30c3fbd/LICENSE"
+    },
+    {
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt"
+    },
+    {
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt"
+    }
+  ],
+  "transformation": "transform-source.py"
+}

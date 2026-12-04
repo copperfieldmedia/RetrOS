@@ -1,0 +1,91 @@
+--- a/include/vulkan/vk_android_native_buffer.h
++++ b/include/vulkan/vk_android_native_buffer.h
+@@ -17,7 +17,7 @@
+  * system rather the build target.
+  */
+ 
+-#if defined(__ANDROID__) || defined(ANDROID)
++#if defined(VK_USE_PLATFORM_ANDROID_KHR) && (defined(__ANDROID__) || defined(ANDROID))
+ 
+ #include <cutils/native_handle.h>
+ #if ANDROID_API_LEVEL < 28
+--- a/meson.build
++++ b/meson.build
+@@ -1,4 +1,4 @@
+-# Copyright © 2017-2020 Intel Corporation
++# Copyright Â© 2017-2020 Intel Corporation
+ # SPDX-License-Identifier: MIT
+ 
+ project(
+@@ -2196,7 +2196,7 @@
+   if prog_flex.found()
+     # windows compatibility (uses <io.h> instead of <unistd.h> and _isatty,
+     # _fileno functions)
+-    prog_flex = [prog_flex, '--wincompat']
++    prog_flex = host_machine.system() == 'windows' ? [prog_flex, '--wincompat'] : [prog_flex]
+   else
+     prog_flex = [find_program('flex', 'lex', required : needs_flex_bison, disabler : true)]
+   endif
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -1,10 +1,10 @@
+ /*
+- * Copyright © 2016 Red Hat.
+- * Copyright © 2016 Bas Nieuwenhuizen
++ * Copyright Â© 2016 Red Hat.
++ * Copyright Â© 2016 Bas Nieuwenhuizen
+  * SPDX-License-Identifier: MIT
+  *
+  * based in part on anv driver which is:
+- * Copyright © 2015 Intel Corporation
++ * Copyright Â© 2015 Intel Corporation
+  */
+ 
+ #include "tu_device.h"
+@@ -50,7 +50,7 @@
+ #include "wsi_common.h"
+ #endif
+ 
+-#if DETECT_OS_ANDROID
++#ifdef VK_USE_PLATFORM_ANDROID_KHR
+ #include <vndk/hardware_buffer.h>
+ #endif
+ 
+@@ -3769,7 +3769,7 @@
+          close(fd_info->fd);
+       }
+    } else if (mem->vk.ahardware_buffer) {
+-#if DETECT_OS_ANDROID
++#ifdef VK_USE_PLATFORM_ANDROID_KHR
+       const native_handle_t *handle = AHardwareBuffer_getNativeHandle(mem->vk.ahardware_buffer);
+       assert(handle->numFds > 0);
+       size_t size = lseek(handle->data[0], 0, SEEK_END);
+--- a/src/util/libsync.h
++++ b/src/util/libsync.h
+@@ -47,7 +47,7 @@
+ extern "C" {
+ #endif
+ 
+-#if DETECT_OS_ANDROID
++#if DETECT_OS_ANDROID && defined(VK_USE_PLATFORM_ANDROID_KHR)
+ /* On Android, rely on the system's libsync instead of rolling our own
+  * sync_wait() and sync_merge().  This gives us compatibility with pre-4.7
+  * Android kernels.
+--- a/src/freedreno/vulkan/meson.build
++++ b/src/freedreno/vulkan/meson.build
+@@ -1,4 +1,4 @@
+-# Copyright © 2017 Intel Corporation
++# Copyright Â© 2017 Intel Corporation
+ # SPDX-License-Identifier: MIT
+ 
+ tu_entrypoints = custom_target(
+@@ -199,6 +199,9 @@
+   tu_cpp_args += cpp.get_supported_arguments(['-Wno-misleading-indentation'])
+ endif
+ 
++if host_machine.system() == 'android' and not with_platform_android
++  tu_deps += cc.find_library('log')
++endif
+ libvulkan_freedreno = shared_library(
+   'vulkan_freedreno',
+   [libtu_files, tu_drirc, tu_entrypoints, tu_tracepoints, freedreno_xml_header_files, sha1_h, u_format_pack_h, bvh_spv],

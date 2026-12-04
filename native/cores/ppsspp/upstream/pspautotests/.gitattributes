@@ -1,0 +1,5 @@
+/tests/io/directory/folder/* binary
+/tests/io/directory/folder/subfolder/* binary
+
+# RetrOS: preserve the inventoried source bytes on every checkout.
+* -text -eol -filter -ident -working-tree-encoding
