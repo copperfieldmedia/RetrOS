@@ -55,7 +55,14 @@ def main():
   for current,dirs,files in os.walk(directory):
    dirs[:]=[d for d in dirs if d.lower() not in package.DENIED_PARTS]
    paths.extend(p for name in files if (p:=Path(current)/name).is_file() and package.allowed_source(p.relative_to(ROOT).as_posix()))
- paths.sort();(BASE/'source-files.sha256').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(BASE).as_posix()+'\n' for p in paths),encoding='utf-8')
+ # Source-only CMake projects under upstream build/ directories are explicitly pinned.
+ for record in json.loads((ROOT/package.PUBLIC_INPUTS).read_bytes())['inputs']:
+  file=ROOT/record['path']
+  if file.is_relative_to(UP) or file.is_relative_to(BASE/'dependency-sources'):
+   if hashlib.sha256(file.read_bytes()).hexdigest()!=record['sha256']:
+    raise ValueError('Public Eden dependency changed: '+record['path'])
+   paths.append(file)
+ paths=sorted(set(paths));(BASE/'source-files.sha256').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(BASE).as_posix()+'\n' for p in paths),encoding='utf-8')
  for file in paths:
   if re.match(r'(?i)^(license|licence|copying|copyright|notice)(?:[._-]|$)',file.name):
    dest=BASE/'licenses'/file.relative_to(BASE);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(file.read_bytes())
