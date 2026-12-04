@@ -4359,6 +4359,56 @@
       "path": "native/cores/azahar/upstream/externals/zstd/build/cmake/zstdConfig.cmake.in",
       "sha256": "d5ff43ecbdfbeb35a82719f7e0baed410b9c80f9d99ffca180e29f916599b608",
       "reason": "Pinned Zstandard CMake build source."
+    },
+    {
+      "path": "native/cores/mame/upstream/scripts/build/check_include_guards.py",
+      "sha256": "861a514f6734335d0db6b2cf18b9f79c16382376262ded550238df66ba3a3caa",
+      "reason": "Pinned MAME generator for layouts, driver lists and resources."
+    },
+    {
+      "path": "native/cores/mame/upstream/scripts/build/complay.py",
+      "sha256": "507adf73f6984b3e60c648ac9ba82d123250e20d10dfb5b8bba4f220e9374ce4",
+      "reason": "Pinned MAME generator for layouts, driver lists and resources."
+    },
+    {
+      "path": "native/cores/mame/upstream/scripts/build/file2lines.py",
+      "sha256": "394871a611b22464fc23f6b38edb966ac7681fb589e9c67fa760ed3c126cd8cc",
+      "reason": "Pinned MAME generator for layouts, driver lists and resources."
+    },
+    {
+      "path": "native/cores/mame/upstream/scripts/build/file2str.py",
+      "sha256": "f76dc22ca5870659003809e06468cbe170d6c61f3e810d54aedeef7f3da9ac82",
+      "reason": "Pinned MAME generator for layouts, driver lists and resources."
+    },
+    {
+      "path": "native/cores/mame/upstream/scripts/build/llvm-objdump-filter.py",
+      "sha256": "2120e22aeec071ed4efe793d42aa05db453031af7b0a3bf0d0d0a53838c6edd8",
+      "reason": "Pinned MAME generator for layouts, driver lists and resources."
+    },
+    {
+      "path": "native/cores/mame/upstream/scripts/build/makedep.py",
+      "sha256": "6df1665aade79ef8b4c2c59d666a534b41ae218c8e1dd711a78f99db39e29bc0",
+      "reason": "Pinned MAME generator for layouts, driver lists and resources."
+    },
+    {
+      "path": "native/cores/mame/upstream/scripts/build/msgfmt.py",
+      "sha256": "2f4bc338135be99404835d7fac00de5fc2e24bb45b6f04d878ede0bde52cbf15",
+      "reason": "Pinned MAME generator for layouts, driver lists and resources."
+    },
+    {
+      "path": "native/cores/mame/upstream/scripts/build/png.py",
+      "sha256": "de31022f2fc7b103c62ed7623913e301bc4874907a7fa1dd98ba2a207ff301bb",
+      "reason": "Pinned MAME generator for layouts, driver lists and resources."
+    },
+    {
+      "path": "native/cores/mame/upstream/scripts/build/png2bdc.py",
+      "sha256": "d191822ae92d9d036730089d3bd7253c51f54d047bad2edf8ee416e64f05737b",
+      "reason": "Pinned MAME generator for layouts, driver lists and resources."
+    },
+    {
+      "path": "native/cores/mame/upstream/scripts/build/verinfo.py",
+      "sha256": "1712edc89ae1f211e3787eb231a8cafe47a2a0a9b0a27bfbcd58c59bf2d052bf",
+      "reason": "Pinned MAME generator for layouts, driver lists and resources."
     }
   ]
 }

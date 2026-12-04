@@ -14,5 +14,6 @@ gradlew text eol=lf
 *.wav binary
 # Audited source/notice hashes must survive checkout on every host unchanged.
 native/cores/** -text -ident
+native/source-package-public-inputs.json -text
 app/src/main/assets/licenses/** -text
 app/src/main/assets/native-supplies/** -text
