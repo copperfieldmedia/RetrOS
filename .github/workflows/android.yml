@@ -3,6 +3,9 @@ on:
   push:
     branches: ['**']
   pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: windows-2025
@@ -22,8 +25,8 @@ jobs:
           New-Item -ItemType Directory -Force (Join-Path $template 'info') | Out-Null
           Set-Content (Join-Path $template 'info/attributes') 'native/cores/** -text -eol -filter -ident -working-tree-encoding' -Encoding ascii
           git config --global init.templateDir $template
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
         with: {distribution: temurin, java-version: '21'}
       - uses: actions/setup-python@v6
         with: {python-version: '3.10.11'}
@@ -31,8 +34,8 @@ jobs:
         run: '"RETROS_PYTHON=$((Get-Command python).Source)" >> $env:GITHUB_ENV'
       - name: Check links in the public documentation
         run: python scripts/check-public-links.py
-      - uses: android-actions/setup-android@v3
-        with: {packages: 'platform-tools'} # v3 defaults include the retired "tools" package.
+      - uses: android-actions/setup-android@v4.0.4
+        with: {packages: 'platform-tools'}
       - name: Install the pinned Android native toolchain
         run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
       - name: Install pinned native host tools
@@ -57,7 +60,7 @@ jobs:
           "RETROS_CORE_CMAKE=$cmake" >> $env:GITHUB_ENV
       - name: Build GENie and glslang from source
         run: scripts/build-host-tools.cmd
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6.4.1
       - name: Verify vendored sources and licensed bootstraps without artifact caches
         shell: pwsh
         run: |
@@ -74,7 +77,7 @@ jobs:
           python scripts/collect-runtime-sources.py --additional-inventory artifacts/runtime-debug-dependencies.json
           python scripts/package-corresponding-source.py create --apk app/build/outputs/apk/debug/app-debug.apk
           python scripts/package-corresponding-source.py verify artifacts/source-compliance/retros-corresponding-source.zip --check-workspace --apk app/build/outputs/apk/debug/app-debug.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: retros-debug
           path: |
@@ -87,12 +90,12 @@ jobs:
     needs: verify
     runs-on: ubuntu-24.04
     steps:
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4.0.4
         with: {packages: 'platform-tools'}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8.0.2
         with: {name: retros-debug, path: candidate}
       - run: sudo chmod 666 /dev/kvm
-      - uses: reactivecircus/android-emulator-runner@v2
+      - uses: reactivecircus/android-emulator-runner@v2.38.0
         with:
           api-level: 35
           arch: x86_64
@@ -107,10 +110,10 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-dotnet@v6.1.0
         with: {dotnet-version: '10.0.x'}
       - run: dotnet run --project windows/RetrOS.Companion.Tests --configuration Release -- --offline
       - run: dotnet publish windows/RetrOS.Companion/RetrOS.Companion.csproj -c Release -o artifacts/windows
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with: {name: retros-windows, path: 'artifacts/windows/**'}
