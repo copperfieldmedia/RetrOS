@@ -4574,6 +4574,11 @@
       "path": "native/cores/eden/upstream/.cache/cpm/zstd/33618c8/build/cmake/zstdConfig.cmake.in",
       "sha256": "d5ff43ecbdfbeb35a82719f7e0baed410b9c80f9d99ffca180e29f916599b608",
       "reason": "Pinned Eden zstd CMake source used to build the Switch core."
+    },
+    {
+      "path": "native/cores/mame/upstream/3rdparty/softfloat3/build/MAME/platform.h",
+      "sha256": "1bdac4b184266189bb4e9e18baf8fe4c0d2671e2859165d8ff4b83487f8ea326",
+      "reason": "Pinned MAME SoftFloat platform header used by the Android arcade build."
     }
   ]
 }
