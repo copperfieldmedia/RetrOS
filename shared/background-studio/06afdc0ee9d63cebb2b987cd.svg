@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Star Rod</title>
+  <desc>Kirby · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 131.56759676,-186 L 144.68404571,-156.38021217 L 176.90734357,-153.05874573 L 152.79045697,-131.43124368 L 159.58910133,-99.7586767 L 131.56759676,-116.01193317 L 103.54609219,-99.7586767 L 110.34473655,-131.43124368 L 86.22784995,-153.05874573 L 118.45114782,-156.38021217 L 131.56759676,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 101.13800249,-105.86873508 L 28.10697624,-32.83770883 Q 25.06401681,-25.73747017 31.14993566,-19.65155131 Q 37.23585452,-13.56563246 44.33609318,-17.62291169 L 118.38143924,-90.65393795"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 41.29313376,-47.03818616 L 55.49361108,-32.83770883 M 53.46497146,-59.21002387 L 67.66544879,-45.00954654 M 65.63680917,-71.38186158 L 79.8372865,-57.18138425 M 77.80864688,-83.55369928 L 92.00912421,-69.35322196"/>
+</svg>

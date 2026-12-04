@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Flying saucer</title>
+  <desc>Space Games · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 61,-132.75 C 62,-198.75 142,-198.75 143,-132.75 M 17,-110.75 A 85,30 0 1,0 187,-110.75 A 85,30 0 1,0 17,-110.75 M 29,-96.75 Q 102,-40.75 175,-96.75 M 48,-112.75 A 6,6 0 1,0 60,-112.75 A 6,6 0 1,0 48,-112.75 M 96,-99.75 A 6,6 0 1,0 108,-99.75 A 6,6 0 1,0 96,-99.75 M 144,-112.75 A 6,6 0 1,0 156,-112.75 A 6,6 0 1,0 144,-112.75 M 68,-60.75 L 57,-32.75 M 102,-51.75 L 102,-19.75 M 136,-60.75 L 147,-32.75"/>
+</svg>

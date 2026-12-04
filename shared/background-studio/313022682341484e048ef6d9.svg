@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Speedometer</title>
+  <desc>Racing · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 23,-41.5 A 85,85 0 1,1 181,-41.5 L 23,-41.5 M 92,-82.5 A 10,10 0 1,0 112,-82.5 A 10,10 0 1,0 92,-82.5 M 110,-91.5 L 152,-135.5 M 46,-69.5 L 32,-65.5 M 54,-115.5 L 41,-124.5 M 93,-144.5 L 93,-162.5 M 134,-136.5 L 144,-152.5 M 159,-96.5 L 176,-99.5 M 80,-53.5 L 124,-53.5 Q 128,-53.5 128,-49.5 L 128,-43.5 Q 128,-39.5 124,-39.5 L 80,-39.5 Q 76,-39.5 76,-43.5 L 76,-49.5 Q 76,-53.5 80,-53.5"/>
+</svg>

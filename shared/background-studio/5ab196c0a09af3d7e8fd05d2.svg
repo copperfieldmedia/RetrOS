@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>paddle controller</title>
+  <desc>Atari · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 56.51843044,-151.43400713 L 147.48156956,-151.43400713 L 166.68489893,-41.26753864 Q 167.69560048,-20.04280618 145.46016647,-16 L 58.53983353,-16 Q 36.30439952,-20.04280618 37.31510107,-41.26753864 L 56.51843044,-151.43400713"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 59.55053508,-92.81331748 A 41.43876338,41.43876338 0 1,0 142.42806183,-92.81331748 A 41.43876338,41.43876338 0 1,0 59.55053508,-92.81331748"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 69.65755054,-92.81331748 A 31.33174792,31.33174792 0 1,0 132.32104637,-92.81331748 A 31.33174792,31.33174792 0 1,0 69.65755054,-92.81331748"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 100.98929845,-125.15576694 L 100.98929845,-114.03804994"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 53.4863258,-63.50297265 L 56.51843044,-63.50297265 Q 61.57193817,-63.50297265 61.57193817,-58.44946492 L 61.57193817,-42.27824019 Q 61.57193817,-37.22473246 56.51843044,-37.22473246 L 53.4863258,-37.22473246 Q 48.43281807,-37.22473246 48.43281807,-42.27824019 L 48.43281807,-58.44946492 Q 48.43281807,-63.50297265 53.4863258,-63.50297265"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 99.97859691,-151.43400713 L 99.97859691,-169.62663496 Q 99.97859691,-187.81926278 133.33174792,-185.79785969"/>
+</svg>

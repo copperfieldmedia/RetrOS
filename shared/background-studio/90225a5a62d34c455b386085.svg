@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Targeting reticle</title>
+  <desc>Space Games · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 44,-101 A 58,58 0 1,0 160,-101 A 58,58 0 1,0 44,-101 M 78,-101 A 24,24 0 1,0 126,-101 A 24,24 0 1,0 78,-101 M 102,-186 L 102,-141 M 102,-61 L 102,-16 M 17,-101 L 62,-101 M 142,-101 L 187,-101"/>
+</svg>

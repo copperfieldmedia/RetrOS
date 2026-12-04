@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>square button</title>
+  <desc>PlayStation Hardware · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-101 A 85,85 0 1,0 187,-101 A 85,85 0 1,0 17,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 59.5,-145.57317073 L 144.5,-145.57317073 Q 146.57317073,-145.57317073 146.57317073,-143.5 L 146.57317073,-58.5 Q 146.57317073,-56.42682927 144.5,-56.42682927 L 59.5,-56.42682927 Q 57.42682927,-56.42682927 57.42682927,-58.5 L 57.42682927,-143.5 Q 57.42682927,-145.57317073 59.5,-145.57317073"/>
+</svg>

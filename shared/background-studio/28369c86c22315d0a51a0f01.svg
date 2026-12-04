@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Ladder</title>
+  <desc>Platformers · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 50,-186 L 58,-186 Q 63,-186 63,-181 L 63,-21 Q 63,-16 58,-16 L 50,-16 Q 45,-16 45,-21 L 45,-181 Q 45,-186 50,-186 M 146,-186 L 154,-186 Q 159,-186 159,-181 L 159,-21 Q 159,-16 154,-16 L 146,-16 Q 141,-16 141,-21 L 141,-181 Q 141,-186 146,-186 M 63,-157 L 141,-157 M 63,-123 L 141,-123 M 63,-89 L 141,-89 M 63,-55 L 141,-55"/>
+</svg>

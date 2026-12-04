@@ -1,0 +1,62 @@
+[
+  {
+    "id": "atari",
+    "label": "Atari",
+    "category": "consoles"
+  },
+  {
+    "id": "dreamcast",
+    "label": "Dreamcast swirl",
+    "category": "consoles"
+  },
+  {
+    "id": "gamecube",
+    "label": "GameCube",
+    "category": "consoles"
+  },
+  {
+    "id": "n64",
+    "label": "Nintendo 64",
+    "category": "consoles"
+  },
+  {
+    "id": "playstation",
+    "label": "PlayStation",
+    "category": "consoles"
+  },
+  {
+    "id": "handheld",
+    "label": "Game Boy",
+    "category": "consoles"
+  },
+  {
+    "id": "pacman",
+    "label": "Pac-Man",
+    "category": "games"
+  },
+  {
+    "id": "ghost",
+    "label": "Arcade ghost",
+    "category": "games"
+  },
+  {
+    "id": "mushroom",
+    "label": "Super mushroom",
+    "category": "games"
+  },
+  {
+    "id": "triforce",
+    "label": "Triforce",
+    "category": "games"
+  },
+  {
+    "id": "invader",
+    "label": "Space invader",
+    "category": "games"
+  },
+  {
+    "id": "controller",
+    "label": "Game controller",
+    "category": "games"
+  }
+]

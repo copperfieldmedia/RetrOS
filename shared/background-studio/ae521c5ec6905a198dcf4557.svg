@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>GLaDOS Eye</title>
+  <desc>Portal · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 26.26282051,-135.87179487 L 53.50641026,-166.38461538 L 148.31410256,-166.38461538 L 183.18589744,-135.87179487 L 177.73717949,-71.57692308 L 146.13461538,-38.88461538 L 56.77564103,-38.88461538 L 20.81410256,-72.66666667 L 26.26282051,-135.87179487"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 53.50641026,-166.38461538 L 56.77564103,-138.05128205 M 148.31410256,-166.38461538 L 146.13461538,-138.05128205 M 20.81410256,-72.66666667 L 51.32692308,-79.20512821 M 177.73717949,-71.57692308 L 149.40384615,-79.20512821"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 51.32692308,-102.08974359 A 51.21794872,43.58974359 0 1,0 153.76282051,-102.08974359 A 51.21794872,43.58974359 0 1,0 51.32692308,-102.08974359"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 70.94230769,-102.08974359 A 31.6025641,30.51282051 0 1,0 134.1474359,-102.08974359 A 31.6025641,30.51282051 0 1,0 70.94230769,-102.08974359"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 91.6474359,-102.08974359 A 10.8974359,21.79487179 0 1,0 113.44230769,-102.08974359 A 10.8974359,21.79487179 0 1,0 91.6474359,-102.08974359"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 80.75,-38.88461538 L 80.75,-16 L 123.25,-16 L 123.25,-38.88461538 M 68.76282051,-186 L 68.76282051,-166.38461538 M 135.23717949,-186 L 135.23717949,-166.38461538 M 41.51923077,-120.61538462 L 55.68589744,-120.61538462 M 149.40384615,-120.61538462 L 163.57051282,-120.61538462"/>
+</svg>

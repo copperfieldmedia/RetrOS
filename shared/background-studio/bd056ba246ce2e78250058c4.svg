@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>barrel cannon</title>
+  <desc>Donkey Kong · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 62.07566632,-157.56483264 A 61.24497586,28.43516736 0 1,0 184.56561804,-157.56483264 A 61.24497586,28.43516736 0 1,0 62.07566632,-157.56483264"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 78.48057057,-157.56483264 A 44.84007161,17.49856453 0 1,0 168.16071379,-157.56483264 A 44.84007161,17.49856453 0 1,0 78.48057057,-157.56483264"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 63.1693266,-160.84581349 L 20.51657556,-65.69736885 C 8.48631244,-37.26220148 100.35377623,2.10956871 117.85234076,-25.23193837 L 182.37829747,-153.1901915"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 47.85808264,-128.03600499 Q 99.26011595,-91.94521564 165.97339322,-120.38038301 M 36.9214798,-107.25645961 Q 92.69815425,-68.9783497 155.03679039,-99.60083763 M 23.79755641,-70.07200998 Q 66.45030745,-33.98122063 129.88260388,-49.2924646 M 20.51657556,-52.57344545 Q 58.79468547,-17.57631638 120.03966133,-29.6065795"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 87.22985283,-124.75502414 L 57.70102519,-52.57344545 M 152.84946983,-130.22332556 L 114.57135991,-41.63684261"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 87.22985283,-96.31985678 L 93.65822669,-82.20088838 L 109.07264035,-80.45014271 L 97.63118022,-69.97339469 L 100.72943793,-54.77240597 L 87.22985283,-62.416388 L 73.73026774,-54.77240597 L 76.82852544,-69.97339469 L 65.38706531,-80.45014271 L 80.80147898,-82.20088838 L 87.22985283,-96.31985678"/>
+</svg>

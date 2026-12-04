@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Power Egg</title>
+  <desc>Splatoon · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 37.98765432,-101 A 64.01234568,85 0 1,0 166.01234568,-101 A 64.01234568,85 0 1,0 37.98765432,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 78.91358025,-157.66666667 C 93.60493827,-173.40740741 118.79012346,-171.30864198 132.43209877,-156.61728395 M 58.97530864,-111.49382716 C 53.72839506,-86.30864198 62.12345679,-59.02469136 78.91358025,-47.48148148"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 92.55555556,-132.48148148 C 72.61728395,-116.74074074 71.56790123,-89.45679012 90.45679012,-75.81481481 C 112.49382716,-60.07407407 138.72839506,-74.7654321 138.72839506,-94.7037037 C 138.72839506,-112.54320988 120.88888889,-120.9382716 106.19753086,-111.49382716 C 95.7037037,-104.14814815 97.80246914,-90.50617284 108.2962963,-87.35802469 Q 119.83950617,-83.16049383 122.98765432,-92.60493827"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 77.86419753,-32.79012346 Q 102,-22.2962963 124.03703704,-35.9382716"/>
+</svg>

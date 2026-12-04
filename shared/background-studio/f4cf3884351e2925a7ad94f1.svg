@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Slime</title>
+  <desc>Dragon Quest · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 C 88.44171779,-149.49693252 31.0797546,-143.2392638 20.65030675,-90.04907975 C 8.13496933,-39.98773006 49.85276074,-16 102,-16 C 154.14723926,-16 195.86503067,-39.98773006 183.34969325,-90.04907975 C 172.9202454,-143.2392638 115.55828221,-149.49693252 102,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 62.36809816,-81.70552147 A 9.38650307,14.60122699 0 1,0 81.14110429,-81.70552147 A 9.38650307,14.60122699 0 1,0 62.36809816,-81.70552147"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 122.85889571,-81.70552147 A 9.38650307,14.60122699 0 1,0 141.63190184,-81.70552147 A 9.38650307,14.60122699 0 1,0 122.85889571,-81.70552147"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 67.58282209,-50.41717791 Q 102,-29.55828221 136.41717791,-50.41717791"/>
+</svg>

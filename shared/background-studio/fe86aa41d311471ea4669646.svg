@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Super Mushroom</title>
+  <desc>Super Mario · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 23.93353474,-86.87613293 C 12.63444109,-105.36555891 25.98791541,-148.50755287 52.69486405,-169.05135952 C 79.40181269,-191.64954683 124.59818731,-191.64954683 151.30513595,-169.05135952 C 178.01208459,-148.50755287 191.36555891,-105.36555891 180.06646526,-86.87613293 Q 173.90332326,-77.63141994 157.46827795,-76.60422961 L 46.53172205,-76.60422961 Q 30.09667674,-77.63141994 23.93353474,-86.87613293"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 56.80362538,-76.60422961 L 56.80362538,-44.76132931 Q 58.85800604,-17.02719033 102,-16 Q 145.14199396,-17.02719033 147.19637462,-44.76132931 L 147.19637462,-76.60422961"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 71.18429003,-134.12688822 A 30.81570997,34.9244713 0 1,0 132.81570997,-134.12688822 A 30.81570997,34.9244713 0 1,0 71.18429003,-134.12688822"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 31.12386707,-133.09969789 C 48.58610272,-141.31722054 62.96676737,-130.01812689 60.91238671,-112.55589124 C 58.85800604,-94.06646526 43.45015106,-86.87613293 24.96072508,-95.09365559 M 172.87613293,-133.09969789 C 155.41389728,-141.31722054 141.03323263,-130.01812689 143.08761329,-112.55589124 C 145.14199396,-94.06646526 160.54984894,-86.87613293 179.03927492,-95.09365559"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 86.59214502,-59.14199396 L 86.59214502,-43.73413897"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 117.40785498,-59.14199396 L 117.40785498,-43.73413897"/>
+</svg>

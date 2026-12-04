@@ -1,0 +1,621 @@
+{
+  "version": 1,
+  "setup": [
+    "welcome",
+    "library",
+    "pair",
+    "transfer",
+    "accounts",
+    "play"
+  ],
+  "topics": [
+    {
+      "id": "welcome",
+      "section": "Getting started",
+      "title": "Your first session",
+      "route": "",
+      "steps": [
+        "On Android, use touch, a keyboard or a controller. The D-pad or left stick moves focus, A or Enter selects, and B or Escape goes back. Select a text field to open the on-screen keyboard.",
+        "Start with a small game you already own or an open-source homebrew game. Choose the sample library to explore the interface before adding files. Accounts, a TV and a PC are optional.",
+        "On Windows, the companion sends games and manages a paired console. Keep the Android device nearby for the first pairing."
+      ],
+      "related": [
+        "library",
+        "pair",
+        "controls"
+      ],
+      "links": []
+    },
+    {
+      "id": "library",
+      "section": "Getting started",
+      "title": "Create a game library",
+      "route": "Folders",
+      "steps": [
+        "On Android open Settings → Folders → Create ROM library. Pick a writable parent, such as Documents, and grant access. RetrOS creates RetrOS/ROMs and named folders for the systems it recognises.",
+        "Put a game in its system folder, then choose Scan library. For example, put a .gba backup in the Game Boy Advance folder. Keep related disc files together. Systems appears as soon as it contains a recognised game.",
+        "To use an existing folder or USB drive, choose Add folder. Select Use in place to leave the files there, or Import to device to copy into your managed library. For ambiguous file types, choose the source system."
+      ],
+      "related": [
+        "files",
+        "transfer",
+        "firmware"
+      ],
+      "links": []
+    },
+    {
+      "id": "pair",
+      "section": "Getting started",
+      "title": "Pair the Windows companion",
+      "route": "Transfers",
+      "steps": [
+        "Connect the PC and Android device to the same local network. On Android open Settings → Transfers. Choose a receiving folder if one is missing, preferably the managed ROMs root, then select Start receiving.",
+        "On Windows choose Find consoles and select the device. Compare its displayed identity with Android, tick Identity matches Android, enter the six-digit code and choose Pair this computer.",
+        "The code lasts five minutes. Select New pairing code on Android if it expires. For future connections, turn on Receive when RetrOS opens and start the companion."
+      ],
+      "related": [
+        "transfer",
+        "network"
+      ],
+      "links": []
+    },
+    {
+      "id": "transfer",
+      "section": "Getting started",
+      "title": "Send your first game",
+      "route": "Transfers",
+      "steps": [
+        "On Windows select the destination system in Folders. Drag a file or a whole system folder onto it, or use Add games or Add folder. Use Add folder for a disc with a CUE file and its BIN/audio tracks.",
+        "Review Queue and choose Send missing. The companion compares the device inventory, skips matching games and preserves conflicting files. Dropping the system folder itself into its matching destination avoids an extra folder level.",
+        "Watch overall progress, speed and remaining time. After indexing, open the game in Android’s Library. Use On phone to check the destination. If a new title is missing, select Settings → Folders → Scan library on Android."
+      ],
+      "related": [
+        "files",
+        "manage",
+        "network"
+      ],
+      "links": []
+    },
+    {
+      "id": "accounts",
+      "section": "Getting started",
+      "title": "Connect optional accounts",
+      "route": "Accounts",
+      "steps": [
+        "Local games work offline. Add a service when you want covers, achievements or a Steam library. Open Settings → Accounts on Android, or Manage console → Accounts on the paired PC.",
+        "Choose the service, configure its fields, save, then select Test connection. Open the service guides below for registration and key links. Enter credentials in the app’s private fields.",
+        "A quota message means the provider has reached its allowance. Keep your saved credentials, use another configured provider or retry after the quota resets."
+      ],
+      "related": [
+        "ra",
+        "screenscraper",
+        "thegamesdb",
+        "steamgriddb",
+        "steam"
+      ],
+      "links": []
+    },
+    {
+      "id": "play",
+      "section": "Getting started",
+      "title": "Launch, pause and save",
+      "route": "Library",
+      "steps": [
+        "Choose a title in Library or Systems, select an available provider and press Play game. A built-in core starts inside RetrOS. Some systems need firmware from your own console.",
+        "In a built-in game tap Menu or use the configured pause shortcut. Choose States → New state to save a snapshot in a new slot. To resume later, select its thumbnail on the game page or the latest snapshot on Home.",
+        "To leave, choose Save state and exit or Exit without saving a state. In-game saves are kept. External emulators expose their own pause, save and exit controls."
+      ],
+      "related": [
+        "states",
+        "cores",
+        "controls"
+      ],
+      "links": []
+    },
+    {
+      "id": "browse",
+      "section": "Library and media",
+      "title": "Home, game pages and filters",
+      "route": "Library",
+      "steps": [
+        "Home shows Continue playing, Recently played, Favourites, Most played and newly added games when available. The snapshot thumbnail resumes that saved point.",
+        "Library supports title search, system filters, favourites, achievement matching, sort order and layout. Reselect a top tab to scroll it to the top. Systems lists systems that have games.",
+        "Open a game to see its provider, play time, states and any available pictures, videos, manuals or guides. Use Game options to change its details or add it to favourites."
+      ],
+      "related": [
+        "media",
+        "states",
+        "achievements"
+      ],
+      "links": []
+    },
+    {
+      "id": "files",
+      "section": "Library and media",
+      "title": "USB libraries, disc sets and deleting ROMs",
+      "route": "Folders",
+      "steps": [
+        "Use in place keeps a link to a source. Unplugging a drive hides unavailable games. Reconnect it and rescan to restore access. Import to device creates an independent copy.",
+        "Place ambiguous images, playlists and arcade archives in the intended system folder. Keep CUE, BIN and audio tracks together, and retain filenames referenced by playlists. Use compatible ROM sets for the selected arcade core.",
+        "On Android open the game’s options to delete its ROM. On Windows use Manage console → Library → Delete selected ROM files. Review the files before confirming. Removing a folder link in Folders is a different operation and leaves source files in place."
+      ],
+      "related": [
+        "library",
+        "transfer",
+        "backups"
+      ],
+      "links": []
+    },
+    {
+      "id": "artwork",
+      "section": "Library and media",
+      "title": "Find artwork and scrape a system",
+      "route": "Batch artwork",
+      "steps": [
+        "For one title, open the game’s artwork search, select a provider, adjust the search title and confirm the matched cover. On Windows use Manage console → Library → Find artwork.",
+        "For a system, choose Scrape system in Library or Settings → Batch artwork. Select the system and provider, choose the media to request and confirm Start batch. Review uncertain matches individually.",
+        "Keep existing artwork when filling gaps. Pause and resume a batch if a provider reaches its allowance. Media availability varies by game and provider."
+      ],
+      "related": [
+        "media",
+        "accounts",
+        "backups"
+      ],
+      "links": []
+    },
+    {
+      "id": "media",
+      "section": "Library and media",
+      "title": "Videos, manuals and guides",
+      "route": "Folders",
+      "steps": [
+        "In a system folder use images for artwork, videos for previews, manuals for PDFs and guides for supported HTML guides. Match the game filename stem so a rescan can attach your file.",
+        "Open the game page to view the available preview or read the manual. During a supported native game, open the pause menu to read a linked manual or guide and return to the same session.",
+        "For portability, export the media through Backups. On the other device, import the archive and scan the matching games."
+      ],
+      "related": [
+        "artwork",
+        "backups"
+      ],
+      "links": []
+    },
+    {
+      "id": "ra",
+      "section": "Accounts",
+      "title": "RetroAchievements account and keys",
+      "route": "Accounts",
+      "steps": [
+        "Create a RetroAchievements account and verify your email. Sign in on its website, open the control panel and copy the Web API key from Keys.",
+        "In RetrOS choose RetroAchievements → Configure, enter the registered username and Web API key, then save and test. This enables profile and library features.",
+        "For supported native games, also supply the emulator sign-in password in its own field to earn softcore achievements. External emulators may need their own sign-in."
+      ],
+      "related": [
+        "achievements"
+      ],
+      "links": [
+        {
+          "label": "Create a RetroAchievements account",
+          "url": "https://retroachievements.org/createaccount.php"
+        },
+        {
+          "label": "Open Keys in your control panel",
+          "url": "https://retroachievements.org/controlpanel.php"
+        },
+        {
+          "label": "Web API key instructions",
+          "url": "https://api-docs.retroachievements.org/getting-started.html"
+        }
+      ]
+    },
+    {
+      "id": "screenscraper",
+      "section": "Accounts",
+      "title": "ScreenScraper member and developer access",
+      "route": "Accounts",
+      "steps": [
+        "Register on ScreenScraper. This build also asks for developer credentials authorised for RetrOS. A member account alone provides the last two fields.",
+        "If you need developer access, sign in, open the WebAPI forum and choose Nouveau Sujet. Describe the app, how it will use the API and its distribution. After approval, sign out and back in, then open Développeur under your username.",
+        "In Configure, enter Dev Pseudo as App developer ID and the developer page’s Password as App developer password. DebugPassword is for debugging. Enter your normal website username and password in the remaining fields, save and test."
+      ],
+      "related": [
+        "artwork"
+      ],
+      "links": [
+        {
+          "label": "Register with ScreenScraper",
+          "url": "https://www.screenscraper.fr/membreinscription.php"
+        },
+        {
+          "label": "WebAPI access forum",
+          "url": "https://www.screenscraper.fr/forumsujets.php?frub=12&numpage=0"
+        },
+        {
+          "label": "Official API documentation",
+          "url": "https://www.screenscraper.fr/webapi2.php"
+        }
+      ]
+    },
+    {
+      "id": "thegamesdb",
+      "section": "Accounts",
+      "title": "TheGamesDB access and allowance",
+      "route": "Accounts",
+      "steps": [
+        "Create a TheGamesDB account, sign in, then open API Access Request. Follow the instructions on that page to view or request your API key.",
+        "Choose TheGamesDB → Configure and enter the API key, save and test. Use it for metadata and front covers. When the allowance is exhausted, wait for its reset or switch artwork provider."
+      ],
+      "related": [
+        "artwork"
+      ],
+      "links": [
+        {
+          "label": "Create a TheGamesDB account",
+          "url": "https://thegamesdb.net/register.php"
+        },
+        {
+          "label": "Request TheGamesDB API access",
+          "url": "https://api.thegamesdb.net/key.php"
+        },
+        {
+          "label": "TheGamesDB website",
+          "url": "https://thegamesdb.net/"
+        }
+      ]
+    },
+    {
+      "id": "steamgriddb",
+      "section": "Accounts",
+      "title": "SteamGridDB artwork",
+      "route": "Accounts",
+      "steps": [
+        "Sign in to SteamGridDB through its official login page. In Preferences open API, generate or copy your personal API key.",
+        "In RetrOS choose SteamGridDB → Configure, enter the API key, save and test. Choose SteamGridDB when searching for community artwork. Steam library import uses a separate account entry."
+      ],
+      "related": [
+        "artwork",
+        "steam"
+      ],
+      "links": [
+        {
+          "label": "Sign in to SteamGridDB",
+          "url": "https://www.steamgriddb.com/login"
+        },
+        {
+          "label": "Open SteamGridDB API preferences",
+          "url": "https://www.steamgriddb.com/profile/preferences/api"
+        }
+      ]
+    },
+    {
+      "id": "steam",
+      "section": "Accounts",
+      "title": "Steam library, Android games and PC runtimes",
+      "route": "PC & Android games",
+      "steps": [
+        "Create or sign in to your Steam account on Valve’s website. Find your 17-digit SteamID in account details and obtain your permitted personal Steam Web API key. The owned-games API needs access to your game details.",
+        "Enter SteamID64 and the personal Web API key in Settings → Accounts → Steam library. Open Settings → PC & Android games, switch on Enable PC library, then choose Import Steam library. You can also add installed Android games on this page.",
+        "Set the execution provider on the game page. Android apps run locally, Windows compatibility runtimes translate locally, and streaming uses a separate client. Purchases, Steam Guard, game downloads and compatibility stay with the selected external client."
+      ],
+      "related": [
+        "cores"
+      ],
+      "links": [
+        {
+          "label": "Create a Steam account",
+          "url": "https://store.steampowered.com/join/"
+        },
+        {
+          "label": "Steam account details",
+          "url": "https://store.steampowered.com/account/"
+        },
+        {
+          "label": "Valve Web API key",
+          "url": "https://steamcommunity.com/dev/apikey"
+        }
+      ]
+    },
+    {
+      "id": "achievements",
+      "section": "Play and save",
+      "title": "Find and earn achievements",
+      "route": "Achievements",
+      "steps": [
+        "Configure RetroAchievements, then run the library matching scan or select Check this ROM on its game page. Matching uses the actual release of the game. Another region, revision or patch can match a different set.",
+        "Matched cards show a trophy. Use the Library achievement filter or open Achievements to browse games, badges and progress. At launch a capsule confirms an active native session for a supported title.",
+        "Unlocks show the badge and description during play. An unavailable set, unsupported core or missing emulator sign-in can leave a game playable without tracked unlocks."
+      ],
+      "related": [
+        "ra",
+        "browse"
+      ],
+      "links": []
+    },
+    {
+      "id": "cores",
+      "section": "Play and save",
+      "title": "Choose a core and tune a game",
+      "route": "Emulation",
+      "steps": [
+        "Open Settings → Emulation → Installed to see the cores available on this device. Compatibility depends on the device ABI, graphics driver, game format and game itself. A system folder can exist before there is a compatible core.",
+        "On the game page select its provider. In a native session open Pause → Core options and choose a category. Read the change indicator, resume to apply live options or restart the game for options marked as requiring it.",
+        "Use the host or core settings to choose defaults or game-specific overrides and restore defaults when needed. For RetroArch and other external apps, use the offered install and core setup screens, then allow their requested Android file access."
+      ],
+      "related": [
+        "classic",
+        "arcade",
+        "disc",
+        "handheld",
+        "modern",
+        "firmware",
+        "shaders"
+      ],
+      "links": []
+    },
+    {
+      "id": "firmware",
+      "section": "Play and save",
+      "title": "BIOS, keys and Nintendo 3DS preparation",
+      "route": "Emulation",
+      "steps": [
+        "Put your own BIOS or key files in the library’s BIOS folder and rescan, or go to Emulation → Storage & BIOS and import the file into the named slot. Check the displayed filename, size or status.",
+        "ARMSX2 needs a compatible PS2 BIOS. Play! offers a separate HLE provider. Switch and some Wii U disc formats need owner-supplied files. Check the relevant entry before troubleshooting game speed.",
+        "For 3DS choose Play on a cartridge, a supported ZIP or a base-game CIA. RetrOS verifies stale encryption flags and caches the result. Genuinely encrypted backups need your own aes_keys.txt and some need seeddb.bin. For a console-bound CIA use a decrypted export from its owning device."
+      ],
+      "related": [
+        "cores",
+        "files"
+      ],
+      "links": []
+    },
+    {
+      "id": "states",
+      "section": "Play and save",
+      "title": "Snapshots and in-game saves",
+      "route": "Backups",
+      "steps": [
+        "In the native pause menu choose States → New state for a new slot with a preview thumbnail. To overwrite an existing slot, choose Manage → Replace state. Choose Load to resume directly. The game page shows every available state, and Home offers the latest.",
+        "Use the game’s own save menu for an in-game save. A snapshot captures emulator state and can depend on its core version. Choose the same game revision and provider when restoring.",
+        "Use Backups to move supported native saves and states before deleting local data or changing device. Support varies by core. Check the available pause actions for that game."
+      ],
+      "related": [
+        "backups",
+        "play"
+      ],
+      "links": []
+    },
+    {
+      "id": "patches",
+      "section": "Play and save",
+      "title": "Game patches, cheats and shader presets",
+      "route": "Emulation",
+      "steps": [
+        "On the game page open Game options and import a compatible patch where offered. In the core’s pause options review the active patches before restarting. Formats and supported patches differ by core.",
+        "For PS2, Emulation → Storage & BIOS offers the recommended patch archive, local patch and cheat imports. Enable the matching core options. For 3DS, compatible IPS, BPS and layered mods can be applied to the game.",
+        "To change the image rather than the game data, use Pause → Shaders. You can disable the preset at any time."
+      ],
+      "related": [
+        "shaders",
+        "firmware"
+      ],
+      "links": []
+    },
+    {
+      "id": "shaders",
+      "section": "Play and save",
+      "title": "Shaders, capture and the performance overlay",
+      "route": "Emulation",
+      "steps": [
+        "In a native game open Pause → Shaders, select a preset and resume. Settings → Emulation → Shaders lets you download supported presets or import a GLSL or Slang preset ZIP with its referenced files.",
+        "Try a lighter preset on slower hardware. Previous-frame effects require a supported preset and rendering path. Set the scope to all cores, one core or a game where offered.",
+        "Use the pause menu to take a screenshot, record video or choose metrics such as FPS. Configure capture shortcuts in controller settings. Android can ask for screen-capture consent."
+      ],
+      "related": [
+        "controls",
+        "appearance",
+        "display"
+      ],
+      "links": []
+    },
+    {
+      "id": "controls",
+      "section": "Console settings",
+      "title": "Controllers, touch and hotkeys",
+      "route": "Controllers",
+      "steps": [
+        "Connect a Bluetooth or USB controller before playing. Open Settings → Controllers to test inputs and walk through the binding wizard. Complete and save the profile for that controller.",
+        "D-pad or left stick moves focus. Left/right changes a highlighted slider. The right stick scrolls vertically, and a horizontal gesture or supported stick action changes tabs. Select text fields to type with the themed keyboard.",
+        "Open Pause controls for return and capture shortcuts, and Touch controls to choose layout or hide the overlay when a physical controller is connected. RetroArch uses its own quick-menu settings. Check the method shown for your device."
+      ],
+      "related": [
+        "play",
+        "display",
+        "shaders"
+      ],
+      "links": []
+    },
+    {
+      "id": "display",
+      "section": "Console settings",
+      "title": "HDMI, TV size and phone screen",
+      "route": "Display",
+      "steps": [
+        "Connect the display and open Settings → Display or Display in the Quick Menu. Prefer the external display, then use UI size for comfortable viewing. Check the actual HDMI resolution and refresh rate before accepting a mode.",
+        "Games keep their intended aspect ratio unless you change it. The display settings also cover fullscreen, emulator profiles, cutout handling and focus recovery. On supported setups the phone shows Android settings while the TV owns play.",
+        "Dim phone is available on stock devices. Turning the internal panel fully off requires a supported, connected display helper. Disconnect HDMI to recover the phone interface and recheck the active output if a cable or adapter changes."
+      ],
+      "related": [
+        "home-mode",
+        "controls"
+      ],
+      "links": []
+    },
+    {
+      "id": "home-mode",
+      "section": "Console settings",
+      "title": "Default launcher, startup and recovery",
+      "route": "Console mode",
+      "steps": [
+        "Open Settings → Console mode, select the Home app action and choose RetrOS in Android’s system picker. Start the device with HDMI attached for a TV-first launcher where Android permits.",
+        "After a restart, Android may require one unlock. Use the Android settings gateway on the phone or the independent recovery interface to switch Home app or restore access.",
+        "Leave the stock launcher available. If a display disappears, unplug HDMI, open Android Settings from recovery, and choose your usual Home app if you want to leave console mode."
+      ],
+      "related": [
+        "display",
+        "network"
+      ],
+      "links": []
+    },
+    {
+      "id": "appearance",
+      "section": "Console settings",
+      "title": "Themes, background and motion",
+      "route": "Appearance",
+      "steps": [
+        "Open Settings → Appearance to choose a preset, set accent and highlight colours or import/export a theme. High contrast, reduced motion, text scale and safe area options help with TV and smaller screens.",
+        "Open Background Studio for symbol packs, colours, motion, density, size and quality. Try reduced effects or fewer icons on lower-end devices.",
+        "The paired companion inherits the console’s appearance. On Windows open Manage console → Appearance to edit the connected device’s settings, then save."
+      ],
+      "related": [
+        "display",
+        "manage"
+      ],
+      "links": []
+    },
+    {
+      "id": "backups",
+      "section": "Library and media",
+      "title": "Back up artwork, saves and states",
+      "route": "Backups",
+      "steps": [
+        "Open Settings → Backups on Android. Select the offered media or save contents, export and choose a file location you can find again. On Windows, pair the console and open Manage console → Backups to export to the PC or import a backup.",
+        "On the receiving device, add and scan the same games, then import the backup. Review the match and result counts. Portable media can attach to the corresponding games after a scan.",
+        "For snapshots use the same game revision and compatible core. Check the game page for the cover or state thumbnail, and test a restore before removing your original backup."
+      ],
+      "related": [
+        "media",
+        "states",
+        "files"
+      ],
+      "links": []
+    },
+    {
+      "id": "manage",
+      "section": "Windows companion",
+      "title": "Manage your Android console from Windows",
+      "route": "Transfers",
+      "steps": [
+        "After pairing, choose Manage console. In Library search or filter the actual device catalogue, select a game to see its art and play time, then edit the title, system or favourite and save.",
+        "Use Artwork for individual searches and system batches, Accounts to configure or test a provider, Appearance for the background and theme, and Settings to rescan and change supported preferences. Backups moves media and save archives between the console and your PC.",
+        "The main window’s On phone view lists actual files in the selected destination. Queue prepares transfers. Minimising the companion to the tray keeps its window accessible from the pixel R."
+      ],
+      "related": [
+        "pair",
+        "transfer",
+        "backups"
+      ],
+      "links": []
+    },
+    {
+      "id": "network",
+      "section": "Troubleshooting",
+      "title": "Connection, scanning and launch problems",
+      "route": "Diagnostics",
+      "steps": [
+        "If discovery is empty, start receiving on Android, check both devices are on the same private network and use Connect by IP address with the manual address shown in Transfers. Guest Wi-Fi isolation or a VPN can prevent discovery.",
+        "For a missing game, reconnect the storage, restore folder access, choose the correct system for an ambiguous format and run Scan library. For a missing cover, try an individual provider search and check its allowance.",
+        "For a failed launch, check provider availability and Storage & BIOS. Revert the game’s overrides or disable its patch or shader. Settings → Diagnostics can export a device compatibility report."
+      ],
+      "related": [
+        "files",
+        "firmware",
+        "artwork"
+      ],
+      "links": []
+    },
+    {
+      "id": "classic",
+      "section": "Native systems",
+      "title": "Game Boy, Nintendo and Sega cartridges",
+      "route": "Emulation",
+      "steps": [
+        "Choose SameBoy for Game Boy and Game Boy Color, mGBA for Game Boy Advance, Mesen for NES or bsnes for SNES. A previous SameBoy build is offered for compatible older snapshots.",
+        "For Mega Drive and Genesis select BlastEm. For Master System, Game Gear or SG-1000 select Gearsystem. Pick the matching system folder before scanning a mixed collection.",
+        "Begin with device defaults. Open Core options for the core’s own screen, sound and emulation settings, then save game-specific changes if only one title needs them."
+      ],
+      "related": [
+        "firmware",
+        "cores",
+        "controls"
+      ],
+      "links": []
+    },
+    {
+      "id": "arcade",
+      "section": "Native systems",
+      "title": "Atari, Neo Geo and arcade sets",
+      "route": "Emulation",
+      "steps": [
+        "Use Stella for Atari 2600, ProSystem for Atari 7800 and Beetle NeoPop for Neo Geo Pocket. Keep their cartridges in the matching system folders.",
+        "MAME handles supported arcade sets including Neo Geo. Geolith accepts its supported Neo Geo format and may need your Neo Geo firmware in Storage & BIOS. The separate CPS-2 provider handles supported converted CP2 games.",
+        "Keep arcade ZIP names and required parent or BIOS sets together. Select the correct provider on the game page. An arcade ZIP from a different emulator version can contain different files."
+      ],
+      "related": [
+        "firmware",
+        "cores",
+        "controls"
+      ],
+      "links": []
+    },
+    {
+      "id": "disc",
+      "section": "Native systems",
+      "title": "PlayStation, Nintendo 64, GameCube and Wii",
+      "route": "Emulation",
+      "steps": [
+        "Choose SwanStation for PlayStation, Mupen64Plus-Next for Nintendo 64 and Dolphin for GameCube or Wii. Keep multi-track PlayStation images together and select the descriptor for the disc.",
+        "For PS2 choose ARMSX2 or Play! on the game page. Import your own compatible BIOS for ARMSX2. Start at the device defaults, then check graphics options if the game stutters.",
+        "Wii games may need a title-specific control layout. Check Input or Core options in the pause menu, and use a separate save slot before changing providers."
+      ],
+      "related": [
+        "firmware",
+        "cores",
+        "controls"
+      ],
+      "links": []
+    },
+    {
+      "id": "handheld",
+      "section": "Native systems",
+      "title": "PSP, Nintendo DS, 3DS and Dreamcast",
+      "route": "Emulation",
+      "steps": [
+        "Use PPSSPP for PSP, melonDS DS for DS, Azahar for 3DS and Flycast for Dreamcast. Place disc descriptors and their track files together. Check Storage & BIOS for the mode or game you choose.",
+        "For DS and 3DS choose a two-screen layout in the core menu. On the 3DS the right stick can position the stylus and the stick button touches. Swap or tap the lower screen when the active layout allows.",
+        "Open Pause → States to see snapshot support for the running core. The 3DS preparation article covers encrypted games and base-game CIA files."
+      ],
+      "related": [
+        "firmware",
+        "cores",
+        "controls"
+      ],
+      "links": []
+    },
+    {
+      "id": "modern",
+      "section": "Native systems",
+      "title": "Switch and Wii U",
+      "route": "Emulation",
+      "steps": [
+        "Choose Eden for supported Switch games and Cemu for Wii U on compatible ARM64 hardware. Enter the system-specific folder before adding an ambiguous image.",
+        "Switch commercial backups can need keys and system firmware from your own console. Wii U supports its listed formats, including a complete extracted title folder. Keep its code, content and meta structure together.",
+        "Start from the device profile, check the actual video output in Display, and reduce internal resolution if offered. Performance, save-state support and graphics compatibility vary by device and title."
+      ],
+      "related": [
+        "firmware",
+        "cores",
+        "controls"
+      ],
+      "links": []
+    }
+  ]
+}

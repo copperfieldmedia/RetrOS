@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Turret</title>
+  <desc>Portal · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 101.02857143,-186 C 74.8,-174.34285714 62.17142857,-137.42857143 62.17142857,-94.68571429 C 62.17142857,-63.6 80.62857143,-50 102,-49.02857143 C 123.37142857,-50 141.82857143,-63.6 141.82857143,-94.68571429 C 141.82857143,-137.42857143 129.2,-174.34285714 102.97142857,-186 L 101.02857143,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-184.05714286 L 102,-51.94285714 M 64.11428571,-131.6 L 39.82857143,-116.05714286 L 38.85714286,-83.02857143 L 62.17142857,-70.4 M 139.88571429,-131.6 L 164.17142857,-116.05714286 L 165.14285714,-83.02857143 L 141.82857143,-70.4 M 85.48571429,-51.94285714 L 61.2,-17.94285714 M 118.51428571,-51.94285714 L 142.8,-17.94285714 M 102,-49.02857143 L 102,-16"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 90.34285714,-113.14285714 A 11.65714286,11.65714286 0 1,0 113.65714286,-113.14285714 A 11.65714286,11.65714286 0 1,0 90.34285714,-113.14285714"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 80.62857143,-98.57142857 L 89.37142857,-98.57142857 M 114.62857143,-98.57142857 L 123.37142857,-98.57142857"/>
+</svg>

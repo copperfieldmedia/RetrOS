@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Nunchuk</title>
+  <desc>Nintendo Hardware · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 63.7674738,-168.15846185 C 73.07610241,-191.94717938 114.44778508,-191.94717938 123.75641368,-168.15846185 C 138.23650262,-143.33545224 125.82499782,-105.06664577 114.44778508,-78.17505203 L 105.13915648,-45.07770589 Q 101.00198821,-28.52903282 88.59048341,-28.52903282 Q 75.14468654,-28.52903282 71.00751827,-44.04341382 L 56.52742934,-92.65514096 C 47.21880073,-120.58102677 48.2530928,-146.43832844 63.7674738,-168.15846185"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 66.87035001,-148.50691258 A 24.8230096,27.92588581 0 1,0 116.51636922,-148.50691258 A 24.8230096,27.92588581 0 1,0 66.87035001,-148.50691258"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 77.21327067,-151.60978878 A 14.48008894,14.48008894 0 1,0 106.17344855,-151.60978878 A 14.48008894,14.48008894 0 1,0 77.21327067,-151.60978878"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 93.76194374,-28.52903282 C 93.76194374,-1.63743908 160.99092809,-22.32328042 152.71659156,-50.24916622 C 147.54513122,-68.86642343 139.27079469,-69.90071549 139.27079469,-93.68943303"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 121.68782955,-130.92394744 L 134.09933435,-130.92394744"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 120.65353748,-117.47815057 L 130.99645815,-117.47815057"/>
+</svg>

@@ -1,0 +1,17 @@
+name: Device or game compatibility
+description: Report observed compatibility without uploading private games or account details.
+body:
+  - type: textarea
+    attributes:
+      label: Device and build
+      description: Android version, ABI, GPU/driver if known, RetrOS version and provider/core/runtime versions.
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: Reproduction and observed result
+      description: Explain the exact steps, expected behaviour and what happened. Mark physical hardware versus emulator testing. Do not attach ROMs, BIOS files, keys, passwords or private paths.
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: Performance and controls
+      description: Resolution, measured FPS/frame pacing if available, controller model, thermal behaviour and whether the result is repeatable.

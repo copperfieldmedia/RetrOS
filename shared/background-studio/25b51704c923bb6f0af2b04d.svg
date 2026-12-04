@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>gold ring</title>
+  <desc>Star Fox · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 40,-101 A 62,85 0 1,0 164,-101 A 62,85 0 1,0 40,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 61,-101 A 41,63 0 1,0 143,-101 A 41,63 0 1,0 61,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 58,-161 L 71,-148 M 146,-161 L 133,-148 M 40,-101 L 61,-101 M 164,-101 L 143,-101 M 58,-41 L 71,-54 M 146,-41 L 133,-54 M 102,-186 L 102,-164 M 102,-38 L 102,-16"/>
+</svg>

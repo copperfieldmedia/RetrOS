@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Ocarina of Time</title>
+  <desc>The Legend of Zelda · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17.35838345,-80.76576155 C 13.00859841,-122.08871943 48.89432499,-152.5372147 90.21728287,-146.01253714 L 135.89002578,-135.13807454 L 161.98873602,-175.37358616 L 187,-162.32423104 L 167.42596732,-113.38914935 C 181.5627687,-89.46533163 173.95064488,-61.19172887 151.11427342,-45.96748123 C 114.14110059,-20.95621725 68.46835767,-20.95621725 35.84496987,-41.61769619 Q 19.53327597,-54.66705131 17.35838345,-80.76576155"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 151.11427342,-130.7882895 L 169.60085984,-121.00127317 M 160.90128976,-151.44976844 L 179.38787618,-141.6627521"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 48.89432499,-90.55277789 A 6.52467756,8.69957008 0 1,0 61.94368011,-90.55277789 A 6.52467756,8.69957008 0 1,0 48.89432499,-90.55277789"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 73.90558897,-104.68957927 A 6.52467756,8.69957008 0 1,0 86.95494409,-104.68957927 A 6.52467756,8.69957008 0 1,0 73.90558897,-104.68957927"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102.17919173,-102.51468675 A 6.52467756,8.69957008 0 1,0 115.22854685,-102.51468675 A 6.52467756,8.69957008 0 1,0 102.17919173,-102.51468675"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 122.84067066,-81.85320781 A 6.52467756,8.69957008 0 1,0 135.89002578,-81.85320781 A 6.52467756,8.69957008 0 1,0 122.84067066,-81.85320781"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 80.43026653,-66.62896017 A 6.52467756,8.69957008 0 1,0 93.47962165,-66.62896017 A 6.52467756,8.69957008 0 1,0 80.43026653,-66.62896017"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 49.98177125,-54.66705131 L 59.76878759,-72.06619147 L 69.55580393,-54.66705131 L 49.98177125,-54.66705131"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 142.41470334,-60.10428261 Q 127.1904557,-48.14237375 110.87876181,-45.96748123"/>
+</svg>

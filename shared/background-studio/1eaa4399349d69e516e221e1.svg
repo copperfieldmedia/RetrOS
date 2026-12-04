@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>starting lights</title>
+  <desc>Mario Kart · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 47.02994012,-186 L 156.97005988,-186 Q 169.18562874,-186 169.18562874,-173.78443114 L 169.18562874,-45.52095808 Q 169.18562874,-33.30538922 156.97005988,-33.30538922 L 47.02994012,-33.30538922 Q 34.81437126,-33.30538922 34.81437126,-45.52095808 L 34.81437126,-173.78443114 Q 34.81437126,-186 47.02994012,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 83.67664671,-157.49700599 A 18.32335329,18.32335329 0 1,0 120.32335329,-157.49700599 A 18.32335329,18.32335329 0 1,0 83.67664671,-157.49700599"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 83.67664671,-109.65269461 A 18.32335329,18.32335329 0 1,0 120.32335329,-109.65269461 A 18.32335329,18.32335329 0 1,0 83.67664671,-109.65269461"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 83.67664671,-61.80838323 A 18.32335329,18.32335329 0 1,0 120.32335329,-61.80838323 A 18.32335329,18.32335329 0 1,0 83.67664671,-61.80838323"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 52.11976048,-184.98203593 L 52.11976048,-33.30538922 M 151.88023952,-184.98203593 L 151.88023952,-33.30538922 M 80.62275449,-33.30538922 L 80.62275449,-16 L 123.37724551,-16 L 123.37724551,-33.30538922"/>
+</svg>

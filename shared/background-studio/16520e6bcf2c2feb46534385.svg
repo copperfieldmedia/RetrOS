@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Six-Button Arcade Layout</title>
+  <desc>Street Fighter · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-131.21084337 A 23.55421687,23.55421687 0 1,0 64.10843373,-131.21084337 A 23.55421687,23.55421687 0 1,0 17,-131.21084337"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 78.44578313,-145.54819277 A 23.55421687,23.55421687 0 1,0 125.55421687,-145.54819277 A 23.55421687,23.55421687 0 1,0 78.44578313,-145.54819277"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 139.89156627,-131.21084337 A 23.55421687,23.55421687 0 1,0 187,-131.21084337 A 23.55421687,23.55421687 0 1,0 139.89156627,-131.21084337"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-56.45180723 A 23.55421687,23.55421687 0 1,0 64.10843373,-56.45180723 A 23.55421687,23.55421687 0 1,0 17,-56.45180723"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 78.44578313,-70.78915663 A 23.55421687,23.55421687 0 1,0 125.55421687,-70.78915663 A 23.55421687,23.55421687 0 1,0 78.44578313,-70.78915663"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 139.89156627,-56.45180723 A 23.55421687,23.55421687 0 1,0 187,-56.45180723 A 23.55421687,23.55421687 0 1,0 139.89156627,-56.45180723"/>
+</svg>

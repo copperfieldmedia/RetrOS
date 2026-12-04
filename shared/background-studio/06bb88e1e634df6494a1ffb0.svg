@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Twisty cube</title>
+  <desc>Puzzle Games · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 L 187,-143.5 L 187,-58.5 L 102,-16 L 17,-58.5 L 17,-143.5 L 102,-186 M 17,-143.5 L 102,-101 L 187,-143.5 M 102,-101 L 102,-16 M 45.33333333,-157.66666667 L 130.33333333,-114.6 L 130.33333333,-29.6 M 73.66666667,-171.26666667 L 158.66666667,-129.33333333 L 158.66666667,-44.33333333 M 17,-114.6 L 102,-72.66666667 L 187,-114.6 M 17,-86.26666667 L 102,-44.33333333 L 187,-86.26666667 M 45.33333333,-44.33333333 L 45.33333333,-129.33333333 L 130.33333333,-171.26666667 M 73.66666667,-29.6 L 73.66666667,-114.6 L 158.66666667,-157.66666667"/>
+</svg>

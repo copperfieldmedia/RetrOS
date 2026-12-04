@@ -1,0 +1,714 @@
+{
+  "defaults": {
+    "enabled": true,
+    "density": 24,
+    "sizeMin": 42,
+    "sizeMax": 126,
+    "opacity": 0.14,
+    "colourMode": "theme",
+    "accentColor": "#a9a4ff",
+    "backgroundColor": "#0c0f18",
+    "palette": [
+      "#b9b2ff",
+      "#55d6b0",
+      "#8fc5ff"
+    ],
+    "glowEnabled": true,
+    "glow": 8,
+    "depth": 0.6,
+    "farBlur": 1.5,
+    "vignette": 0.35,
+    "gradientEnabled": true,
+    "gradientMotion": false,
+    "pattern": "drift",
+    "speed": 0.45,
+    "tilt": 12,
+    "fullRotation": false,
+    "spinSpeed": 3,
+    "floatAmount": 16,
+    "parallax": 12,
+    "avoidContent": true,
+    "contentFade": 0.75,
+    "edgeBias": 0.4,
+    "spacing": 50,
+    "respectReducedMotion": true,
+    "quality": "balanced",
+    "pauseWhenHidden": true,
+    "selectionMode": "manual",
+    "lockSelection": false,
+    "selectedPacks": [
+      "Nintendo Hardware",
+      "Controllers",
+      "Save and Load"
+    ],
+    "mainPack": "Nintendo Hardware",
+    "mainWeight": 3,
+    "seed": 6401
+  },
+  "contextDefaults": {
+    "system": "GameCube",
+    "game": "Hot Wheels",
+    "showContent": true
+  },
+  "presets": [
+    {
+      "id": "signature-drift",
+      "name": "Signature Drift",
+      "description": "Quiet layered outlines with a protected content area.",
+      "config": {
+        "enabled": true,
+        "density": 24,
+        "sizeMin": 42,
+        "sizeMax": 126,
+        "opacity": 0.14,
+        "colourMode": "theme",
+        "accentColor": "#a9a4ff",
+        "backgroundColor": "#0c0f18",
+        "palette": [
+          "#b9b2ff",
+          "#55d6b0",
+          "#8fc5ff"
+        ],
+        "glowEnabled": true,
+        "glow": 8,
+        "depth": 0.6,
+        "farBlur": 1.5,
+        "vignette": 0.35,
+        "gradientEnabled": true,
+        "gradientMotion": false,
+        "pattern": "drift",
+        "speed": 0.45,
+        "tilt": 12,
+        "fullRotation": false,
+        "spinSpeed": 3,
+        "floatAmount": 16,
+        "parallax": 12,
+        "avoidContent": true,
+        "contentFade": 0.75,
+        "edgeBias": 0.4,
+        "spacing": 50,
+        "respectReducedMotion": true,
+        "quality": "balanced",
+        "pauseWhenHidden": true,
+        "selectionMode": "manual",
+        "lockSelection": false,
+        "selectedPacks": [
+          "Nintendo Hardware",
+          "Controllers",
+          "Save and Load"
+        ],
+        "mainPack": "Nintendo Hardware",
+        "mainWeight": 3,
+        "seed": 6401
+      }
+    },
+    {
+      "id": "nintendo",
+      "name": "Nintendo",
+      "description": "Nintendo hardware and familiar adventure icons.",
+      "config": {
+        "enabled": true,
+        "density": 24,
+        "sizeMin": 42,
+        "sizeMax": 126,
+        "opacity": 0.14,
+        "colourMode": "theme",
+        "accentColor": "#ff9f9f",
+        "backgroundColor": "#15121a",
+        "palette": [
+          "#b9b2ff",
+          "#55d6b0",
+          "#8fc5ff"
+        ],
+        "glowEnabled": true,
+        "glow": 8,
+        "depth": 0.6,
+        "farBlur": 1.5,
+        "vignette": 0.35,
+        "gradientEnabled": true,
+        "gradientMotion": false,
+        "pattern": "drift",
+        "speed": 0.4,
+        "tilt": 12,
+        "fullRotation": false,
+        "spinSpeed": 3,
+        "floatAmount": 16,
+        "parallax": 12,
+        "avoidContent": true,
+        "contentFade": 0.75,
+        "edgeBias": 0.4,
+        "spacing": 50,
+        "respectReducedMotion": true,
+        "quality": "balanced",
+        "pauseWhenHidden": true,
+        "selectionMode": "manual",
+        "lockSelection": false,
+        "selectedPacks": [
+          "Nintendo Hardware",
+          "Super Mario",
+          "The Legend of Zelda",
+          "Pokemon"
+        ],
+        "mainPack": "Nintendo Hardware",
+        "mainWeight": 3,
+        "seed": 6401
+      }
+    },
+    {
+      "id": "sega-arcade",
+      "name": "Sega Arcade",
+      "description": "Classic Sega colours in an unhurried diagonal flow.",
+      "config": {
+        "enabled": true,
+        "density": 25,
+        "sizeMin": 42,
+        "sizeMax": 126,
+        "opacity": 0.17,
+        "colourMode": "classic",
+        "accentColor": "#a9a4ff",
+        "backgroundColor": "#081326",
+        "palette": [
+          "#b9b2ff",
+          "#55d6b0",
+          "#8fc5ff"
+        ],
+        "glowEnabled": true,
+        "glow": 8,
+        "depth": 0.6,
+        "farBlur": 1.5,
+        "vignette": 0.35,
+        "gradientEnabled": true,
+        "gradientMotion": false,
+        "pattern": "diagonal",
+        "speed": 0.55,
+        "tilt": 14,
+        "fullRotation": false,
+        "spinSpeed": 3,
+        "floatAmount": 16,
+        "parallax": 12,
+        "avoidContent": true,
+        "contentFade": 0.75,
+        "edgeBias": 0.4,
+        "spacing": 50,
+        "respectReducedMotion": true,
+        "quality": "balanced",
+        "pauseWhenHidden": true,
+        "selectionMode": "manual",
+        "lockSelection": false,
+        "selectedPacks": [
+          "Sega Hardware",
+          "Sonic",
+          "Arcade Nights",
+          "Vector Arcade"
+        ],
+        "mainPack": "Sega Hardware",
+        "mainWeight": 3,
+        "seed": 6401
+      }
+    },
+    {
+      "id": "playstation",
+      "name": "PlayStation",
+      "description": "Cool hardware shapes with PlayStation era game icons.",
+      "config": {
+        "enabled": true,
+        "density": 22,
+        "sizeMin": 42,
+        "sizeMax": 126,
+        "opacity": 0.13,
+        "colourMode": "theme",
+        "accentColor": "#8da7ff",
+        "backgroundColor": "#10121c",
+        "palette": [
+          "#b9b2ff",
+          "#55d6b0",
+          "#8fc5ff"
+        ],
+        "glowEnabled": true,
+        "glow": 8,
+        "depth": 0.6,
+        "farBlur": 1.5,
+        "vignette": 0.35,
+        "gradientEnabled": true,
+        "gradientMotion": false,
+        "pattern": "drift",
+        "speed": 0.35,
+        "tilt": 8,
+        "fullRotation": false,
+        "spinSpeed": 3,
+        "floatAmount": 16,
+        "parallax": 12,
+        "avoidContent": true,
+        "contentFade": 0.75,
+        "edgeBias": 0.4,
+        "spacing": 50,
+        "respectReducedMotion": true,
+        "quality": "balanced",
+        "pauseWhenHidden": true,
+        "selectionMode": "manual",
+        "lockSelection": false,
+        "selectedPacks": [
+          "PlayStation Hardware",
+          "Crash Bandicoot",
+          "Spyro",
+          "Tomb Raider"
+        ],
+        "mainPack": "PlayStation Hardware",
+        "mainWeight": 3,
+        "seed": 6401
+      }
+    },
+    {
+      "id": "classic-colours",
+      "name": "Classic Colours",
+      "description": "Per-franchise colours across the major console families.",
+      "config": {
+        "enabled": true,
+        "density": 27,
+        "sizeMin": 42,
+        "sizeMax": 126,
+        "opacity": 0.21,
+        "colourMode": "classic",
+        "accentColor": "#a9a4ff",
+        "backgroundColor": "#111625",
+        "palette": [
+          "#b9b2ff",
+          "#55d6b0",
+          "#8fc5ff"
+        ],
+        "glowEnabled": true,
+        "glow": 4,
+        "depth": 0.6,
+        "farBlur": 1.5,
+        "vignette": 0.35,
+        "gradientEnabled": true,
+        "gradientMotion": false,
+        "pattern": "drift",
+        "speed": 0.45,
+        "tilt": 12,
+        "fullRotation": false,
+        "spinSpeed": 3,
+        "floatAmount": 16,
+        "parallax": 12,
+        "avoidContent": true,
+        "contentFade": 0.75,
+        "edgeBias": 0.4,
+        "spacing": 50,
+        "respectReducedMotion": true,
+        "quality": "balanced",
+        "pauseWhenHidden": true,
+        "selectionMode": "manual",
+        "lockSelection": false,
+        "selectedPacks": [
+          "Nintendo Hardware",
+          "Sega Hardware",
+          "PlayStation Hardware",
+          "Xbox Hardware"
+        ],
+        "mainPack": "Nintendo Hardware",
+        "mainWeight": 1,
+        "seed": 6401
+      }
+    },
+    {
+      "id": "neon-arcade",
+      "name": "Neon Arcade",
+      "description": "Cyan, pink and violet outlines rising through a soft glow.",
+      "config": {
+        "enabled": true,
+        "density": 28,
+        "sizeMin": 42,
+        "sizeMax": 126,
+        "opacity": 0.2,
+        "colourMode": "custom",
+        "accentColor": "#a9a4ff",
+        "backgroundColor": "#090a1d",
+        "palette": [
+          "#48e5ff",
+          "#ff66cd",
+          "#aa86ff"
+        ],
+        "glowEnabled": true,
+        "glow": 24,
+        "depth": 0.6,
+        "farBlur": 1.5,
+        "vignette": 0.45,
+        "gradientEnabled": true,
+        "gradientMotion": true,
+        "pattern": "rise",
+        "speed": 0.45,
+        "tilt": 12,
+        "fullRotation": false,
+        "spinSpeed": 3,
+        "floatAmount": 16,
+        "parallax": 12,
+        "avoidContent": true,
+        "contentFade": 0.75,
+        "edgeBias": 0.4,
+        "spacing": 50,
+        "respectReducedMotion": true,
+        "quality": "balanced",
+        "pauseWhenHidden": true,
+        "selectionMode": "manual",
+        "lockSelection": false,
+        "selectedPacks": [
+          "Arcade Nights",
+          "Vector Arcade",
+          "Rhythm Games",
+          "Controllers"
+        ],
+        "mainPack": "Vector Arcade",
+        "mainWeight": 3,
+        "seed": 6401
+      }
+    },
+    {
+      "id": "minimal-calm",
+      "name": "Minimal Calm",
+      "description": "A small, low-contrast set with generous spacing.",
+      "config": {
+        "enabled": true,
+        "density": 12,
+        "sizeMin": 30,
+        "sizeMax": 92,
+        "opacity": 0.07,
+        "colourMode": "theme",
+        "accentColor": "#a9a4ff",
+        "backgroundColor": "#0c0f18",
+        "palette": [
+          "#b9b2ff",
+          "#55d6b0",
+          "#8fc5ff"
+        ],
+        "glowEnabled": false,
+        "glow": 8,
+        "depth": 0.3,
+        "farBlur": 0.7,
+        "vignette": 0.25,
+        "gradientEnabled": true,
+        "gradientMotion": false,
+        "pattern": "drift",
+        "speed": 0.2,
+        "tilt": 5,
+        "fullRotation": false,
+        "spinSpeed": 3,
+        "floatAmount": 6,
+        "parallax": 5,
+        "avoidContent": true,
+        "contentFade": 0.75,
+        "edgeBias": 0.4,
+        "spacing": 70,
+        "respectReducedMotion": true,
+        "quality": "balanced",
+        "pauseWhenHidden": true,
+        "selectionMode": "manual",
+        "lockSelection": false,
+        "selectedPacks": [
+          "Minimal Gaming",
+          "Controllers"
+        ],
+        "mainPack": "Minimal Gaming",
+        "mainWeight": 5,
+        "seed": 6401
+      }
+    },
+    {
+      "id": "static-wallpaper",
+      "name": "Static Wallpaper",
+      "description": "A reproducible stationary layout without motion.",
+      "config": {
+        "enabled": true,
+        "density": 24,
+        "sizeMin": 42,
+        "sizeMax": 126,
+        "opacity": 0.12,
+        "colourMode": "theme",
+        "accentColor": "#a9a4ff",
+        "backgroundColor": "#0c0f18",
+        "palette": [
+          "#b9b2ff",
+          "#55d6b0",
+          "#8fc5ff"
+        ],
+        "glowEnabled": false,
+        "glow": 8,
+        "depth": 0.6,
+        "farBlur": 1.5,
+        "vignette": 0.35,
+        "gradientEnabled": true,
+        "gradientMotion": false,
+        "pattern": "static",
+        "speed": 0,
+        "tilt": 8,
+        "fullRotation": false,
+        "spinSpeed": 3,
+        "floatAmount": 0,
+        "parallax": 0,
+        "avoidContent": true,
+        "contentFade": 0.75,
+        "edgeBias": 0.4,
+        "spacing": 65,
+        "respectReducedMotion": true,
+        "quality": "balanced",
+        "pauseWhenHidden": true,
+        "selectionMode": "manual",
+        "lockSelection": false,
+        "selectedPacks": [
+          "Nintendo Hardware",
+          "Sega Hardware",
+          "PlayStation Hardware",
+          "Xbox Hardware",
+          "Minimal Gaming"
+        ],
+        "mainPack": "Nintendo Hardware",
+        "mainWeight": 2,
+        "seed": 6401
+      }
+    }
+  ],
+  "systemMap": {
+    "NES": [
+      "Nintendo Hardware"
+    ],
+    "SNES": [
+      "Nintendo Hardware"
+    ],
+    "Nintendo 64": [
+      "Nintendo Hardware"
+    ],
+    "GameCube": [
+      "Nintendo Hardware"
+    ],
+    "Wii": [
+      "Nintendo Hardware"
+    ],
+    "Wii U": [
+      "Nintendo Hardware"
+    ],
+    "Switch": [
+      "Nintendo Hardware"
+    ],
+    "Game Boy": [
+      "Nintendo Hardware"
+    ],
+    "Game Boy Advance": [
+      "Nintendo Hardware"
+    ],
+    "Nintendo DS": [
+      "Nintendo Hardware"
+    ],
+    "Nintendo 3DS": [
+      "Nintendo Hardware"
+    ],
+    "Master System": [
+      "Sega Hardware"
+    ],
+    "Mega Drive": [
+      "Sega Hardware"
+    ],
+    "Genesis": [
+      "Sega Hardware"
+    ],
+    "Saturn": [
+      "Sega Hardware"
+    ],
+    "Dreamcast": [
+      "Sega Hardware"
+    ],
+    "Game Gear": [
+      "Sega Hardware"
+    ],
+    "PlayStation": [
+      "PlayStation Hardware"
+    ],
+    "PlayStation 2": [
+      "PlayStation Hardware"
+    ],
+    "PlayStation 3": [
+      "PlayStation Hardware"
+    ],
+    "PlayStation 4": [
+      "PlayStation Hardware"
+    ],
+    "PlayStation 5": [
+      "PlayStation Hardware"
+    ],
+    "PSP": [
+      "PlayStation Hardware"
+    ],
+    "PS Vita": [
+      "PlayStation Hardware"
+    ],
+    "Xbox": [
+      "Xbox Hardware"
+    ],
+    "Xbox 360": [
+      "Xbox Hardware"
+    ],
+    "Xbox One": [
+      "Xbox Hardware"
+    ],
+    "Xbox Series X": [
+      "Xbox Hardware"
+    ],
+    "Atari 2600": [
+      "Atari"
+    ],
+    "Atari Lynx": [
+      "Atari"
+    ],
+    "Atari Jaguar": [
+      "Atari"
+    ],
+    "Neo Geo": [
+      "Neo Geo and SNK"
+    ],
+    "Neo Geo Pocket": [
+      "Neo Geo and SNK"
+    ],
+    "MVS": [
+      "Neo Geo and SNK"
+    ],
+    "PC Engine": [
+      "Other Classic Hardware"
+    ],
+    "TurboGrafx-16": [
+      "Other Classic Hardware"
+    ],
+    "TurboExpress": [
+      "Other Classic Hardware"
+    ],
+    "3DO": [
+      "Other Classic Hardware"
+    ],
+    "Vectrex": [
+      "Other Classic Hardware"
+    ],
+    "Intellivision": [
+      "Other Classic Hardware"
+    ],
+    "ColecoVision": [
+      "Other Classic Hardware"
+    ],
+    "WonderSwan": [
+      "Other Classic Hardware"
+    ],
+    "Nokia N-Gage": [
+      "Other Classic Hardware"
+    ],
+    "ZX Spectrum": [
+      "Retro Computers"
+    ],
+    "Commodore 64": [
+      "Retro Computers"
+    ],
+    "Amiga": [
+      "Retro Computers"
+    ],
+    "Amstrad CPC": [
+      "Retro Computers"
+    ],
+    "Atari ST": [
+      "Retro Computers"
+    ],
+    "PC": [
+      "Retro Computers"
+    ],
+    "DOS": [
+      "Retro Computers"
+    ],
+    "Arcade": [
+      "Arcade Nights",
+      "Vector Arcade"
+    ]
+  },
+  "gameMap": {
+    "Super Mario": [
+      "Super Mario"
+    ],
+    "Mario Kart": [
+      "Mario Kart"
+    ],
+    "The Legend of Zelda": [
+      "The Legend of Zelda"
+    ],
+    "Pokemon": [
+      "Pokemon"
+    ],
+    "Metroid": [
+      "Metroid"
+    ],
+    "Kirby": [
+      "Kirby"
+    ],
+    "Donkey Kong": [
+      "Donkey Kong"
+    ],
+    "Star Fox": [
+      "Star Fox"
+    ],
+    "Animal Crossing": [
+      "Animal Crossing"
+    ],
+    "Splatoon": [
+      "Splatoon"
+    ],
+    "Sonic": [
+      "Sonic"
+    ],
+    "Pac-Man": [
+      "Pac-Man"
+    ],
+    "Tetris": [
+      "Tetris"
+    ],
+    "Crash Bandicoot": [
+      "Crash Bandicoot"
+    ],
+    "Spyro": [
+      "Spyro"
+    ],
+    "Mega Man": [
+      "Mega Man"
+    ],
+    "Castlevania": [
+      "Castlevania"
+    ],
+    "Final Fantasy": [
+      "Final Fantasy"
+    ],
+    "Dragon Quest": [
+      "Dragon Quest"
+    ],
+    "Street Fighter": [
+      "Street Fighter"
+    ],
+    "Mortal Kombat": [
+      "Mortal Kombat"
+    ],
+    "Metal Slug": [
+      "Metal Slug"
+    ],
+    "Resident Evil": [
+      "Resident Evil"
+    ],
+    "Tomb Raider": [
+      "Tomb Raider"
+    ],
+    "Halo": [
+      "Halo"
+    ],
+    "Doom": [
+      "Doom"
+    ],
+    "Portal": [
+      "Portal"
+    ],
+    "Minecraft": [
+      "Minecraft"
+    ],
+    "Hot Wheels": [
+      "Hot Wheels"
+    ]
+  }
+}

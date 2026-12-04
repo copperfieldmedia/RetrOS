@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>missile</title>
+  <desc>Metroid · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 85.57954545,-148.32954545 L 102,-186 L 118.42045455,-148.32954545 L 118.42045455,-65.26136364 L 85.57954545,-65.26136364 L 85.57954545,-148.32954545"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 85.57954545,-148.32954545 L 118.42045455,-148.32954545 M 85.57954545,-83.61363636 L 118.42045455,-83.61363636 M 85.57954545,-65.26136364 L 68.19318182,-43.04545455 L 68.19318182,-91.34090909 L 85.57954545,-107.76136364 M 118.42045455,-65.26136364 L 135.80681818,-43.04545455 L 135.80681818,-91.34090909 L 118.42045455,-107.76136364 M 92.34090909,-65.26136364 L 88.47727273,-43.04545455 L 115.52272727,-43.04545455 L 111.65909091,-65.26136364"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 93.30681818,-33.38636364 L 93.30681818,-20.82954545 M 102,-40.14772727 L 102,-16 M 110.69318182,-33.38636364 L 110.69318182,-20.82954545"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-135.77272727 L 102,-96.17045455"/>
+</svg>

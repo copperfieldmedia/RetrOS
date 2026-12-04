@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Loop-the-Loop</title>
+  <desc>Sonic · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-26.15719272 L 108,-26.15719272 C 173,-26.15719272 186,-80.15719272 177,-123.15719272 C 168,-171.15719272 115,-190.15719272 76,-164.15719272 C 42,-142.15719272 33,-104.15719272 48,-69.15719272 Q 60,-40.15719272 93,-26.15719272 L 187,-26.15719272"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-42.15719272 L 107,-42.15719272 C 153,-42.15719272 170,-78.15719272 161,-118.15719272 C 152,-153.15719272 116,-172.15719272 85,-150.15719272 C 60,-133.15719272 50,-103.15719272 64,-76.15719272 Q 75,-53.15719272 101,-42.15719272 L 187,-42.15719272"/>
+</svg>

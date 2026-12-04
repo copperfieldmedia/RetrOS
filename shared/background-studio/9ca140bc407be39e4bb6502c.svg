@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>brick block</title>
+  <desc>Super Mario · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 19.125,-177.5 L 184.875,-177.5 Q 187,-177.5 187,-175.375 L 187,-26.625 Q 187,-24.5 184.875,-24.5 L 19.125,-24.5 Q 17,-24.5 17,-26.625 L 17,-175.375 Q 17,-177.5 19.125,-177.5"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-139.25 L 187,-139.25 M 17,-101 L 187,-101 M 17,-62.75 L 187,-62.75 M 73.3125,-177.5 L 73.3125,-139.25 M 130.6875,-177.5 L 130.6875,-139.25 M 45.6875,-139.25 L 45.6875,-101 M 102,-139.25 L 102,-101 M 158.3125,-139.25 L 158.3125,-101 M 73.3125,-101 L 73.3125,-62.75 M 130.6875,-101 L 130.6875,-62.75 M 45.6875,-62.75 L 45.6875,-24.5 M 102,-62.75 L 102,-24.5 M 158.3125,-62.75 L 158.3125,-24.5"/>
+</svg>

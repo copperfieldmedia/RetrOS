@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Launch Ramp</title>
+  <desc>Hot Wheels · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-32.13924051 C 75.10126582,-36.44303797 111.6835443,-91.3164557 145.03797468,-162.32911392 L 187,-162.32911392 L 187,-19.2278481 L 17,-19.2278481 L 17,-32.13924051"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-54.73417722 C 70.79746835,-60.11392405 107.37974684,-112.83544304 133.20253165,-182.7721519 L 174.08860759,-182.7721519 L 145.03797468,-162.32911392 M 17,-54.73417722 L 17,-32.13924051 M 133.20253165,-182.7721519 L 145.03797468,-162.32911392 M 63.26582278,-50.43037975 L 55.73417722,-71.94936709 M 99.84810127,-85.93670886 L 88.01265823,-106.37974684 M 124.59493671,-127.89873418 L 111.6835443,-146.18987342 M 152.56962025,-20.30379747 L 152.56962025,-109.60759494 L 184.84810127,-20.30379747"/>
+</svg>

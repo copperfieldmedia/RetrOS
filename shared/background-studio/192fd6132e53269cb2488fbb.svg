@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>warp pipe</title>
+  <desc>Super Mario · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 21.47368421,-183.20394737 L 182.52631579,-183.20394737 Q 187,-183.20394737 187,-178.73026316 L 187,-132.875 Q 187,-128.40131579 182.52631579,-128.40131579 L 21.47368421,-128.40131579 Q 17,-128.40131579 17,-132.875 L 17,-178.73026316 Q 17,-183.20394737 21.47368421,-183.20394737"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 36.01315789,-128.40131579 L 36.01315789,-18.79605263 L 167.98684211,-18.79605263 L 167.98684211,-128.40131579 M 50.55263158,-114.98026316 L 50.55263158,-33.33552632 M 153.44736842,-114.98026316 L 153.44736842,-33.33552632"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 31.53947368,-167.54605263 L 172.46052632,-167.54605263"/>
+</svg>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>scanline rectangle</title>
+  <desc>CRT and Cassettes · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 35.08510638,-162.94148936 L 168.91489362,-162.94148936 Q 178.86170213,-162.94148936 178.86170213,-152.99468085 L 178.86170213,-49.00531915 Q 178.86170213,-39.05851064 168.91489362,-39.05851064 L 35.08510638,-39.05851064 Q 25.13829787,-39.05851064 25.13829787,-49.00531915 L 25.13829787,-152.99468085 Q 25.13829787,-162.94148936 35.08510638,-162.94148936"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 37.79787234,-148.47340426 L 166.20212766,-148.47340426"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 37.79787234,-134.00531915 L 166.20212766,-134.00531915"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 37.79787234,-119.53723404 L 166.20212766,-119.53723404"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 37.79787234,-105.06914894 L 166.20212766,-105.06914894"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 37.79787234,-90.60106383 L 166.20212766,-90.60106383"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 37.79787234,-76.13297872 L 166.20212766,-76.13297872"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 37.79787234,-61.66489362 L 166.20212766,-61.66489362"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 25.13829787,-146.66489362 L 17,-146.66489362"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 25.13829787,-55.33510638 L 17,-55.33510638"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 178.86170213,-146.66489362 L 187,-146.66489362"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 178.86170213,-55.33510638 L 187,-55.33510638"/>
+</svg>

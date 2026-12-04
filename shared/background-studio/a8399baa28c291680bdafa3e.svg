@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Grid horizon</title>
+  <desc>Vector Arcade · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-140.5 L 187,-140.5 M 17,-119.5 L 187,-119.5 M 17,-92.5 L 187,-92.5 M 17,-59.5 L 187,-59.5 M 17,-16.5 L 187,-16.5 M 102,-140.5 L 17,-16.5 M 102,-140.5 L 51,-16.5 M 102,-140.5 L 85,-16.5 M 102,-140.5 L 119,-16.5 M 102,-140.5 L 153,-16.5 M 102,-140.5 L 187,-16.5 M 84,-167.5 A 18,18 0 1,0 120,-167.5 A 18,18 0 1,0 84,-167.5"/>
+</svg>

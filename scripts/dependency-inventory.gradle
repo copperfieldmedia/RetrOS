@@ -1,0 +1,20 @@
+import groovy.json.JsonOutput
+allprojects {
+    afterEvaluate { project ->
+        if (project.name == 'app') {
+            [writeRuntimeInventory: ['releaseRuntimeClasspath', 'runtime-dependencies.json'],
+             writeDebugRuntimeInventory: ['debugRuntimeClasspath', 'runtime-debug-dependencies.json']].each { taskName, spec ->
+                tasks.register(taskName) {
+                    doLast {
+                        def entries = configurations.getByName(spec[0]).resolvedConfiguration.resolvedArtifacts.collect {
+                            [group: it.moduleVersion.id.group, name: it.moduleVersion.id.name, version: it.moduleVersion.id.version, artifact: it.file.name]
+                        }.unique().sort { a,b -> "${a.group}:${a.name}" <=> "${b.group}:${b.name}" }
+                        def output = rootProject.file('artifacts/' + spec[1])
+                        output.parentFile.mkdirs()
+                        output.text = JsonOutput.prettyPrint(JsonOutput.toJson(entries))
+                    }
+                }
+            }
+        }
+    }
+}

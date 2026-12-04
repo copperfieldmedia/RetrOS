@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Door Silhouette</title>
+  <desc>Resident Evil · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 45.33333333,-186 L 158.66666667,-186 Q 160.62068966,-186 160.62068966,-184.04597701 L 160.62068966,-17.95402299 Q 160.62068966,-16 158.66666667,-16 L 45.33333333,-16 Q 43.37931034,-16 43.37931034,-17.95402299 L 43.37931034,-184.04597701 Q 43.37931034,-186 45.33333333,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 58.03448276,-16 L 58.03448276,-171.34482759 L 145.96551724,-171.34482759 L 145.96551724,-16 M 68.7816092,-158.64367816 L 135.2183908,-158.64367816 L 135.2183908,-100.02298851 L 68.7816092,-100.02298851 L 68.7816092,-158.64367816 M 68.7816092,-82.43678161 L 135.2183908,-82.43678161 L 135.2183908,-28.70114943 L 68.7816092,-28.70114943 L 68.7816092,-82.43678161"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 123.49425287,-91.22988506 A 4.88505747,4.88505747 0 1,0 133.26436782,-91.22988506 A 4.88505747,4.88505747 0 1,0 123.49425287,-91.22988506"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 32.63218391,-16 L 171.36781609,-16"/>
+</svg>

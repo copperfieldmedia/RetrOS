@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>arm cannon</title>
+  <desc>Metroid · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 127.79885195,-142.554652 A 29.60057403,42.12389381 0 1,0 187,-142.554652 A 29.60057403,42.12389381 0 1,0 127.79885195,-142.554652"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 141.46065535,-142.554652 A 15.93877063,26.18512318 0 1,0 173.3381966,-142.554652 A 15.93877063,26.18512318 0 1,0 141.46065535,-142.554652"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 149.43004066,-183.54006219 L 70.87467113,-169.87825879 L 21.91987563,-91.32288926 Q 9.39655585,-66.2762497 28.75077733,-36.67567568 L 45.82803157,-17.3214542 L 81.12102368,-34.39870844 L 155.12245874,-100.43075819"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 70.87467113,-169.87825879 Q 102.75221239,-161.90887348 109.58311409,-127.75436498 L 49.24348242,-43.50657737 M 21.91987563,-91.32288926 L 51.52044965,-106.12317627 L 77.70557283,-92.46137288 M 42.41258072,-119.78497967 L 72.01315475,-133.44678307 L 98.19827792,-119.78497967 M 67.45922028,-32.12174121 L 49.24348242,-43.50657737 L 28.75077733,-36.67567568"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 107.30614685,-126.61588137 L 139.18368811,-114.09256159 M 118.69098302,-153.93948816 L 133.49127003,-157.35493901"/>
+</svg>

@@ -1,0 +1,193 @@
+3do|3DO Interactive Multiplayer
+adam|Coleco Adam
+ags|Adventure Game Studio
+amiga|Commodore Amiga
+amiga1200|Commodore Amiga 1200
+amiga600|Commodore Amiga 600
+amigacd32|Commodore Amiga CD32
+amstradcpc|Amstrad CPC
+android|Android games
+apple2|Apple II
+apple2gs|Apple IIGS
+arcade|Arcade
+arcadia|Emerson Arcadia 2001
+archimedes|Acorn Archimedes
+arduboy|Arduboy
+astrocde|Bally Astrocade
+atari2600|Atari 2600
+atari5200|Atari 5200
+atari7800|Atari 7800
+atari800|Atari 800
+atarijaguar|Atari Jaguar
+atarijaguarcd|Atari Jaguar CD
+atarilynx|Atari Lynx
+atarist|Atari ST
+atarixe|Atari XE
+atomiswave|Sammy Atomiswave
+bbcmicro|Acorn BBC Micro
+BIOS|BIOS
+C64|Commodore 64
+cdimono1|Philips CD-i
+cdtv|Commodore CDTV
+channelf|Fairchild Channel F
+coco|Tandy Color Computer
+colecovision|ColecoVision
+consolearcade|Console arcade ports
+cps|Capcom Play System
+cps1|Capcom Play System I
+cps2|Capcom Play System II
+cps3|Capcom Play System III
+crvision|VTech CreatiVision
+daphne|Daphne laserdisc arcade
+desktop|Desktop shortcuts
+doom|Doom
+dos|DOS games
+dragon32|Dragon 32
+dreamcast|SEGA Dreamcast
+easyrpg|EasyRPG
+electron|Acorn Electron
+emulators|External emulators
+epic|Epic Games library
+famicom|Nintendo Famicom
+fba|FinalBurn Alpha
+fbneo|FinalBurn Neo
+fds|Nintendo Famicom Disk System
+flash|Flash games
+fm7|Fujitsu FM-7
+fmtowns|Fujitsu FM Towns
+fpinball|Future Pinball
+gamate|Bit Corporation Gamate
+gameandwatch|Nintendo Game and Watch
+gamecom|Tiger Game.com
+gamegear|SEGA Game Gear
+gb|Nintendo Game Boy
+gba|Nintendo Game Boy Advance
+gbc|Nintendo Game Boy Color
+gc|Nintendo GameCube
+genesis|SEGA Genesis
+gmaster|Hartung Game Master
+gx4000|Amstrad GX4000
+intellivision|Mattel Intellivision
+j2me|Java mobile games
+kodi|Kodi
+laserdisc|Laserdisc arcade
+lcdgames|Handheld LCD games
+lowresnx|LowRes NX
+macintosh|Apple Macintosh
+mame|MAME arcade
+mame-advmame|AdvanceMAME arcade
+mastersystem|SEGA Master System
+megacd|SEGA Mega-CD
+megacdjp|SEGA Mega-CD (Japan)
+megadrive|SEGA Mega Drive - Genesis
+megadrivejp|SEGA Mega Drive (Japan)
+megaduck|Mega Duck
+mess|MESS systems
+model2|SEGA Model 2
+model3|SEGA Model 3
+msx|MSX
+msx1|MSX 1
+msx2|MSX 2
+msxturbor|MSX Turbo R
+mugen|MUGEN
+multivision|Tsukuda Othello Multivision
+n3ds|Nintendo 3DS
+N64|Nintendo 64
+n64dd|Nintendo 64DD
+naomi|SEGA NAOMI
+naomi2|SEGA NAOMI 2
+naomigd|SEGA NAOMI GD-ROM
+nds|Nintendo DS
+neogeo|SNK Neo Geo
+neogeocd|SNK Neo Geo CD
+neogeocdjp|SNK Neo Geo CD (Japan)
+nes|Nintendo Entertainment System
+ngage|Nokia N-Gage
+ngp|SNK Neo Geo Pocket
+ngpc|SNK Neo Geo Pocket Color
+odyssey2|Magnavox Odyssey 2
+openbor|OpenBOR
+oric|Oric
+palm|Palm OS
+pc|PC games
+pc88|NEC PC-8801
+pc98|NEC PC-9801
+pcarcade|PC arcade
+pcengine|NEC PC Engine - TurboGrafx-16
+pcenginecd|NEC PC Engine CD
+pcfx|NEC PC-FX
+pico8|PICO-8
+plus4|Commodore Plus 4
+pokemini|Nintendo Pokémon Mini
+ports|Game engine ports
+ps2|Sony PlayStation 2
+ps3|Sony PlayStation 3
+psp|Sony PlayStation Portable
+psvita|Sony PlayStation Vita
+psx|Sony PlayStation
+pv1000|Casio PV-1000
+quake|Quake
+rpcs3-v0.0.33-16904-9385f067_win64|RPCS3 legacy files
+samcoupe|SAM Coupé
+satellaview|Nintendo Satellaview
+saturn|SEGA Saturn
+saturnjp|SEGA Saturn (Japan)
+scummvm|ScummVM
+scv|Epoch Super Cassette Vision
+sega32x|SEGA 32X
+sega32xjp|SEGA 32X (Japan)
+sega32xna|SEGA 32X (North America)
+segacd|SEGA Mega-CD - Sega CD
+sfc|Nintendo Super Famicom
+sg-1000|SEGA SG-1000
+sgb|Nintendo Super Game Boy
+snes|Super Nintendo
+snesna|Super Nintendo (North America)
+solarus|Solarus
+spectravideo|Spectravideo
+steam|Steam library
+stv|SEGA ST-V
+sufami|Bandai Sufami Turbo
+supergrafx|NEC SuperGrafx
+supervision|Watara Supervision
+supracan|Funtech Super Acan
+switch|Nintendo Switch
+symbian|Symbian
+tg-cd|NEC TurboGrafx-CD
+tg16|NEC TurboGrafx-16
+ti99|Texas Instruments TI-99
+tic80|TIC-80
+to8|Thomson TO8
+triforce|Triforce arcade
+trs-80|Tandy TRS-80
+type-x|Taito Type X
+uzebox|Uzebox
+vectrex|GCE Vectrex
+vic20|Commodore VIC-20
+videopac|Philips Videopac
+virtualboy|Nintendo Virtual Boy
+vpinball|Visual Pinball
+vsmile|VTech V.Smile
+wasm4|WASM-4
+wii|Nintendo Wii
+wiiu|Nintendo Wii U
+windows|Windows games
+windows3x|Windows 3.x games
+windows9x|Windows 9x games
+wonderswan|Bandai WonderSwan
+wonderswancolor|Bandai WonderSwan Color
+x1|Sharp X1
+x68000|Sharp X68000
+xbox|Microsoft Xbox
+xbox360|Microsoft Xbox 360
+zmachine|Z-machine adventures
+zx81|Sinclair ZX81
+zxnext|ZX Spectrum Next
+zxspectrum|Sinclair ZX Spectrum
+unsorted|Unsorted games
+gamecube|Nintendo GameCube
+lynx|Atari Lynx
+jaguar|Atari Jaguar
+32x|SEGA 32X
+spectrum|Sinclair ZX Spectrum
+pcecd|NEC PC Engine CD

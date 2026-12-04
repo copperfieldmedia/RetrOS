@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>shoulder trigger</title>
+  <desc>Controllers · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 35.40387097,-169.5483871 Q 100.11354839,-202.4516129 167.01677419,-169.5483871 Q 190.04903226,-158.58064516 185.66193548,-135.5483871 L 167.01677419,-45.61290323 Q 161.53290323,-21.48387097 139.59741935,-16 L 111.08129032,-35.74193548 L 136.30709677,-114.70967742 Q 139.59741935,-125.67741935 123.14580645,-126.77419355 L 35.40387097,-126.77419355 Q 15.66193548,-126.77419355 17.85548387,-144.32258065 Q 18.95225806,-160.77419355 35.40387097,-169.5483871"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 34.30709677,-153.09677419 Q 102.30709677,-183.80645161 170.30709677,-152"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 35.40387097,-126.77419355 L 123.14580645,-126.77419355"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 119.85548387,-56.58064516 L 161.53290323,-40.12903226"/>
+</svg>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>antenna</title>
+  <desc>CRT and Cassettes · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 54.22222222,-16 Q 56.44444444,-48.22222222 102,-48.22222222 Q 147.55555556,-48.22222222 149.77777778,-16 L 54.22222222,-16"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-48.22222222 L 102,-104.88888889"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-81.55555556 L 34.22222222,-176"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-81.55555556 L 169.77777778,-176"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 25.33333333,-179.33333333 A 6.66666667,6.66666667 0 1,0 38.66666667,-179.33333333 A 6.66666667,6.66666667 0 1,0 25.33333333,-179.33333333"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 165.33333333,-179.33333333 A 6.66666667,6.66666667 0 1,0 178.66666667,-179.33333333 A 6.66666667,6.66666667 0 1,0 165.33333333,-179.33333333"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 75.33333333,-109.33333333 Q 102,-134.88888889 128.66666667,-109.33333333 M 55.33333333,-129.33333333 Q 102,-172.66666667 148.66666667,-129.33333333"/>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>bomb</title>
+  <desc>The Legend of Zelda · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 41.28571429,-76.71428571 A 60.71428571,60.71428571 0 1,0 162.71428571,-76.71428571 A 60.71428571,60.71428571 0 1,0 41.28571429,-76.71428571"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 84.79761905,-136.41666667 L 85.80952381,-156.6547619 L 119.20238095,-156.6547619 L 120.21428571,-136.41666667 L 84.79761905,-136.41666667"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 103.01190476,-156.6547619 C 100.98809524,-174.86904762 121.22619048,-175.88095238 133.36904762,-166.77380952 C 142.47619048,-160.70238095 150.57142857,-167.78571429 150.57142857,-177.9047619 M 145.51190476,-186 L 157.6547619,-170.82142857 M 140.45238095,-177.9047619 L 160.69047619,-177.9047619"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 62.53571429,-99.98809524 Q 55.45238095,-83.79761905 58.48809524,-69.63095238"/>
+</svg>

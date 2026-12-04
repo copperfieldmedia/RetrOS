@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>steering wheel</title>
+  <desc>Controllers · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-101 A 85,85 0 1,0 187,-101 A 85,85 0 1,0 17,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 38.5060241,-101 A 63.4939759,63.4939759 0 1,0 165.4939759,-101 A 63.4939759,63.4939759 0 1,0 38.5060241,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 78.44578313,-101 A 23.55421687,23.55421687 0 1,0 125.55421687,-101 A 23.55421687,23.55421687 0 1,0 78.44578313,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 40.55421687,-117.38554217 L 79.46987952,-110.21686747 M 163.44578313,-117.38554217 L 124.53012048,-110.21686747 M 39.53012048,-93.8313253 L 78.44578313,-94.85542169 M 164.46987952,-93.8313253 L 125.55421687,-94.85542169 M 88.68674699,-79.4939759 L 87.6626506,-38.53012048 M 115.31325301,-79.4939759 L 116.3373494,-38.53012048"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 93.80722892,-101 A 8.19277108,8.19277108 0 1,0 110.19277108,-101 A 8.19277108,8.19277108 0 1,0 93.80722892,-101"/>
+</svg>

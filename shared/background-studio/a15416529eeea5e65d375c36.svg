@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Amiga bouncing ball</title>
+  <desc>Retro Computers · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 26,-110 A 76,76 0 1,0 178,-110 A 76,76 0 1,0 26,-110"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 C 53,-165 53,-55 102,-34 M 102,-186 C 151,-165 151,-55 102,-34 M 66,-177 C 30,-145 30,-75 66,-43 M 138,-177 C 174,-145 174,-75 138,-43"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 33,-141 Q 102,-164 171,-141 M 26,-110 L 178,-110 M 33,-79 Q 102,-56 171,-79"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 54,-21 A 60,5 0 1,0 174,-21 A 60,5 0 1,0 54,-21"/>
+</svg>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Little Medal</title>
+  <desc>Dragon Quest · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-101 A 85,85 0 1,0 187,-101 A 85,85 0 1,0 17,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 34,-101 A 68,68 0 1,0 170,-101 A 68,68 0 1,0 34,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-141.375 C 90.3125,-120.125 65.875,-118 61.625,-94.625 C 57.375,-72.3125 76.5,-60.625 102,-60.625 C 127.5,-60.625 146.625,-72.3125 142.375,-94.625 C 138.125,-118 113.6875,-120.125 102,-141.375"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 85,-94.625 A 3.1875,3.1875 0 1,0 91.375,-94.625 A 3.1875,3.1875 0 1,0 85,-94.625"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 112.625,-94.625 A 3.1875,3.1875 0 1,0 119,-94.625 A 3.1875,3.1875 0 1,0 112.625,-94.625"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 88.1875,-76.5625 Q 102,-67 115.8125,-76.5625"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 92.4375,-161.5625 L 111.5625,-161.5625 M 92.4375,-39.375 L 111.5625,-39.375"/>
+</svg>

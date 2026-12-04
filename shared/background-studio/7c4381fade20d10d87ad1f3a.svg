@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Toy Car Silhouette</title>
+  <desc>Hot Wheels · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 18.98830409,-101.99415205 L 50.80116959,-117.9005848 L 77.64327485,-151.70175439 L 125.3625731,-151.70175439 L 152.20467836,-118.89473684 L 179.04678363,-109.94736842 L 187,-79.12865497 L 17,-79.12865497 L 18.98830409,-101.99415205"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 26.94152047,-76.14619883 A 25.84795322,25.84795322 0 1,0 78.6374269,-76.14619883 A 25.84795322,25.84795322 0 1,0 26.94152047,-76.14619883"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 41.85380117,-76.14619883 A 10.93567251,10.93567251 0 1,0 63.7251462,-76.14619883 A 10.93567251,10.93567251 0 1,0 41.85380117,-76.14619883"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 124.36842105,-76.14619883 A 25.84795322,25.84795322 0 1,0 176.06432749,-76.14619883 A 25.84795322,25.84795322 0 1,0 124.36842105,-76.14619883"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 139.28070175,-76.14619883 A 10.93567251,10.93567251 0 1,0 161.15204678,-76.14619883 A 10.93567251,10.93567251 0 1,0 139.28070175,-76.14619883"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 63.7251462,-118.89473684 L 85.59649123,-140.76608187 L 118.40350877,-140.76608187 L 137.29239766,-118.89473684 L 63.7251462,-118.89473684 M 104.48538012,-139.77192982 L 104.48538012,-118.89473684 M 83.60818713,-103.98245614 L 119.39766082,-103.98245614 M 21.97076023,-96.02923977 L 35.88888889,-96.02923977 M 167.11695906,-98.01754386 L 180.04093567,-98.01754386"/>
+</svg>

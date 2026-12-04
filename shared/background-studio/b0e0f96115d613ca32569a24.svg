@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Twenty-sided die</title>
+  <desc>Dungeon Crawl · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 L 179,-141 L 179,-61 L 102,-16 L 25,-61 L 25,-141 L 102,-186 M 102,-156 L 52,-71 L 152,-71 L 102,-156 M 102,-186 L 102,-156 M 25,-141 L 102,-156 L 179,-141 L 152,-71 L 179,-61 M 152,-71 L 102,-16 L 52,-71 L 25,-61 M 52,-71 L 25,-141 M 79,-107 L 85,-113 L 91,-113 L 97,-107 L 97,-104 L 79,-83 L 97,-83 M 109,-113 L 115,-113 L 121,-107 L 121,-89 L 115,-83 L 109,-83 L 103,-89 L 103,-107 L 109,-113 M 106,-89 L 118,-107"/>
+</svg>

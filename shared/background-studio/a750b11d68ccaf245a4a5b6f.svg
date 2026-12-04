@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>analogue stick</title>
+  <desc>Controllers · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-56.88607595 A 85,32.27848101 0 1,0 187,-56.88607595 A 85,32.27848101 0 1,0 17,-56.88607595"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 51.43037975,-56.88607595 A 50.56962025,18.29113924 0 1,0 152.56962025,-56.88607595 A 50.56962025,18.29113924 0 1,0 51.43037975,-56.88607595"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 85.86075949,-111.75949367 L 85.86075949,-59.03797468 L 118.13924051,-59.03797468 L 118.13924051,-111.75949367"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 47.12658228,-145.11392405 A 54.87341772,32.27848101 0 1,0 156.87341772,-145.11392405 A 54.87341772,32.27848101 0 1,0 47.12658228,-145.11392405"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 61.11392405,-151.56962025 A 40.88607595,19.36708861 0 1,0 142.88607595,-151.56962025 A 40.88607595,19.36708861 0 1,0 61.11392405,-151.56962025"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 47.12658228,-145.11392405 L 47.12658228,-131.12658228"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 156.87341772,-145.11392405 L 156.87341772,-131.12658228"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 47.12658228,-131.12658228 Q 102,-93.46835443 156.87341772,-131.12658228"/>
+</svg>

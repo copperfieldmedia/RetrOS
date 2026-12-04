@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Materia Orb</title>
+  <desc>Final Fantasy · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-101 A 85,85 0 1,0 187,-101 A 85,85 0 1,0 17,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 35.29113924,-101 A 66.70886076,66.70886076 0 1,0 168.70886076,-101 A 66.70886076,66.70886076 0 1,0 35.29113924,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 55.73417722,-82.70886076 C 71.87341772,-126.82278481 142.88607595,-60.11392405 148.26582278,-120.36708861 C 126.74683544,-83.78481013 74.02531646,-145.11392405 55.73417722,-82.70886076 M 61.11392405,-144.03797468 L 69.72151899,-163.40506329 M 52.50632911,-156.94936709 L 78.32911392,-150.49367089"/>
+</svg>

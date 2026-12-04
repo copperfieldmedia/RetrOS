@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Mega Man Helmet</title>
+  <desc>Mega Man · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 34,-91.4375 L 34,-118 C 34,-161.5625 62.6875,-186 102,-186 C 141.3125,-186 170,-161.5625 170,-118 L 170,-91.4375 L 153,-68.0625 L 153,-42.5625 Q 130.6875,-16 102,-16 Q 73.3125,-16 51,-42.5625 L 51,-68.0625 L 34,-91.4375"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 77.5625,-180.6875 L 77.5625,-139.25 L 126.4375,-139.25 L 126.4375,-180.6875 M 34,-109.5 L 59.5,-109.5 L 59.5,-70.1875 L 34,-70.1875 M 170,-109.5 L 144.5,-109.5 L 144.5,-70.1875 L 170,-70.1875 M 59.5,-112.6875 Q 102,-129.6875 144.5,-112.6875 L 144.5,-60.625 Q 102,-34.0625 59.5,-60.625 L 59.5,-112.6875"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 76.5,-102.0625 L 76.5,-84 M 127.5,-102.0625 L 127.5,-84 M 88.1875,-55.3125 L 115.8125,-55.3125"/>
+</svg>

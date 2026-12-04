@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>original Game Boy</title>
+  <desc>Nintendo Hardware · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 48,-186 L 156,-186 L 156,-45 Q 156,-18 129,-16 L 48,-16 L 48,-186 M 67,-172 L 137,-172 Q 143,-172 143,-166 L 143,-109 Q 143,-103 137,-103 L 67,-103 Q 61,-103 61,-109 L 61,-166 Q 61,-172 67,-172 M 72,-161 L 132,-161 Q 133,-161 133,-160 L 133,-118 Q 133,-117 132,-117 L 72,-117 Q 71,-117 71,-118 L 71,-160 Q 71,-161 72,-161 M 72,-90 L 82,-90 L 82,-80 L 92,-80 L 92,-70 L 82,-70 L 82,-60 L 72,-60 L 72,-70 L 62,-70 L 62,-80 L 72,-80 L 72,-90 M 128,-80 A 7,7 0 1,0 142,-80 A 7,7 0 1,0 128,-80 M 112,-69 A 7,7 0 1,0 126,-69 A 7,7 0 1,0 112,-69 M 88,-46 L 100,-54 M 110,-46 L 122,-54 M 119,-34 L 129,-44 M 125,-34 L 135,-44 M 131,-34 L 141,-44 M 137,-34 L 147,-44"/>
+</svg>

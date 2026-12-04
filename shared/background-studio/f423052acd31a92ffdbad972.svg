@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Tyre</title>
+  <desc>Racing · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 31,-101 A 71,85 0 1,0 173,-101 A 71,85 0 1,0 31,-101 M 59,-101 A 43,62 0 1,0 145,-101 A 43,62 0 1,0 59,-101 M 78,-101 A 24,41 0 1,0 126,-101 A 24,41 0 1,0 78,-101 M 46,-154 L 57,-138 M 34,-117 L 50,-110 M 35,-76 L 50,-82 M 51,-39 L 62,-56 M 158,-154 L 147,-138 M 170,-117 L 154,-110 M 169,-76 L 154,-82 M 153,-39 L 142,-56"/>
+</svg>

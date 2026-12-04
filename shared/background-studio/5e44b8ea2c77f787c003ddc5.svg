@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>minecart</title>
+  <desc>Donkey Kong · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 30.66071429,-137.42857143 L 172.32738095,-137.42857143 L 155.125,-66.5952381 L 47.86309524,-66.5952381 L 30.66071429,-137.42857143"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 25.60119048,-137.42857143 L 25.60119048,-153.61904762 L 177.38690476,-153.61904762 L 177.38690476,-137.42857143 M 47.86309524,-117.19047619 L 155.125,-117.19047619 M 53.93452381,-87.8452381 L 149.05357143,-87.8452381"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 42.80357143,-49.39285714 A 19.22619048,19.22619048 0 1,0 81.25595238,-49.39285714 A 19.22619048,19.22619048 0 1,0 42.80357143,-49.39285714"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 121.73214286,-49.39285714 A 19.22619048,19.22619048 0 1,0 160.18452381,-49.39285714 A 19.22619048,19.22619048 0 1,0 121.73214286,-49.39285714"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 55.95833333,-49.39285714 A 6.07142857,6.07142857 0 1,0 68.10119048,-49.39285714 A 6.07142857,6.07142857 0 1,0 55.95833333,-49.39285714"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 134.88690476,-49.39285714 A 6.07142857,6.07142857 0 1,0 147.0297619,-49.39285714 A 6.07142857,6.07142857 0 1,0 134.88690476,-49.39285714"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 18.51785714,-22.07142857 L 185.48214286,-22.07142857 M 36.73214286,-26.11904762 L 28.63690476,-16 M 85.30357143,-26.11904762 L 77.20833333,-16 M 133.875,-26.11904762 L 125.7797619,-16 M 182.44642857,-26.11904762 L 174.35119048,-16"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 58.99404762,-153.61904762 L 72.14880952,-177.9047619 L 94.41071429,-162.72619048 L 112.625,-186 L 138.93452381,-153.61904762"/>
+</svg>

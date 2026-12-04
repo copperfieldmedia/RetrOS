@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Wheel</title>
+  <desc>Hot Wheels · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-101 A 85,85 0 1,0 187,-101 A 85,85 0 1,0 17,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 40,-101 A 62,62 0 1,0 164,-101 A 62,62 0 1,0 40,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 85,-101 A 17,17 0 1,0 119,-101 A 17,17 0 1,0 85,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 92,-116 L 84,-160 M 112,-116 L 120,-160 M 118,-96 L 158,-76 M 106,-84 L 119,-41 M 88,-92 L 49,-66 M 87,-109 L 42,-120"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 82,-181 L 86,-167 M 135,-178 L 129,-164 M 180,-130 L 166,-125 M 180,-72 L 166,-77 M 133,-22 L 128,-36 M 74,-23 L 79,-37 M 25,-73 L 39,-78 M 24,-128 L 38,-123"/>
+</svg>

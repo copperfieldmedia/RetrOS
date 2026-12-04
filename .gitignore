@@ -1,0 +1,30 @@
+.gradle/
+**/bin/
+**/obj/
+*.pair
+.kotlin/
+__pycache__/
+*.pyc
+.cxx/
+**/.cxx/
+**/build/
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore
+secrets.properties
+local-tools/
+artifacts/
+native/cores/dolphin/upstream/.FetchContent/
+/01 Source/
+/02 Builds/
+/03 Documentation/
+/04 PRIVATE - Keys and Recovery/
+/05 Toolchain/
+/06 Historical Reference/
+/DELETE - Review Before Removing/
+/START HERE.txt
+*.dpapi
+*.p12
+*.pfx

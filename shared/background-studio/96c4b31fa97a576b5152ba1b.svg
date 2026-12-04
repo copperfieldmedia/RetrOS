@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Weighted Cube</title>
+  <desc>Portal · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 24.82894737,-186 L 179.17105263,-186 Q 187,-186 187,-178.17105263 L 187,-23.82894737 Q 187,-16 179.17105263,-16 L 24.82894737,-16 Q 17,-16 17,-23.82894737 L 17,-178.17105263 Q 17,-186 24.82894737,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 63.97368421,-162.51315789 L 140.02631579,-162.51315789 L 163.51315789,-139.02631579 L 163.51315789,-62.97368421 L 140.02631579,-39.48684211 L 63.97368421,-39.48684211 L 40.48684211,-62.97368421 L 40.48684211,-139.02631579 L 63.97368421,-162.51315789"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 62.85526316,-101 A 39.14473684,39.14473684 0 1,0 141.14473684,-101 A 39.14473684,39.14473684 0 1,0 62.85526316,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 80.75,-101 A 21.25,21.25 0 1,0 123.25,-101 A 21.25,21.25 0 1,0 80.75,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-140.14473684 L 40.48684211,-140.14473684 M 62.85526316,-186 L 62.85526316,-162.51315789 M 141.14473684,-186 L 141.14473684,-162.51315789 M 163.51315789,-140.14473684 L 187,-140.14473684 M 17,-61.85526316 L 40.48684211,-61.85526316 M 62.85526316,-39.48684211 L 62.85526316,-16 M 141.14473684,-39.48684211 L 141.14473684,-16 M 163.51315789,-61.85526316 L 187,-61.85526316 M 102,-140.14473684 L 102,-122.25 M 102,-79.75 L 102,-61.85526316 M 62.85526316,-101 L 80.75,-101 M 123.25,-101 L 141.14473684,-101"/>
+</svg>

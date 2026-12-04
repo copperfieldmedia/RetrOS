@@ -1,0 +1,137 @@
+[
+  {
+    "id": "sharp-bilinear",
+    "title": "Sharp bilinear",
+    "detail": "Keeps pixel art crisp at fractional screen sizes. Themaister · Public domain",
+    "preset": "interpolation/sharp-bilinear.glslp",
+    "files": {
+      "interpolation/sharp-bilinear.glslp": "bd6c00e3ad3e3931f86ce1125c6abe6031908244da988ba12ea77a7fd15d8c11",
+      "interpolation/shaders/sharp-bilinear.glsl": "9b9afa91fe12bcbd49398179bf2072ce5a38b531c39a4fd381e92602c6dc114b"
+    }
+  },
+  {
+    "id": "sharp-scanlines",
+    "title": "Sharp bilinear with scanlines",
+    "detail": "Adjustable scanline brightness for 2D games. rsn8887 and Themaister · Public domain",
+    "preset": "interpolation/sharp-bilinear-scanlines.glslp",
+    "files": {
+      "interpolation/sharp-bilinear-scanlines.glslp": "f22f2cfdca93c871eb4048ea9761f902a4bb161af44f70cce26e892e3dc7164b",
+      "interpolation/shaders/sharp-bilinear-scanlines.glsl": "9a565461917325024477052556ba59e432782a3244ec76fd51a01e4bc83a03a9"
+    }
+  },
+  {
+    "id": "dot",
+    "title": "Handheld dots",
+    "detail": "Softens and shades the gaps between LCD pixels. Themaister · Public domain",
+    "preset": "handheld/dot.glslp",
+    "files": {
+      "handheld/dot.glslp": "56c29b00d7382182bec2879d60edd99c054ff0dfd39f57a49fa9aaa212ae9f29",
+      "handheld/shaders/dot.glsl": "d7b922663e5c74b50275407fd98acdce8bc7f0496cd854b38d3826678a0ecb48"
+    }
+  },
+  {
+    "id": "fxaa",
+    "title": "FXAA",
+    "detail": "Smooths high-contrast edges in 3D games. NVIDIA · Upstream licence in shader source",
+    "preset": "anti-aliasing/fxaa.glslp",
+    "files": {
+      "anti-aliasing/fxaa.glslp": "a8d0f808e5b3d6c086ec319ac7231fe6fd8dbdf2b1417672c50e825146be3223",
+      "anti-aliasing/shaders/fxaa.glsl": "c34e360fb1e2d8865683b56a92ec262defa6b4bccf7b38013f7b991f23a9d241"
+    }
+  },
+  {
+    "id": "crt-pi",
+    "title": "CRT-Pi",
+    "detail": "Curvature, mask brightness and scanlines. davej · GPL-2.0-or-later · Requires border clamping",
+    "preset": "crt/crt-pi.glslp",
+    "files": {
+      "crt/crt-pi.glslp": "a7cdc9710b3f007948a1d02e749b2d5ea40ce9d605e5e23c245fcbae60c1fe79",
+      "crt/shaders/crt-pi.glsl": "dc2676b46f57a12501acc1792637c6b52363a7cc1c91f97b80abb2a670aa81d6"
+    }
+  },
+  {
+    "id": "frame-mix",
+    "title": "Frame blend",
+    "detail": "Blends two consecutive frames equally. Slang · 1 previous frame",
+    "preset": "motionblur/mix_frames.slangp",
+    "files": {
+      "motionblur/mix_frames.slangp": "72800210051402016d4f1b23c41b3bbaafc50569c1fe4d679fab7864b5e051ef",
+      "motionblur/shaders/mix_frames.slang": "01f5f1cb89a7f7698c26adc7fd2f171ea19713d8d79ddbd69578479d82edc946"
+    }
+  },
+  {
+    "id": "smart-deflicker",
+    "title": "Smart deflicker",
+    "detail": "Blends alternating pixels while preserving motion. Slang · 5 previous frames",
+    "preset": "motionblur/mix_frames_smart.slangp",
+    "files": {
+      "motionblur/mix_frames_smart.slangp": "8742e4e9f67c3dfad70bb15fc742df8c546090be3fbb85d65eb7a55ca2702494",
+      "motionblur/shaders/mix_frames_smart.slang": "93892a18a7710c948c399408a3bf9889a018f2f1b5d69571efcebda04f7c886a"
+    }
+  },
+  {
+    "id": "lcd-response",
+    "title": "LCD response time",
+    "detail": "Simulates how slowly a handheld LCD changes colour. Slang · 7 previous frames",
+    "preset": "motionblur/response-time.slangp",
+    "files": {
+      "motionblur/response-time.slangp": "9bb8bac822ad4dd29eed4dbf6d61de693640008cc2778a966cac5ce7f2b7bccf",
+      "motionblur/shaders/response-time.slang": "d47a142527d94f01a34170f6ff1951e42f46b2ae36651149037fcd63a4d1906f"
+    }
+  },
+  {
+    "id": "phosphor-feedback",
+    "title": "Motion blur feedback",
+    "detail": "Adjusts how long the previous output stays visible. Slang · pass feedback",
+    "preset": "motionblur/feedback.slangp",
+    "files": {
+      "motionblur/feedback.slangp": "0979250bdde4abbefb3ba13fcc90156fc4ce0979a9656ce283029d8fdfb1cf09",
+      "motionblur/shaders/feedback.slang": "06d2935475ad97814077b676f67f7aa99d95df0884c692bf2431fad67bfeb7db"
+    }
+  },
+  {
+    "id": "crt-easymode",
+    "title": "CRT Easymode",
+    "detail": "Adjusts CRT beam width, gamma and mask strength. Slang",
+    "preset": "crt/crt-easymode.slangp",
+    "files": {
+      "crt/crt-easymode.slangp": "3e624916ca4e3bc8660c0b00b3abcb262b03b2699137a03d8171d936054a1fd5",
+      "crt/shaders/crt-easymode.slang": "cacb1595c7988619c29b46cc283e2140f25cf14a9d104fcf6c28f197ee4b29a3"
+    }
+  },
+  {
+    "id": "crt-easymode-halation",
+    "title": "CRT Easymode Halation",
+    "detail": "Five passes add a soft glow around bright pixels. Slang",
+    "preset": "crt/crt-easymode-halation.slangp",
+    "files": {
+      "crt/crt-easymode-halation.slangp": "6523d1b38d37a1e6891529b286fd4ca290c2e65ab35028b8a50bbe660cca8625",
+      "crt/shaders/crt-easymode-halation/linearize.slang": "b2714de019aef51a51f441cd93af3d22ddea702df8b4043a3a0dd9aedd06af55",
+      "crt/shaders/crt-easymode-halation/blur_horiz.slang": "9532bcd4fab76701304b580b10d7da83bfcb53c28e5569633e6855f599f02f24",
+      "crt/shaders/crt-easymode-halation/blur_params.inc": "259c0f97cdfa9cdf39a5d859f4fdc3f227e773d0c90da9734b0ed1617d24f735",
+      "crt/shaders/crt-easymode-halation/blur_vert.slang": "b3cf2ff08b8f1e56812635ac46af0daad6c8034007bd001eaf4ec6fc80e201d0",
+      "crt/shaders/crt-easymode-halation/threshold.slang": "996376b439b0eaf3d418d8a65ff51f2c988ed1e716ec1b13dd5c779c8d17bca4",
+      "crt/shaders/crt-easymode-halation/crt-easymode-halation.slang": "cba547d7fbee41c6d4b0d065fc8b34ea8d142f78a4aab23443462609f97e0ba3"
+    }
+  },
+  {
+    "id": "sharp-shimmerless",
+    "title": "Sharp shimmerless",
+    "detail": "Smooths scrolling pixel art at fractional display scales. Slang",
+    "preset": "pixel-art-scaling/sharp-shimmerless.slangp",
+    "files": {
+      "pixel-art-scaling/sharp-shimmerless.slangp": "a6f244f4b0e811513390db906fb7297241c1ca620ab2b24053c4abe6b55cb037",
+      "pixel-art-scaling/shaders/sharp-shimmerless.slang": "8a56177ff1ea14bbb769ad72740eac1852e635e67dceb59482ac0b1a33cd8267"
+    }
+  },
+  {
+    "id": "motionblur-simple",
+    "title": "Seven-frame motion blur",
+    "detail": "Smooths change across seven previous game frames. GLSL",
+    "preset": "motionblur/motionblur-simple.glslp",
+    "files": {
+      "motionblur/motionblur-simple.glslp": "74605a87d6f93d4bde5ae000eaf9da3a23d2d7989f382d57d66ac293a3c904aa",
+      "motionblur/shaders/motionblur-simple.glsl": "8bbb1fc0598a35e0ddd179aa10ef97671c29c5496472e77742abeb331f4de0f1"
+    }
+  }
+]

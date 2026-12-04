@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>SNES controller</title>
+  <desc>Nintendo Hardware · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 65.8584977,-142.68490984 Q 101.91361437,-151.00532138 140.74220155,-142.68490984 C 185.11772976,-139.91143933 197.13610198,-103.85632266 178.64629856,-71.49916667 C 165.70343617,-50.23589274 142.59118189,-50.23589274 124.10137847,-69.65018633 L 82.49932078,-69.65018633 C 60.31155668,-48.3869124 38.12379258,-52.08487308 25.18093018,-70.5746765 C 6.69112676,-99.2338718 21.4829695,-135.28898847 50.1421648,-140.8359295 L 65.8584977,-142.68490984"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 45.98195903,-116.33693997 L 58.00033125,-116.33693997 L 58.00033125,-104.31856774 L 70.01870347,-104.31856774 L 70.01870347,-92.30019552 L 58.00033125,-92.30019552 L 58.00033125,-80.2818233 L 45.98195903,-80.2818233 L 45.98195903,-92.30019552 L 33.96358681,-92.30019552 L 33.96358681,-104.31856774 L 45.98195903,-104.31856774 L 45.98195903,-116.33693997"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 120.23986204,-89.06447992 A 33.28164615,24.03674444 -30 1,0 177.88536414,-122.34612608 A 33.28164615,24.03674444 -30 1,0 120.23986204,-89.06447992"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 144.44016224,-120.49714574 A 7.39592137,7.39592137 0 1,0 159.23200497,-120.49714574 A 7.39592137,7.39592137 0 1,0 144.44016224,-120.49714574"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 159.23200497,-105.705303 A 7.39592137,7.39592137 0 1,0 174.02384771,-105.705303 A 7.39592137,7.39592137 0 1,0 159.23200497,-105.705303"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 139.81771138,-89.98897009 A 7.39592137,7.39592137 0 1,0 154.60955412,-89.98897009 A 7.39592137,7.39592137 0 1,0 139.81771138,-89.98897009"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 125.02586865,-104.78081283 A 7.39592137,7.39592137 0 1,0 139.81771138,-104.78081283 A 7.39592137,7.39592137 0 1,0 125.02586865,-104.78081283"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 75.10339941,-88.13998975 L 88.97075198,-95.53591112"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 95.44218317,-88.13998975 L 109.30953574,-95.53591112"/>
+</svg>

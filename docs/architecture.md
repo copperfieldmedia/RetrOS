@@ -1,0 +1,23 @@
+# Architecture decisions
+
+Android RetrOS is an installable application, not firmware. Kotlin and native Compose provide an offline, controller-first console shell. Minimum API 26 supports Android Keystore AES-GCM, modern SAF behaviour and the selected libraries; compile/target SDK 36. AGP 9.1.0, its Kotlin 2.2.10 integration, Gradle 9.3.1 and Compose BOM 2025.08.01 are pinned. Dependencies were resolved and compiled on this host; newer releases are not adopted without compatibility testing.
+
+One Gradle app module preserves a small runnable build. Explicit packages separate `model`, `data`, `library`, `emulator`, `online`, `device`, `input`, `theme` and `frontend`. Koin owns the graph; lifecycle ViewModels expose Flow state. Room owns library records and DataStore owns preferences, theme definitions and selected folder grants. Android adapters remain separate from console models and parsing logic. Future module extraction should follow those boundaries.
+
+Room Java entities/DAOs use javac annotation processing; Kotlin repositories perform all database access on IO. Scans commit complete folders transactionally. Interrupted folder scans retain the previous index. Stable UUIDs preserve favourites through unique-content renames without collisions when an old path is reused. Explicit game title/system overrides take precedence over rescan inference. Archives and ambiguous formats never imply verified playability.
+
+Credentials use AES-GCM with a non-exportable Android Keystore key; backup is disabled. API response caches are bounded in-memory only because upstream pagination/media URLs can echo API credentials. Artwork preview requests use a trusted HTTPS host allowlist, response size limits and a non-redirecting HTTP client. Selected image bytes persist separately from their original URLs. Account and credential entry is optional. No telemetry, ROM upload, silent updates or mandatory Play Services.
+
+Launch success means Android dispatched the emulator activity. It does not mean the game booted successfully. Each external app still needs its own ROM permission, cores, BIOS and configuration. Provider discovery queries only named supported packages. Stock adapters use public ActivityOptions for display-routing requests; privileged boot and physical panel power remain separate capabilities.
+
+`display/ExternalDisplayManager` owns public display inventory, per-display mode preferences, phone blackout consent and recovery. The non-focusable accessibility overlay is separate from `PanelPowerBackend`; an optional ADB-shell helper implements physical internal-panel requests with fixed UID-checked Binder transactions, a shell-only provider rendezvous, renewable lease and independent restoration guardian. Emulator profiles change launch policy without rewriting native user configurations. See [External Display Manager](external-display-manager.md).
+
+Theme schema v1 separates accent/highlight, panel opacity, radius, motion, text scaling and safe-area settings. Ambient effects pause with lifecycle and have a 30 Hz update ceiling. Controller focus uses visible outlines, native Compose directional navigation, saved page state, grid focus groups and return focus requesters. Input includes A/B mapping, keyboard fallback and stick dead-zone/repeat filtering.
+
+## OpenMedia evidence
+
+Inspected actual files at `E:/OpenImages/Recovered-OpenMedia/ui/reference-theme.css`, `system-settings.js`, `system-settings.css` and `styles.css`; package identifies OpenMedia 0.28.5. Observed cyan/violet palette, navy translucent panels, rounded borders, live primary/secondary hue and saturation controls, background intensity/speed, Arctic/Orchid/Ember/Forest/Gold presets, aurora/nebula/prism/contours/stars/none backgrounds, button finishes and reduced motion with hidden-document pause. The inspected control is slider-based, not a colour wheel. RetrOS implements independent Compose equivalents with RGB/hex alternatives. No OpenMedia source or third-party assets were copied into the APK.
+
+## OS migration contract
+
+Phase 2 adds opt-in launcher roles and best-effort startup through appropriate Android APIs with safe exit/recovery. Phase 3 is a separate per-device AOSP/LineageOS workstream, requiring physical bootloader, kernel, vendor GPU/audio/display, thermal and recovery verification. Reuse the domain model, Room/DataStore migration policy, theme JSON and frontend; replace stock storage/device/input/launch adapters with optional system services. Keep privileged permissions, SELinux rules, boot integration and system signing outside the stock APK. No device is promised to boot headlessly or output video based on model name or USB-C alone.

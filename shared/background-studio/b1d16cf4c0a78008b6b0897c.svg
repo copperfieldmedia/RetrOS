@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>star projectile</title>
+  <desc>Kirby · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 132.52584267,-154.87969973 L 147.93272029,-118.80792891 L 187,-115.30190775 L 157.45469433,-89.50230619 L 166.19272341,-51.26369513 L 132.52584267,-71.39043528 L 98.85896193,-51.26369513 L 107.59699101,-89.50230619 L 78.05168533,-115.30190775 L 117.11896504,-118.80792891 L 132.52584267,-154.87969973"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17.9708054,-132.55117552 L 74.27751863,-132.55117552 M 28.64966481,-97.6021811 L 64.56946463,-97.6021811 M 17,-62.65318668 L 74.27751863,-62.65318668 M 44.18255122,-148.08406193 L 83.01476724,-132.55117552 M 44.18255122,-47.12030027 L 83.01476724,-62.65318668"/>
+</svg>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Pokedex</title>
+  <desc>Pokemon · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 32.9375,-186 L 171.0625,-186 Q 180.625,-186 180.625,-176.4375 L 180.625,-25.5625 Q 180.625,-16 171.0625,-16 L 32.9375,-16 Q 23.375,-16 23.375,-25.5625 L 23.375,-176.4375 Q 23.375,-186 32.9375,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 24.4375,-142.4375 L 86.0625,-142.4375 L 108.375,-161.5625 L 180.625,-161.5625 M 107.3125,-160.5 L 107.3125,-16"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 40.375,-164.75 A 11.6875,11.6875 0 1,0 63.75,-164.75 A 11.6875,11.6875 0 1,0 40.375,-164.75"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 73.3125,-169 A 3.1875,3.1875 0 1,0 79.6875,-169 A 3.1875,3.1875 0 1,0 73.3125,-169"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 86.0625,-169 A 3.1875,3.1875 0 1,0 92.4375,-169 A 3.1875,3.1875 0 1,0 86.0625,-169"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 42.5,-126.5 L 88.1875,-126.5 Q 92.4375,-126.5 92.4375,-122.25 L 92.4375,-75.5 Q 92.4375,-71.25 88.1875,-71.25 L 42.5,-71.25 Q 38.25,-71.25 38.25,-75.5 L 38.25,-122.25 Q 38.25,-126.5 42.5,-126.5"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 48.875,-116.9375 L 81.8125,-116.9375 Q 83.9375,-116.9375 83.9375,-114.8125 L 83.9375,-86.125 Q 83.9375,-84 81.8125,-84 L 48.875,-84 Q 46.75,-84 46.75,-86.125 L 46.75,-114.8125 Q 46.75,-116.9375 48.875,-116.9375"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 125.375,-138.1875 L 162.5625,-138.1875 Q 165.75,-138.1875 165.75,-135 L 165.75,-90.375 Q 165.75,-87.1875 162.5625,-87.1875 L 125.375,-87.1875 Q 122.1875,-87.1875 122.1875,-90.375 L 122.1875,-135 Q 122.1875,-138.1875 125.375,-138.1875"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 57.375,-56.375 L 57.375,-30.875 M 44.625,-43.625 L 70.125,-43.625 M 122.1875,-68.0625 L 138.125,-68.0625 M 149.8125,-68.0625 L 165.75,-68.0625 M 122.1875,-51.0625 L 165.75,-51.0625 M 122.1875,-37.25 L 165.75,-37.25"/>
+</svg>

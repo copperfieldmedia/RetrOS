@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Cherries</title>
+  <desc>Pac-Man · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-64.82539683 A 40,40 0 1,0 97,-64.82539683 A 40,40 0 1,0 17,-64.82539683"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 109.22222222,-58.15873016 A 38.88888889,38.88888889 0 1,0 187,-58.15873016 A 38.88888889,38.88888889 0 1,0 109.22222222,-58.15873016"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 58.11111111,-103.71428571 Q 75.88888889,-138.15873016 112.55555556,-178.15873016 Q 137,-122.6031746 149.22222222,-97.04761905 M 112.55555556,-178.15873016 Q 151.44444444,-191.49206349 175.88888889,-165.93650794 Q 135.88888889,-153.71428571 112.55555556,-178.15873016 M 34.77777778,-74.82539683 Q 38.11111111,-89.26984127 51.44444444,-90.38095238 M 127,-68.15873016 Q 130.33333333,-81.49206349 142.55555556,-83.71428571"/>
+</svg>

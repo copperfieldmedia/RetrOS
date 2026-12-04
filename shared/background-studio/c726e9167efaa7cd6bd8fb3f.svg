@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Scorpion Spear</title>
+  <desc>Mortal Kombat · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 90.1323034,-186 L 119.41008117,-107.61111111 L 99.57674784,-86.83333333 L 80.68785895,-86.83333333 L 60.85452562,-107.61111111 L 90.1323034,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 90.1323034,-186 L 90.1323034,-103.83333333 M 60.85452562,-107.61111111 L 90.1323034,-120.83333333 L 119.41008117,-107.61111111"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 76.91008117,-75.5 A 13.22222222,11.33333333 0 1,0 103.35452562,-75.5 A 13.22222222,11.33333333 0 1,0 76.91008117,-75.5"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 90.1323034,-64.16666667 C 91.07674784,-44.33333333 47.6323034,-55.66666667 41.02119229,-36.77777778 C 33.46563673,-16 79.74341451,-15.05555556 112.79897006,-29.22222222 C 136.41008117,-38.66666667 160.02119229,-31.11111111 163.79897006,-16"/>
+</svg>

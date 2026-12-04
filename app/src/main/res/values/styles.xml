@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.RetrOS.Base" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#07101A</item>
+        <item name="android:navigationBarColor">#07101A</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#07101A</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+    <style name="Theme.RetrOS" parent="Theme.RetrOS.Base" />
+</resources>

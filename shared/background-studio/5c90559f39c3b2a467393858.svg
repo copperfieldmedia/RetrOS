@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Maze</title>
+  <desc>Puzzle Games · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 92,-186 L 187,-186 L 187,-16 L 17,-16 L 17,-186 L 62,-186 M 42,-186 L 42,-106 L 97,-106 L 97,-161 L 162,-161 L 162,-41 L 42,-41 L 42,-81 L 122,-81 L 122,-136 L 137,-136 L 137,-66 M 67,-41 L 67,-16 M 97,-41 L 122,-41 M 57,-161 A 5,5 0 1,0 67,-161 A 5,5 0 1,0 57,-161 M 148,-24 A 4,4 0 1,0 156,-24 A 4,4 0 1,0 148,-24"/>
+</svg>

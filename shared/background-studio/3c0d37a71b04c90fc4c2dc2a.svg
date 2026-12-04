@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>chequered flag (outline squares)</title>
+  <desc>Mario Kart · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 22.96796081,-16 L 22.96796081,-185.35436969 M 24.09698994,-178.5801949 C 65.8710678,-204.54786492 124.58058263,-151.48349575 181.03203919,-183.09631143 L 181.03203919,-70.1933983 C 127.96767002,-39.70961176 71.51621346,-92.77398093 24.09698994,-65.67728178"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 24.09698994,-141.32223357 C 65.8710678,-167.28990359 124.58058263,-114.22553442 181.03203919,-145.83835009 M 24.09698994,-104.06427224 C 65.8710678,-130.03194226 124.58058263,-76.96757309 181.03203919,-108.58038876"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 63.61300954,-185.35436969 L 63.61300954,-73.58048569 M 103.12902913,-176.32213664 L 103.12902913,-64.54825264 M 142.64504873,-172.93504924 L 142.64504873,-60.03213612"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 24.09698994,-178.5801949 L 24.09698994,-141.32223357 M 63.61300954,-148.09640836 L 103.12902913,-139.06417531 M 142.64504873,-135.67708791 L 181.03203919,-145.83835009 M 24.09698994,-104.06427224 L 63.61300954,-110.83844703 M 103.12902913,-101.80621398 L 142.64504873,-98.41912658 M 142.64504873,-60.03213612 L 181.03203919,-70.1933983"/>
+</svg>

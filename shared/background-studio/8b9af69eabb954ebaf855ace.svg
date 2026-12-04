@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Fire Flower</title>
+  <desc>Super Mario · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-83.56410256 L 102,-16 M 102,-45.42307692 Q 63.85897436,-81.38461538 34.43589744,-59.58974359 Q 44.24358974,-31.25641026 102,-32.34615385 M 102,-55.23076923 Q 140.14102564,-90.1025641 169.56410256,-68.30769231 Q 158.66666667,-38.88461538 102,-42.15384615"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 26.80769231,-134.78205128 A 75.19230769,51.21794872 0 1,0 177.19230769,-134.78205128 A 75.19230769,51.21794872 0 1,0 26.80769231,-134.78205128"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 50.78205128,-134.78205128 A 51.21794872,32.69230769 0 1,0 153.21794872,-134.78205128 A 51.21794872,32.69230769 0 1,0 50.78205128,-134.78205128"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 80.20512821,-136.96153846 A 4.35897436,11.98717949 0 1,0 88.92307692,-136.96153846 A 4.35897436,11.98717949 0 1,0 80.20512821,-136.96153846 M 115.07692308,-136.96153846 A 4.35897436,11.98717949 0 1,0 123.79487179,-136.96153846 A 4.35897436,11.98717949 0 1,0 115.07692308,-136.96153846"/>
+</svg>

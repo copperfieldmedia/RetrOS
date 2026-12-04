@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Goomba</title>
+  <desc>Super Mario · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 39.23076923,-79.88234811 C 7.84615385,-87.20542503 13.07692308,-115.45157888 34,-136.3746558 L 77.93846154,-177.1746558 Q 102,-193.91311734 126.06153846,-177.1746558 L 170,-136.3746558 C 190.92307692,-115.45157888 196.15384615,-87.20542503 164.76923077,-79.88234811 Q 146.98461538,-74.65157888 102,-79.88234811 Q 57.01538462,-74.65157888 39.23076923,-79.88234811"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 65.38461538,-77.79004042 Q 52.83076923,-50.59004042 64.33846154,-35.94388657 L 139.66153846,-35.94388657 Q 151.16923077,-50.59004042 138.61538462,-77.79004042"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 65.38461538,-47.45157888 C 38.18461538,-53.72850196 20.4,-42.22080965 21.44615385,-27.5746558 C 23.53846154,-13.9746558 59.10769231,-10.83619427 76.89230769,-29.6669635 M 138.61538462,-47.45157888 C 165.81538462,-53.72850196 183.6,-42.22080965 182.55384615,-27.5746558 C 180.46153846,-13.9746558 144.89230769,-10.83619427 127.10769231,-29.6669635"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 51.78461538,-136.3746558 L 82.12307692,-122.7746558 M 152.21538462,-136.3746558 L 121.87692308,-122.7746558"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 68.52307692,-110.22080965 A 9.41538462,18.83076923 0 1,0 87.35384615,-110.22080965 A 9.41538462,18.83076923 0 1,0 68.52307692,-110.22080965"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 116.64615385,-110.22080965 A 9.41538462,18.83076923 0 1,0 135.47692308,-110.22080965 A 9.41538462,18.83076923 0 1,0 116.64615385,-110.22080965"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 71.66153846,-87.20542503 L 81.07692308,-97.6669635 L 90.49230769,-87.20542503 M 113.50769231,-87.20542503 L 122.92307692,-97.6669635 L 132.33846154,-87.20542503"/>
+</svg>

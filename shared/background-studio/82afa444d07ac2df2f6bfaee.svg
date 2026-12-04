@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Key</title>
+  <desc>Pac-Man · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 47.06802721,-186 L 109.5170068,-186 Q 116.45578231,-186 116.45578231,-179.06122449 L 116.45578231,-114.29931973 Q 116.45578231,-107.36054422 109.5170068,-107.36054422 L 47.06802721,-107.36054422 Q 40.1292517,-107.36054422 40.1292517,-114.29931973 L 40.1292517,-179.06122449 Q 40.1292517,-186 47.06802721,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 62.10204082,-168.65306122 L 94.4829932,-168.65306122 Q 99.10884354,-168.65306122 99.10884354,-164.02721088 L 99.10884354,-129.33333333 Q 99.10884354,-124.70748299 94.4829932,-124.70748299 L 62.10204082,-124.70748299 Q 57.47619048,-124.70748299 57.47619048,-129.33333333 L 57.47619048,-164.02721088 Q 57.47619048,-168.65306122 62.10204082,-168.65306122"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 99.10884354,-107.36054422 L 99.10884354,-16 L 131.48979592,-16 L 131.48979592,-39.1292517 L 163.8707483,-39.1292517 L 163.8707483,-68.04081633 L 132.6462585,-68.04081633 L 132.6462585,-107.36054422"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 114.14285714,-94.63945578 L 114.14285714,-33.34693878"/>
+</svg>

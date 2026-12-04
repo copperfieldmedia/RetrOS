@@ -1,0 +1,1 @@
+The embedded RetroAchievements client and hash algorithms are rcheevos 12.5.0, pinned to 1433173220a7eaede6a9ed7a18e94117be1821e0. RetrOS builds the C runtime and libretro memory mapper into its native host. The MIT licence is in rcheevos/LICENSE. [Upstream source](https://github.com/RetroAchievements/rcheevos/tree/1433173220a7eaede6a9ed7a18e94117be1821e0)

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Morph Ball</title>
+  <desc>Metroid · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-101 A 85,85 0 1,0 187,-101 A 85,85 0 1,0 17,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 34.21518987,-101 A 67.78481013,67.78481013 0 1,0 169.78481013,-101 A 67.78481013,67.78481013 0 1,0 34.21518987,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 64.34177215,-177.39240506 L 71.87341772,-145.11392405 L 54.65822785,-117.13924051 L 54.65822785,-83.78481013 L 71.87341772,-57.96202532 L 64.34177215,-24.60759494 M 139.65822785,-177.39240506 L 132.12658228,-145.11392405 L 149.34177215,-117.13924051 L 149.34177215,-83.78481013 L 132.12658228,-57.96202532 L 139.65822785,-24.60759494"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 19.15189873,-118.21518987 L 54.65822785,-118.21518987 M 19.15189873,-83.78481013 L 54.65822785,-83.78481013 M 149.34177215,-118.21518987 L 184.84810127,-118.21518987 M 149.34177215,-83.78481013 L 184.84810127,-83.78481013"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-137.58227848 L 127.82278481,-120.36708861 L 127.82278481,-83.78481013 L 102,-65.49367089 L 76.17721519,-83.78481013 L 76.17721519,-120.36708861 L 102,-137.58227848"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 85.86075949,-101 A 16.13924051,16.13924051 0 1,0 118.13924051,-101 A 16.13924051,16.13924051 0 1,0 85.86075949,-101"/>
+</svg>

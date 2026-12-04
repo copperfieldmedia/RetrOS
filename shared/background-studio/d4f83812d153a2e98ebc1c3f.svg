@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Item Monitor</title>
+  <desc>Sonic · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 39.59493671,-186 L 164.40506329,-186 Q 177.3164557,-186 177.3164557,-173.08860759 L 177.3164557,-52.58227848 Q 177.3164557,-39.67088608 164.40506329,-39.67088608 L 39.59493671,-39.67088608 Q 26.6835443,-39.67088608 26.6835443,-52.58227848 L 26.6835443,-173.08860759 Q 26.6835443,-186 39.59493671,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 48.20253165,-172.01265823 L 155.79746835,-172.01265823 Q 163.32911392,-172.01265823 163.32911392,-164.48101266 L 163.32911392,-70.87341772 Q 163.32911392,-63.34177215 155.79746835,-63.34177215 L 48.20253165,-63.34177215 Q 40.67088608,-63.34177215 40.67088608,-70.87341772 L 40.67088608,-164.48101266 Q 40.67088608,-172.01265823 48.20253165,-172.01265823"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 55.73417722,-39.67088608 L 47.12658228,-16 L 156.87341772,-16 L 148.26582278,-39.67088608"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 68.64556962,-117.13924051 A 33.35443038,33.35443038 0 1,0 135.35443038,-117.13924051 A 33.35443038,33.35443038 0 1,0 68.64556962,-117.13924051"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 80.48101266,-117.13924051 A 21.51898734,21.51898734 0 1,0 123.51898734,-117.13924051 A 21.51898734,21.51898734 0 1,0 80.48101266,-117.13924051"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 136.43037975,-51.50632911 L 150.41772152,-51.50632911"/>
+</svg>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>I Tetromino</title>
+  <desc>Tetris · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-122.25 L 17,-79.75 M 17,-122.25 L 59.5,-122.25 M 17,-79.75 L 59.5,-79.75 M 59.5,-122.25 L 59.5,-79.75 M 59.5,-122.25 L 102,-122.25 M 59.5,-79.75 L 102,-79.75 M 102,-122.25 L 102,-79.75 M 102,-122.25 L 144.5,-122.25 M 102,-79.75 L 144.5,-79.75 M 144.5,-122.25 L 144.5,-79.75 M 144.5,-122.25 L 187,-122.25 M 144.5,-79.75 L 187,-79.75 M 187,-122.25 L 187,-79.75"/>
+</svg>

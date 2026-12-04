@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Sparx Dragonfly</title>
+  <desc>Spyro · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-130.27740231 C 46.88959566,-196.86914089 6.70492582,-192.27660719 19.33439349,-155.53633763 C 29.6675943,-127.98113546 67.55599729,-118.79606807 102,-117.64793465 C 46.88959566,-125.68486861 7.85305925,-110.7591341 27.37132745,-83.20393193 C 45.74146223,-61.38939688 81.33359837,-90.09273247 102,-105.01846698"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-130.27740231 C 157.11040434,-196.86914089 197.29507418,-192.27660719 184.66560651,-155.53633763 C 174.3324057,-127.98113546 136.44400271,-118.79606807 102,-117.64793465 C 157.11040434,-125.68486861 196.14694075,-110.7591341 176.62867255,-83.20393193 C 158.25853777,-61.38939688 122.66640163,-90.09273247 102,-105.01846698"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 90.51866576,-115.3516678 A 11.48133424,37.88840299 0 1,0 113.48133424,-115.3516678 A 11.48133424,37.88840299 0 1,0 90.51866576,-115.3516678"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 95.11119946,-85.50019878 L 102,-17.76032677 L 108.88880054,-85.50019878"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 77.8891981,-154.38820421 A 13.77760109,13.77760109 0 1,0 105.44440027,-154.38820421 A 13.77760109,13.77760109 0 1,0 77.8891981,-154.38820421"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 98.55559973,-154.38820421 A 13.77760109,13.77760109 0 1,0 126.1108019,-154.38820421 A 13.77760109,13.77760109 0 1,0 98.55559973,-154.38820421"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 85.92613207,-168.16580529 L 77.8891981,-184.23967323 M 118.07386793,-168.16580529 L 126.1108019,-184.23967323"/>
+</svg>

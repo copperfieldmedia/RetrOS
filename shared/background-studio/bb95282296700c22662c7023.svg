@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Wireframe tunnel</title>
+  <desc>Vector Arcade · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-186 L 187,-186 L 187,-16 L 17,-16 L 17,-186 M 45,-158 L 159,-158 L 159,-44 L 45,-44 L 45,-158 M 67,-136 L 137,-136 L 137,-66 L 67,-66 L 67,-136 M 84,-119 L 120,-119 L 120,-83 L 84,-83 L 84,-119 M 17,-186 L 84,-119 M 187,-186 L 120,-119 M 187,-16 L 120,-83 M 17,-16 L 84,-83"/>
+</svg>

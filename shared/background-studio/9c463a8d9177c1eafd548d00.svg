@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Bullet Bill</title>
+  <desc>Super Mario · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 50.58024691,-161.86419753 L 132.43209877,-161.86419753 C 168.11111111,-161.86419753 187,-135.62962963 187,-101 C 187,-66.37037037 168.11111111,-40.13580247 132.43209877,-40.13580247 L 50.58024691,-40.13580247 L 50.58024691,-161.86419753"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 23.2962963,-169.20987654 L 43.2345679,-169.20987654 Q 49.5308642,-169.20987654 49.5308642,-162.91358025 L 49.5308642,-39.08641975 Q 49.5308642,-32.79012346 43.2345679,-32.79012346 L 23.2962963,-32.79012346 Q 17,-32.79012346 17,-39.08641975 L 17,-162.91358025 Q 17,-169.20987654 23.2962963,-169.20987654"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 29.59259259,-156.61728395 L 29.59259259,-45.38271605"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 133.48148148,-139.82716049 L 161.81481481,-124.08641975 M 139.77777778,-121.98765432 Q 151.32098765,-123.03703704 158.66666667,-117.79012346 L 152.37037037,-104.14814815 Q 140.82716049,-103.09876543 139.77777778,-121.98765432"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 89.40740741,-88.40740741 C 70.51851852,-97.85185185 61.07407407,-82.11111111 70.51851852,-70.56790123 L 81.01234568,-60.07407407 L 108.2962963,-60.07407407 L 118.79012346,-74.7654321 L 109.34567901,-90.50617284 L 100.95061728,-86.30864198 L 96.75308642,-95.75308642 L 88.35802469,-92.60493827 L 89.40740741,-88.40740741"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 76.81481481,-77.91358025 L 85.20987654,-71.61728395 M 89.40740741,-84.20987654 L 96.75308642,-74.7654321 M 102,-81.0617284 L 107.24691358,-72.66666667"/>
+</svg>

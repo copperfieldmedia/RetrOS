@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Hourglass</title>
+  <desc>Puzzle Games · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 46,-186 L 158,-186 Q 162,-186 162,-182 L 162,-176 Q 162,-172 158,-172 L 46,-172 Q 42,-172 42,-176 L 42,-182 Q 42,-186 46,-186 M 46,-30 L 158,-30 Q 162,-30 162,-26 L 162,-20 Q 162,-16 158,-16 L 46,-16 Q 42,-16 42,-20 L 42,-26 Q 42,-30 46,-30 M 52,-172 C 52,-125 78,-120 96,-101 C 78,-82 52,-76 52,-30 M 152,-172 C 152,-125 126,-120 108,-101 C 126,-82 152,-76 152,-30 M 64,-142 L 140,-142 L 102,-109 L 64,-142 M 62,-34 L 102,-75 L 142,-34 L 62,-34 M 102,-95 L 102,-86"/>
+</svg>

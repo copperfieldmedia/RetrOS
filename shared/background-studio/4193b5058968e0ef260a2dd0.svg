@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>light gun</title>
+  <desc>Controllers · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-176.22239264 L 141.11042945,-176.22239264 L 141.11042945,-164.75 L 187,-164.75 L 187,-133.46165644 L 141.11042945,-133.46165644 L 125.46625767,-113.64570552 L 115.03680982,-113.64570552 L 101.47852761,-44.81134969 L 67.06134969,-44.81134969 L 79.57668712,-113.64570552 L 61.84662577,-133.46165644 L 17,-133.46165644 L 17,-176.22239264"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 19.08588957,-166.83588957 L 37.85889571,-166.83588957 Q 39.94478528,-166.83588957 39.94478528,-164.75 L 39.94478528,-143.89110429 Q 39.94478528,-141.80521472 37.85889571,-141.80521472 L 19.08588957,-141.80521472 Q 17,-141.80521472 17,-143.89110429 L 17,-164.75 Q 17,-166.83588957 19.08588957,-166.83588957"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 84.79141104,-113.64570552 L 106.69325153,-113.64570552 L 103.56441718,-92.78680982 L 91.04907975,-92.78680982 L 91.04907975,-105.30214724"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 50.37423313,-163.70705521 L 129.63803681,-163.70705521"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 151.5398773,-153.27760736 L 182.82822086,-153.27760736"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 78.53374233,-44.81134969 C 73.3190184,-17.69478528 136.93865031,-22.9095092 143.19631902,-39.59662577"/>
+</svg>

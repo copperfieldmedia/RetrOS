@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Blue Keycard</title>
+  <desc>Doom · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 33.36645963,-186 L 142.1242236,-186 L 170.63354037,-157.49068323 L 170.63354037,-16 L 33.36645963,-16 L 33.36645963,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 142.1242236,-186 L 142.1242236,-157.49068323 L 170.63354037,-157.49068323 M 33.36645963,-55.06832298 L 170.63354037,-55.06832298 M 50.26086957,-40.28571429 L 99.88819876,-40.28571429 M 50.26086957,-28.67080745 L 81.9378882,-28.67080745"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 52.37267081,-166.99378882 L 81.9378882,-166.99378882 Q 85.10559006,-166.99378882 85.10559006,-163.82608696 L 85.10559006,-154.32298137 Q 85.10559006,-151.1552795 81.9378882,-151.1552795 L 52.37267081,-151.1552795 Q 49.20496894,-151.1552795 49.20496894,-154.32298137 L 49.20496894,-163.82608696 Q 49.20496894,-166.99378882 52.37267081,-166.99378882"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 69.26708075,-106.80745342 A 30.62111801,30.62111801 0 1,0 130.50931677,-106.80745342 A 30.62111801,30.62111801 0 1,0 69.26708075,-106.80745342"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 123.11801242,-39.22981366 L 123.11801242,-27.61490683 M 136.8447205,-39.22981366 L 136.8447205,-27.61490683"/>
+</svg>

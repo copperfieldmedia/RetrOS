@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>roller</title>
+  <desc>Splatoon · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 33.34615385,-184.91025641 L 159.75641026,-162.02564103 L 149.94871795,-106.44871795 L 23.53846154,-129.33333333 L 33.34615385,-184.91025641"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 18.08974359,-157.66666667 A 10.8974359,28.33333333 0 1,0 39.88461538,-157.66666667 A 10.8974359,28.33333333 0 1,0 18.08974359,-157.66666667"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 144.5,-133.69230769 A 10.8974359,28.33333333 0 1,0 166.29487179,-133.69230769 A 10.8974359,28.33333333 0 1,0 144.5,-133.69230769"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 34.43589744,-174.01282051 L 156.48717949,-151.12820513 M 23.53846154,-140.23076923 L 149.94871795,-117.34615385"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 166.29487179,-129.33333333 L 185.91025641,-124.97435897 L 180.46153846,-89.01282051 L 119.43589744,-98.82051282 L 112.8974359,-65.03846154"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 99.82051282,-68.30769231 L 125.97435897,-62.85897436 L 115.07692308,-16 L 88.92307692,-21.44871795 L 99.82051282,-68.30769231 M 94.37179487,-38.88461538 L 120.52564103,-33.43589744"/>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Extra-Life Face</title>
+  <desc>Mega Man · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 23.45214521,-95.10891089 L 23.45214521,-120.91749175 C 23.45214521,-163.55775578 61.6039604,-186 102,-186 C 142.3960396,-186 180.54785479,-163.55775578 180.54785479,-120.91749175 L 180.54785479,-80.52145215 L 160.34983498,-62.56765677 L 160.34983498,-40.12541254 Q 102,8.12541254 43.65016502,-40.12541254 L 43.65016502,-62.56765677 L 23.45214521,-80.52145215 L 23.45214521,-95.10891089"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 77.31353135,-180.38943894 L 77.31353135,-143.35973597 L 126.68646865,-143.35973597 L 126.68646865,-180.38943894 M 45.89438944,-116.4290429 Q 102,-134.38283828 158.10561056,-116.4290429 L 158.10561056,-55.8349835 Q 102,-18.80528053 45.89438944,-55.8349835 L 45.89438944,-116.4290429 M 23.45214521,-107.45214521 L 45.89438944,-107.45214521 M 158.10561056,-107.45214521 L 180.54785479,-107.45214521"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 64.97029703,-89.49834983 A 8.97689769,19.07590759 0 1,0 82.92409241,-89.49834983 A 8.97689769,19.07590759 0 1,0 64.97029703,-89.49834983"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 121.07590759,-89.49834983 A 8.97689769,19.07590759 0 1,0 139.02970297,-89.49834983 A 8.97689769,19.07590759 0 1,0 121.07590759,-89.49834983"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 76.19141914,-49.10231023 Q 102,-32.27062706 127.80858086,-49.10231023"/>
+</svg>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Map grid</title>
+  <desc>Strategy · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 20.1875,-186 L 183.8125,-186 Q 187,-186 187,-182.8125 L 187,-19.1875 Q 187,-16 183.8125,-16 L 20.1875,-16 Q 17,-16 17,-19.1875 L 17,-182.8125 Q 17,-186 20.1875,-186 M 59.5,-186 L 59.5,-16 M 102,-186 L 102,-16 M 144.5,-186 L 144.5,-16 M 17,-143.5 L 187,-143.5 M 17,-101 L 187,-101 M 17,-58.5 L 187,-58.5 M 78.625,-58.5 L 102,-96.75 L 125.375,-58.5 L 78.625,-58.5 M 30.8125,-165.8125 A 8.5,8.5 0 1,0 47.8125,-165.8125 A 8.5,8.5 0 1,0 30.8125,-165.8125 M 151.9375,-48.9375 L 177.4375,-23.4375 M 177.4375,-48.9375 L 151.9375,-23.4375"/>
+</svg>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Orange</title>
+  <desc>Pac-Man · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 33.58536585,-84.41463415 A 68.41463415,68.41463415 0 1,0 170.41463415,-84.41463415 A 68.41463415,68.41463415 0 1,0 33.58536585,-84.41463415"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-152.82926829 Q 103.03658537,-175.63414634 122.73170732,-186 M 104.07317073,-159.04878049 Q 136.20731707,-198.43902439 168.34146341,-167.34146341 Q 139.31707317,-141.42682927 104.07317073,-159.04878049"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 64.68292683,-117.58536585 Q 48.09756098,-105.14634146 48.09756098,-86.48780488 M 136.20731707,-61.6097561 L 139.31707317,-60.57317073 M 121.69512195,-48.13414634 L 124.80487805,-47.09756098 M 144.5,-79.23170732 L 147.6097561,-78.19512195"/>
+</svg>

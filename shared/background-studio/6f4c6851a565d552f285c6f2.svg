@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Screw Attack symbol</title>
+  <desc>Metroid · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-101 A 85,85 0 1,0 187,-101 A 85,85 0 1,0 17,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 113.54320988,-172.35802469 L 60.02469136,-92.60493827 L 97.80246914,-92.60493827 L 83.11111111,-31.74074074 L 147.12345679,-114.64197531 L 109.34567901,-114.64197531 L 113.54320988,-172.35802469"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 46.38271605,-128.28395062 Q 41.13580247,-88.40740741 64.22222222,-60.07407407 M 157.61728395,-74.7654321 Q 167.0617284,-114.64197531 143.97530864,-141.92592593"/>
+</svg>

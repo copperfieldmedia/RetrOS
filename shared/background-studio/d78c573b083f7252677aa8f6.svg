@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Treasure chest</title>
+  <desc>Dungeon Crawl · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-110.5625 Q 17,-175.375 102,-175.375 Q 187,-175.375 187,-110.5625 L 187,-26.625 L 17,-26.625 L 17,-110.5625 M 17,-109.5 L 187,-109.5 M 43.5625,-152 L 43.5625,-26.625 M 160.4375,-152 L 160.4375,-26.625 M 93.5,-118 L 110.5,-118 Q 114.75,-118 114.75,-113.75 L 114.75,-80.8125 Q 114.75,-76.5625 110.5,-76.5625 L 93.5,-76.5625 Q 89.25,-76.5625 89.25,-80.8125 L 89.25,-113.75 Q 89.25,-118 93.5,-118 M 97.75,-101 A 4.25,4.25 0 1,0 106.25,-101 A 4.25,4.25 0 1,0 97.75,-101 M 102,-96.75 L 102,-87.1875"/>
+</svg>

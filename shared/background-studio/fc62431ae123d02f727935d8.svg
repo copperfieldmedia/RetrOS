@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>potion</title>
+  <desc>Power-Ups · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 81,-186 L 123,-186 Q 128,-186 128,-181 L 128,-169 Q 128,-164 123,-164 L 81,-164 Q 76,-164 76,-169 L 76,-181 Q 76,-186 81,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 83,-164 L 83,-133 C 67,-121 41,-93 41,-62 C 41,-23 71,-16 102,-16 C 133,-16 163,-23 163,-62 C 163,-93 137,-121 121,-133 L 121,-164 L 83,-164"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 45,-75 Q 68,-87 102,-75 Q 136,-63 159,-75"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 73,-54 A 6,6 0 1,0 85,-54 A 6,6 0 1,0 73,-54"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 117,-41 A 4,4 0 1,0 125,-41 A 4,4 0 1,0 117,-41"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 92,-144 L 112,-144"/>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>four-button arcade layout</title>
+  <desc>Neo Geo and SNK · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-83.71978022 A 20.54945055,20.54945055 0 1,0 58.0989011,-83.71978022 A 20.54945055,20.54945055 0 1,0 17,-83.71978022"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 58.0989011,-112.67582418 A 20.54945055,20.54945055 0 1,0 99.1978022,-112.67582418 A 20.54945055,20.54945055 0 1,0 58.0989011,-112.67582418"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102.93406593,-118.28021978 A 20.54945055,20.54945055 0 1,0 144.03296703,-118.28021978 A 20.54945055,20.54945055 0 1,0 102.93406593,-118.28021978"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 145.9010989,-100.53296703 A 20.54945055,20.54945055 0 1,0 187,-100.53296703 A 20.54945055,20.54945055 0 1,0 145.9010989,-100.53296703"/>
+</svg>

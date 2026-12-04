@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>green shell</title>
+  <desc>Super Mario · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 31.35064935,-80.02597403 C 21.41558442,-136.32467532 55.63636364,-174.96103896 102,-174.96103896 C 148.36363636,-174.96103896 182.58441558,-136.32467532 172.64935065,-80.02597403"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-80.02597403 C 40.18181818,-99.8961039 71.09090909,-98.79220779 102,-95.48051948 C 132.90909091,-98.79220779 163.81818182,-99.8961039 187,-80.02597403 L 183.68831169,-56.84415584 Q 163.81818182,-27.03896104 102,-27.03896104 Q 40.18181818,-27.03896104 20.31168831,-56.84415584 L 17,-80.02597403"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 18.1038961,-77.81818182 Q 54.53246753,-53.53246753 102,-54.63636364 Q 149.46753247,-53.53246753 185.8961039,-77.81818182"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 75.50649351,-155.09090909 L 129.5974026,-155.09090909 L 150.57142857,-116.45454545 L 125.18181818,-91.06493506 L 77.71428571,-91.06493506 L 52.32467532,-116.45454545 L 75.50649351,-155.09090909"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 75.50649351,-155.09090909 L 65.57142857,-163.92207792 M 129.5974026,-155.09090909 L 141.74025974,-162.81818182 M 52.32467532,-116.45454545 L 32.45454545,-117.55844156 M 150.57142857,-116.45454545 L 171.54545455,-117.55844156"/>
+</svg>

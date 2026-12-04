@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>item box</title>
+  <desc>Mario Kart · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 L 179.36526946,-145.28143713 L 179.36526946,-57.73652695 L 102,-16 L 24.63473054,-57.73652695 L 24.63473054,-145.28143713 L 102,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 24.63473054,-145.28143713 L 102,-102.52694611 L 179.36526946,-145.28143713 M 102,-102.52694611 L 102,-16"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 85.71257485,-159.53293413 Q 106.07185629,-172.76646707 120.32335329,-159.53293413 Q 133.55688623,-144.26347305 106.07185629,-136.11976048 L 103.01796407,-126.95808383 M 100.98203593,-117.79640719 L 100.98203593,-116.77844311"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 44.99401198,-110.67065868 C 42.95808383,-130.01197605 77.56886228,-114.74251497 78.58682635,-97.43712575 C 80.62275449,-83.18562874 63.31736527,-89.29341317 62.2994012,-74.0239521 M 62.2994012,-61.80838323 L 62.2994012,-57.73652695"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 124.39520958,-99.47305389 C 124.39520958,-117.79640719 156.97005988,-127.9760479 159.00598802,-112.70658683 C 161.04191617,-99.47305389 143.73652695,-90.31137725 142.71856287,-76.05988024 M 142.71856287,-63.84431138 L 142.71856287,-59.77245509"/>
+</svg>

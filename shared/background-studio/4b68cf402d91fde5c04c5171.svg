@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Arm Cannon</title>
+  <desc>Mega Man · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-158.6369863 L 114.80821918,-174.93835616 L 168.36986301,-152.81506849 L 168.36986301,-50.34931507 L 114.80821918,-27.06164384 L 17,-43.3630137 L 17,-158.6369863 L 17,-43.3630137 M 114.80821918,-174.93835616 L 114.80821918,-27.06164384"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 140.42465753,-101.58219178 A 23.28767123,50.06849315 0 1,0 187,-101.58219178 A 23.28767123,50.06849315 0 1,0 140.42465753,-101.58219178"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 156.7260274,-101.58219178 A 10.47945205,27.94520548 0 1,0 177.68493151,-101.58219178 A 10.47945205,27.94520548 0 1,0 156.7260274,-101.58219178"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 21.65753425,-135.34931507 L 110.15068493,-148.15753425 M 21.65753425,-70.14383562 L 110.15068493,-52.67808219 M 44.94520548,-152.81506849 L 44.94520548,-48.02054795"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 63.57534247,-121.37671233 L 85.69863014,-121.37671233 Q 90.35616438,-121.37671233 90.35616438,-116.71917808 L 90.35616438,-87.60958904 Q 90.35616438,-82.95205479 85.69863014,-82.95205479 L 63.57534247,-82.95205479 Q 58.91780822,-82.95205479 58.91780822,-87.60958904 L 58.91780822,-116.71917808 Q 58.91780822,-121.37671233 63.57534247,-121.37671233"/>
+</svg>

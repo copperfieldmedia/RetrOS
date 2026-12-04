@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Umbrella Emblem</title>
+  <desc>Resident Evil · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 67,-186 L 137,-186 L 187,-136 L 187,-66 L 137,-16 L 67,-16 L 17,-66 L 17,-136 L 67,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-101 L 67,-186 M 102,-101 L 137,-186 M 102,-101 L 187,-136 M 102,-101 L 187,-66 M 102,-101 L 137,-16 M 102,-101 L 67,-16 M 102,-101 L 17,-66 M 102,-101 L 17,-136"/>
+</svg>

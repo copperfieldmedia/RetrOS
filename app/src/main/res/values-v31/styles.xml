@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.RetrOS" parent="Theme.RetrOS.Base">
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+        <item name="android:windowSplashScreenBackground">#07101A</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher</item>
+    </style>
+</resources>

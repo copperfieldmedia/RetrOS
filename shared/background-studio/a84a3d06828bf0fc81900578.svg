@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Button</title>
+  <desc>Portal · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-72.83139535 A 85,33.60465116 0 1,0 187,-72.83139535 A 85,33.60465116 0 1,0 17,-72.83139535"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-72.83139535 L 17,-54.05232558 C 17,-35.27325581 187,-35.27325581 187,-54.05232558 L 187,-72.83139535"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 44.6744186,-85.68023256 L 44.6744186,-139.05232558 C 44.6744186,-165.73837209 159.3255814,-165.73837209 159.3255814,-139.05232558 L 159.3255814,-85.68023256 C 159.3255814,-61.95930233 44.6744186,-61.95930233 44.6744186,-85.68023256"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 44.6744186,-139.05232558 A 57.3255814,23.72093023 0 1,0 159.3255814,-139.05232558 A 57.3255814,23.72093023 0 1,0 44.6744186,-139.05232558"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 51.59302326,-99.51744186 Q 102,-78.76162791 152.40697674,-99.51744186"/>
+</svg>

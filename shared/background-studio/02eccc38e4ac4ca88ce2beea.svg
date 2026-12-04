@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Crosshair</title>
+  <desc>Vector Arcade · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-136.41666667 L 17,-186 L 66.58333333,-186 M 137.41666667,-186 L 187,-186 L 187,-136.41666667 M 187,-65.58333333 L 187,-16 L 137.41666667,-16 M 66.58333333,-16 L 17,-16 L 17,-65.58333333 M 102,-149.57142857 L 102,-113.14285714 M 102,-88.85714286 L 102,-52.42857143 M 53.42857143,-101 L 89.85714286,-101 M 114.14285714,-101 L 150.57142857,-101 M 88.8452381,-101 A 13.1547619,13.1547619 0 1,0 115.1547619,-101 A 13.1547619,13.1547619 0 1,0 88.8452381,-101"/>
+</svg>

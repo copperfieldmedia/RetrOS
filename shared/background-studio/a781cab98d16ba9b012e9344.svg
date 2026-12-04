@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Supercharge Sphere</title>
+  <desc>Doom · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-101 A 85,85 0 1,0 187,-101 A 85,85 0 1,0 17,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 67.5952381,-145.52380952 Q 102,-165.76190476 136.4047619,-145.52380952 L 149.55952381,-120.22619048 L 142.47619048,-75.70238095 L 124.26190476,-55.46428571 L 79.73809524,-55.46428571 L 61.52380952,-75.70238095 L 54.44047619,-120.22619048 L 67.5952381,-145.52380952"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 68.60714286,-119.21428571 L 88.8452381,-125.28571429 L 90.86904762,-102.01190476 L 71.64285714,-97.96428571 L 68.60714286,-119.21428571 M 115.1547619,-125.28571429 L 135.39285714,-119.21428571 L 132.35714286,-97.96428571 L 113.13095238,-102.01190476 L 115.1547619,-125.28571429 M 102,-101 L 93.9047619,-84.80952381 L 110.0952381,-84.80952381 L 102,-101 M 78.72619048,-72.66666667 L 125.27380952,-72.66666667 M 87.83333333,-78.73809524 L 87.83333333,-61.53571429 M 102,-78.73809524 L 102,-59.51190476 M 116.16666667,-78.73809524 L 116.16666667,-61.53571429"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 32.17857143,-125.28571429 L 41.28571429,-138.44047619 M 167.77380952,-141.47619048 L 175.86904762,-127.30952381 M 58.48809524,-37.25 L 70.63095238,-30.16666667 M 133.36904762,-30.16666667 L 145.51190476,-37.25"/>
+</svg>

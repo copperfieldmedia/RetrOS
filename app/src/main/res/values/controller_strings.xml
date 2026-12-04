@@ -1,0 +1,4 @@
+<resources>
+    <string name="controller_return_label">RetrOS controller return</string>
+    <string name="controller_return_description">Detect your controller button combination while a supported game launched by RetrOS is in front, then return without saving or quitting. RetroArch native exit mode closes the game using its own shortcut and disables key filtering; display management remains available. Optional Display controls can dim the phone with a touch-to-restore overlay while HDMI stays active. RetrOS observes controller buttons only during an active service shortcut session, and foreground package names. It cannot read window contents or record typed text. No input data leaves the device.</string>
+</resources>

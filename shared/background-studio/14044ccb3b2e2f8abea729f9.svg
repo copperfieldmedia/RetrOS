@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Compass</title>
+  <desc>Tomb Raider · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 28.17142857,-89.82857143 A 73.82857143,73.82857143 0 1,0 175.82857143,-89.82857143 A 73.82857143,73.82857143 0 1,0 28.17142857,-89.82857143"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 41.77142857,-89.82857143 A 60.22857143,60.22857143 0 1,0 162.22857143,-89.82857143 A 60.22857143,60.22857143 0 1,0 41.77142857,-89.82857143"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 89.37142857,-176.28571429 A 12.62857143,9.71428571 0 1,0 114.62857143,-176.28571429 A 12.62857143,9.71428571 0 1,0 89.37142857,-176.28571429"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-146.17142857 L 114.62857143,-102.45714286 L 153.48571429,-89.82857143 L 114.62857143,-77.2 L 102,-33.48571429 L 89.37142857,-77.2 L 50.51428571,-89.82857143 L 89.37142857,-102.45714286 L 102,-146.17142857"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-146.17142857 L 102,-33.48571429 M 50.51428571,-89.82857143 L 153.48571429,-89.82857143"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 97.14285714,-89.82857143 A 4.85714286,4.85714286 0 1,0 106.85714286,-89.82857143 A 4.85714286,4.85714286 0 1,0 97.14285714,-89.82857143"/>
+</svg>

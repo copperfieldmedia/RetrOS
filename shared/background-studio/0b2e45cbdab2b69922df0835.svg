@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Ornate Key</title>
+  <desc>Resident Evil · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 91.99199851,-118.01211822 C 69.88099752,-104.94652672 48.77504202,-121.02725472 53.80026952,-140.12311921 C 31.68926853,-141.12816471 30.68422303,-164.2442112 48.77504202,-171.2795297 C 54.80531502,-192.38548519 80.93649801,-189.37034869 88.97686201,-171.2795297 C 107.06768101,-179.3198937 122.1433635,-166.2543022 116.1130905,-150.17357421 C 132.1938185,-135.09789171 113.097954,-111.98184522 96.01218051,-121.02725472"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 63.85072452,-149.16852871 A 14.070637,14.070637 0 1,0 91.99199851,-149.16852871 A 14.070637,14.070637 0 1,0 63.85072452,-149.16852871"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 86.96677101,-117.00707272 L 142.24427349,-34.59334174 L 156.31491049,-44.64379674 L 149.27959199,-54.69425174 L 162.34518349,-63.73966123 L 149.27959199,-81.83048023 L 135.208955,-71.78002523 L 109.077772,-112.98689072"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 94.00208951,-107.96166322 L 111.087863,-119.01716372 M 104.05254451,-92.88598073 L 122.1433635,-104.94652672"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 156.31491049,-41.12613749 L 167.87293374,-28.56306875 L 156.31491049,-16 L 144.75688724,-28.56306875 L 156.31491049,-41.12613749"/>
+</svg>

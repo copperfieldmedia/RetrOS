@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Chequered flag</title>
+  <desc>Racing · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 27,-186 L 27,-16 M 27,-176 L 177,-176 L 177,-66 L 27,-66 L 27,-176 M 57,-176 L 57,-66 M 87,-176 L 87,-66 M 117,-176 L 117,-66 M 147,-176 L 147,-66 M 27,-148.5 L 177,-148.5 M 27,-121 L 177,-121 M 27,-93.5 L 177,-93.5 M 27,-176 L 57,-148.5 M 87,-176 L 117,-148.5 M 147,-176 L 177,-148.5 M 27,-121 L 57,-93.5 M 87,-121 L 117,-93.5 M 147,-121 L 177,-93.5 M 57,-148.5 L 87,-121 M 117,-148.5 L 147,-121 M 57,-93.5 L 87,-66 M 117,-93.5 L 147,-66"/>
+</svg>

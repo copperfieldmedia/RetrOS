@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>paddle</title>
+  <desc>Controllers · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 63.00063378,-158.34768669 L 140.99936622,-158.34768669 Q 155.62412855,-158.34768669 155.62412855,-143.72292436 L 155.62412855,-30.62476233 Q 155.62412855,-16 140.99936622,-16 L 63.00063378,-16 Q 48.37587145,-16 48.37587145,-30.62476233 L 48.37587145,-143.72292436 Q 48.37587145,-158.34768669 63.00063378,-158.34768669"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 64.9506021,-94.97371659 A 37.0493979,37.0493979 0 1,0 139.0493979,-94.97371659 A 37.0493979,37.0493979 0 1,0 64.9506021,-94.97371659"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 74.70044365,-94.97371659 A 27.29955635,27.29955635 0 1,0 129.29955635,-94.97371659 A 27.29955635,27.29955635 0 1,0 74.70044365,-94.97371659"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-122.27327294 L 102,-108.62349476"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 73.72545949,-44.27454051 L 130.27454051,-44.27454051 Q 135.14946128,-44.27454051 135.14946128,-39.39961973 L 135.14946128,-36.47466726 Q 135.14946128,-31.59974649 130.27454051,-31.59974649 L 73.72545949,-31.59974649 Q 68.85053872,-31.59974649 68.85053872,-36.47466726 L 68.85053872,-39.39961973 Q 68.85053872,-44.27454051 73.72545949,-44.27454051"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-158.34768669 L 102,-174.92241733 C 102,-193.44711628 144.89930284,-185.64724304 151.72419193,-173.94743317"/>
+</svg>

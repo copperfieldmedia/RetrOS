@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Ink Ribbon</title>
+  <desc>Resident Evil · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-122.5060241 A 37.89156627,37.89156627 0 1,0 92.78313253,-122.5060241 A 37.89156627,37.89156627 0 1,0 17,-122.5060241"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 111.21686747,-122.5060241 A 37.89156627,37.89156627 0 1,0 187,-122.5060241 A 37.89156627,37.89156627 0 1,0 111.21686747,-122.5060241"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 44.65060241,-122.5060241 A 10.24096386,10.24096386 0 1,0 65.13253012,-122.5060241 A 10.24096386,10.24096386 0 1,0 44.65060241,-122.5060241"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 138.86746988,-122.5060241 A 10.24096386,10.24096386 0 1,0 159.34939759,-122.5060241 A 10.24096386,10.24096386 0 1,0 138.86746988,-122.5060241"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 54.89156627,-160.39759036 L 149.10843373,-160.39759036 M 54.89156627,-84.61445783 L 149.10843373,-84.61445783 M 71.27710843,-86.6626506 L 89.71084337,-57.98795181 L 169.59036145,-57.98795181 L 169.59036145,-41.60240964 L 78.44578313,-41.60240964 L 51.81927711,-84.61445783"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 54.89156627,-145.03614458 L 54.89156627,-138.89156627 M 32.36144578,-122.5060241 L 38.5060241,-122.5060241 M 54.89156627,-106.12048193 L 54.89156627,-99.97590361 M 71.27710843,-122.5060241 L 77.42168675,-122.5060241 M 149.10843373,-145.03614458 L 149.10843373,-138.89156627 M 126.57831325,-122.5060241 L 132.72289157,-122.5060241 M 149.10843373,-106.12048193 L 149.10843373,-99.97590361 M 165.4939759,-122.5060241 L 171.63855422,-122.5060241"/>
+</svg>

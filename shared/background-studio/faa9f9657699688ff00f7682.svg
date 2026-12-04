@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Treasure Chest</title>
+  <desc>Dragon Quest · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-118.99166667 L 17,-141.65833333 C 17,-181.325 187,-181.325 187,-141.65833333 L 187,-118.99166667 L 17,-118.99166667"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 20.4,-118.99166667 L 183.6,-118.99166667 Q 187,-118.99166667 187,-115.59166667 L 187,-33.99166667 Q 187,-30.59166667 183.6,-30.59166667 L 20.4,-30.59166667 Q 17,-30.59166667 17,-33.99166667 L 17,-115.59166667 Q 17,-118.99166667 20.4,-118.99166667"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 44.2,-165.45833333 L 44.2,-30.59166667 M 68,-169.99166667 L 68,-30.59166667 M 136,-169.99166667 L 136,-30.59166667 M 159.8,-165.45833333 L 159.8,-30.59166667 M 18.13333333,-95.19166667 L 79.33333333,-95.19166667 M 124.66666667,-95.19166667 L 185.86666667,-95.19166667"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 85,-125.79166667 L 119,-125.79166667 Q 124.66666667,-125.79166667 124.66666667,-120.125 L 124.66666667,-81.59166667 Q 124.66666667,-75.925 119,-75.925 L 85,-75.925 Q 79.33333333,-75.925 79.33333333,-81.59166667 L 79.33333333,-120.125 Q 79.33333333,-125.79166667 85,-125.79166667"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 96.33333333,-104.25833333 A 5.66666667,5.66666667 0 1,0 107.66666667,-104.25833333 A 5.66666667,5.66666667 0 1,0 96.33333333,-104.25833333"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-98.59166667 L 102,-87.25833333"/>
+</svg>

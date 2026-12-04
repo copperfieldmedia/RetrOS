@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Ultra Ball</title>
+  <desc>Pokemon · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-101 A 85,85 0 1,0 187,-101 A 85,85 0 1,0 17,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 18.07594937,-110.6835443 L 72.94936709,-110.6835443 M 131.05063291,-110.6835443 L 185.92405063,-110.6835443 M 18.07594937,-91.3164557 L 72.94936709,-91.3164557 M 131.05063291,-91.3164557 L 185.92405063,-91.3164557"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 71.87341772,-101 A 30.12658228,30.12658228 0 1,0 132.12658228,-101 A 30.12658228,30.12658228 0 1,0 71.87341772,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 88.01265823,-101 A 13.98734177,13.98734177 0 1,0 115.98734177,-101 A 13.98734177,13.98734177 0 1,0 88.01265823,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 41.74683544,-160.17721519 L 41.74683544,-124.67088608 L 62.18987342,-124.67088608 L 62.18987342,-174.16455696 M 141.81012658,-174.16455696 L 141.81012658,-124.67088608 L 162.25316456,-124.67088608 L 162.25316456,-160.17721519"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 62.18987342,-154.79746835 L 141.81012658,-154.79746835"/>
+</svg>

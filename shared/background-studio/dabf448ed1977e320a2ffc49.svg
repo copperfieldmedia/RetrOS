@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Star Bumper</title>
+  <desc>Sonic · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-101 A 85,85 0 1,0 187,-101 A 85,85 0 1,0 17,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 32.54878049,-101 A 69.45121951,69.45121951 0 1,0 171.45121951,-101 A 69.45121951,69.45121951 0 1,0 32.54878049,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-155.93902439 L 116.62295018,-121.12676425 L 154.25011715,-117.97709219 L 125.66043041,-93.31226014 L 134.29234831,-56.55339561 L 102,-76.12195122 L 69.70765169,-56.55339561 L 78.33956959,-93.31226014 L 49.74988285,-117.97709219 L 87.37704982,-121.12676425 L 102,-155.93902439"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 L 102,-174.59756098 M 17,-101 L 28.40243902,-101 M 175.59756098,-101 L 187,-101 M 102,-27.40243902 L 102,-16"/>
+</svg>

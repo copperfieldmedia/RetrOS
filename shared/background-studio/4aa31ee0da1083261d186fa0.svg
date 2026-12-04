@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Winding road</title>
+  <desc>Racing · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 22,-16 C 22,-75 148,-63 126,-103 C 103,-142 64,-127 82,-186 M 182,-16 C 182,-98 180,-88 164,-118 C 147,-149 114,-136 120,-186 M 101,-20 C 101,-41 118,-55 134,-65 M 147,-82 Q 155,-94 147,-107 M 133,-123 L 117,-135 M 104,-153 L 102,-177"/>
+</svg>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Grass</title>
+  <desc>Pokemon · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 23.87168258,-29.89937107 C 2.48803478,-128.26415094 65.56979579,-182.79245283 184.24904107,-186 C 184.24904107,-71.59748428 129.72073919,-11.72327044 43.1169656,-22.41509434 L 23.87168258,-29.89937107"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 21.7333178,-16 L 156.45029894,-157.13207547 M 61.29306623,-56.62893082 L 53.8087895,-111.1572327 M 86.95344359,-83.35849057 L 82.67671403,-138.95597484 M 112.61382095,-110.08805031 L 110.47545617,-159.27044025 M 61.29306623,-56.62893082 L 112.61382095,-49.14465409 M 88.02262598,-83.35849057 L 142.55092787,-80.1509434 M 114.75218573,-112.22641509 L 160.7270285,-109.01886792"/>
+</svg>

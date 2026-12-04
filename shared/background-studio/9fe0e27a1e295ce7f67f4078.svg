@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Stopwatch</title>
+  <desc>Crash Bandicoot · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 30.11728395,-86.30864198 A 70.30864198,70.30864198 0 1,0 170.7345679,-86.30864198 A 70.30864198,70.30864198 0 1,0 30.11728395,-86.30864198"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 84.68518519,-186 L 116.16666667,-186 Q 120.36419753,-186 120.36419753,-181.80246914 L 120.36419753,-171.30864198 Q 120.36419753,-167.11111111 116.16666667,-167.11111111 L 84.68518519,-167.11111111 Q 80.48765432,-167.11111111 80.48765432,-171.30864198 L 80.48765432,-181.80246914 Q 80.48765432,-186 84.68518519,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 93.08024691,-167.11111111 L 93.08024691,-157.66666667 M 107.77160494,-167.11111111 L 107.77160494,-157.66666667 M 149.74691358,-142.97530864 L 163.38888889,-158.71604938 L 173.88271605,-149.27160494 L 160.24074074,-132.48148148"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 100.42592593,-141.92592593 L 100.42592593,-130.38271605 M 44.80864198,-86.30864198 L 57.40123457,-86.30864198 M 143.45061728,-86.30864198 L 156.04320988,-86.30864198 M 100.42592593,-42.2345679 L 100.42592593,-30.69135802 M 100.42592593,-119.88888889 L 100.42592593,-86.30864198 L 127.70987654,-69.51851852"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 95.17901235,-86.30864198 A 5.24691358,5.24691358 0 1,0 105.67283951,-86.30864198 A 5.24691358,5.24691358 0 1,0 95.17901235,-86.30864198"/>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Mario cap</title>
+  <desc>Super Mario · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 24.02923885,-63.64974129 C 17.38516377,-79.15258314 24.02923885,-104.62153761 38.42473486,-116.80234192 C 41.7467724,-154.45210071 68.32307272,-177.70636349 110.40221489,-175.49167179 C 151.37401121,-175.49167179 177.95031153,-150.02271732 174.62827399,-114.58765023 Q 194.56049923,-97.97746253 182.37969492,-71.40116221 L 154.69604875,-50.36159113 L 37.31738901,-50.36159113 L 24.02923885,-63.64974129"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 25.1365847,-64.75708713 C 66.10838102,-78.04523729 112.61690658,-76.93789145 154.69604875,-50.36159113 C 132.54913182,-25.9999825 68.32307272,-16.03386988 21.81454716,-40.39547851 Q 10.74108869,-50.36159113 25.1365847,-64.75708713"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 70.53776441,-115.69499608 A 36.54241294,31.0056837 0 1,0 143.62259028,-115.69499608 A 36.54241294,31.0056837 0 1,0 70.53776441,-115.69499608"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 86.04060626,-100.19215423 L 86.04060626,-131.19783793 L 107.08017735,-111.26561269 L 128.11974843,-131.19783793 L 128.11974843,-100.19215423"/>
+</svg>

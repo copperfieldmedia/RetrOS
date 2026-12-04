@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>DK tie</title>
+  <desc>Donkey Kong · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 77.27272727,-186 L 126.72727273,-186 L 137.03030303,-160.24242424 L 117.45454545,-142.72727273 L 140.12121212,-44.84848485 L 102,-16 L 63.87878788,-44.84848485 L 86.54545455,-142.72727273 L 66.96969697,-160.24242424 L 77.27272727,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 86.54545455,-142.72727273 L 117.45454545,-142.72727273 M 77.27272727,-186 L 86.54545455,-160.24242424 L 117.45454545,-160.24242424 L 126.72727273,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 80.36363636,-66.48484848 L 80.36363636,-94.3030303 L 88.60606061,-94.3030303 Q 99.93939394,-94.3030303 99.93939394,-80.90909091 Q 99.93939394,-66.48484848 88.60606061,-66.48484848 L 80.36363636,-66.48484848 M 107.15151515,-94.3030303 L 107.15151515,-66.48484848 M 124.66666667,-94.3030303 L 107.15151515,-80.90909091 L 125.6969697,-66.48484848"/>
+</svg>

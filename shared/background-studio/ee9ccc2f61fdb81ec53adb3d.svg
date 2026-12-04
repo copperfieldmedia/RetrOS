@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>coin</title>
+  <desc>Super Mario · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 40.55421687,-101 A 61.44578313,85 0 1,0 163.44578313,-101 A 61.44578313,85 0 1,0 40.55421687,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 54.89156627,-101 A 47.10843373,70.6626506 0 1,0 149.10843373,-101 A 47.10843373,70.6626506 0 1,0 54.89156627,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 98.92771084,-149.13253012 L 105.07228916,-149.13253012 Q 110.19277108,-149.13253012 110.19277108,-144.01204819 L 110.19277108,-57.98795181 Q 110.19277108,-52.86746988 105.07228916,-52.86746988 L 98.92771084,-52.86746988 Q 93.80722892,-52.86746988 93.80722892,-57.98795181 L 93.80722892,-144.01204819 Q 93.80722892,-149.13253012 98.92771084,-149.13253012"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 49.77108434,-138.89156627 Q 42.60240964,-101 49.77108434,-63.10843373"/>
+</svg>

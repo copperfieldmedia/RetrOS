@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Gem</title>
+  <desc>Crash Bandicoot · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 50.78205128,-178.37179487 L 153.21794872,-178.37179487 L 187,-130.42307692 L 102,-23.62820513 L 17,-130.42307692 L 50.78205128,-178.37179487 M 17,-130.42307692 L 187,-130.42307692 M 50.78205128,-178.37179487 L 68.21794872,-130.42307692 L 102,-23.62820513 L 135.78205128,-130.42307692 L 153.21794872,-178.37179487 M 68.21794872,-130.42307692 L 102,-178.37179487 L 135.78205128,-130.42307692"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-130.42307692 L 102,-178.37179487"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 187,-130.42307692 L 102,-178.37179487"/>
+</svg>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Master System console</title>
+  <desc>Sega Hardware · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 25,-146 L 158,-146 L 187,-114 L 187,-56 L 17,-56 L 17,-114 L 25,-146"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-114 L 187,-114"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 43,-135 L 144,-135 L 157,-120 L 35,-120 L 43,-135"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 51,-102 L 127,-102 Q 129,-102 129,-100 L 129,-90 Q 129,-88 127,-88 L 51,-88 Q 49,-88 49,-90 L 49,-100 Q 49,-102 51,-102"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 149,-103 L 170,-103 Q 172,-103 172,-101 L 172,-73 Q 172,-71 170,-71 L 149,-71 Q 147,-71 147,-73 L 147,-101 Q 147,-103 149,-103"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 155,-99 L 155,-74"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 163,-99 L 163,-74"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 33,-78 L 54,-78 Q 56,-78 56,-76 L 56,-68 Q 56,-66 54,-66 L 33,-66 Q 31,-66 31,-68 L 31,-76 Q 31,-78 33,-78"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 69,-78 L 90,-78 Q 92,-78 92,-76 L 92,-68 Q 92,-66 90,-66 L 69,-66 Q 67,-66 67,-68 L 67,-76 Q 67,-78 69,-78"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 21,-63 L 182,-63"/>
+</svg>

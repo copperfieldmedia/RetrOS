@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Ammunition Crate</title>
+  <desc>Metal Slug · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-148.94871795 L 158.66666667,-148.94871795 L 187,-177.28205128 L 45.33333333,-177.28205128 L 17,-148.94871795 L 17,-24.71794872 L 158.66666667,-24.71794872 L 187,-53.05128205 L 187,-177.28205128 L 17,-148.94871795 M 158.66666667,-148.94871795 L 158.66666667,-24.71794872"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-117.34615385 L 158.66666667,-117.34615385 M 17,-58.5 L 158.66666667,-58.5 M 45.33333333,-148.94871795 L 45.33333333,-25.80769231 M 130.33333333,-148.94871795 L 130.33333333,-25.80769231 M 158.66666667,-117.34615385 L 187,-145.67948718 M 158.66666667,-58.5 L 187,-86.83333333"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 74.75641026,-123.88461538 L 102,-123.88461538 Q 104.17948718,-123.88461538 104.17948718,-121.70512821 L 104.17948718,-80.29487179 Q 104.17948718,-78.11538462 102,-78.11538462 L 74.75641026,-78.11538462 Q 72.57692308,-78.11538462 72.57692308,-80.29487179 L 72.57692308,-121.70512821 Q 72.57692308,-123.88461538 74.75641026,-123.88461538"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 81.29487179,-90.1025641 L 81.29487179,-108.62820513 L 87.83333333,-117.34615385 L 95.46153846,-108.62820513 L 95.46153846,-90.1025641 L 81.29487179,-90.1025641"/>
+</svg>

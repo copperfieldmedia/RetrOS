@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Frightened Ghost</title>
+  <desc>Pac-Man · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 21.41558442,-16 L 21.41558442,-109.83116883 C 21.41558442,-156.19480519 54.53246753,-186 102,-186 C 149.46753247,-186 182.58441558,-156.19480519 182.58441558,-109.83116883 L 182.58441558,-16 L 156.09090909,-40.28571429 L 129.5974026,-16 L 102,-40.28571429 L 74.4025974,-16 L 47.90909091,-40.28571429 L 21.41558442,-16"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 65.57142857,-117.55844156 A 7.72727273,9.93506494 0 1,0 81.02597403,-117.55844156 A 7.72727273,9.93506494 0 1,0 65.57142857,-117.55844156"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 122.97402597,-117.55844156 A 7.72727273,9.93506494 0 1,0 138.42857143,-117.55844156 A 7.72727273,9.93506494 0 1,0 122.97402597,-117.55844156"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 46.80519481,-72.2987013 L 61.15584416,-85.54545455 L 75.50649351,-72.2987013 L 89.85714286,-85.54545455 L 104.20779221,-72.2987013 L 118.55844156,-85.54545455 L 132.90909091,-72.2987013 L 147.25974026,-85.54545455 L 158.2987013,-74.50649351"/>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Ghost Outline</title>
+  <desc>Pac-Man · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 21.41558442,-16 L 21.41558442,-109.83116883 C 21.41558442,-156.19480519 54.53246753,-186 102,-186 C 149.46753247,-186 182.58441558,-156.19480519 182.58441558,-109.83116883 L 182.58441558,-16 L 156.09090909,-40.28571429 L 129.5974026,-16 L 102,-40.28571429 L 74.4025974,-16 L 47.90909091,-40.28571429 L 21.41558442,-16"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 55.63636364,-114.24675325 A 18.76623377,26.49350649 0 1,0 93.16883117,-114.24675325 A 18.76623377,26.49350649 0 1,0 55.63636364,-114.24675325"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 114.14285714,-114.24675325 A 18.76623377,26.49350649 0 1,0 151.67532468,-114.24675325 A 18.76623377,26.49350649 0 1,0 114.14285714,-114.24675325"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 74.4025974,-110.93506494 A 6.62337662,11.03896104 0 1,0 87.64935065,-110.93506494 A 6.62337662,11.03896104 0 1,0 74.4025974,-110.93506494"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 132.90909091,-110.93506494 A 6.62337662,11.03896104 0 1,0 146.15584416,-110.93506494 A 6.62337662,11.03896104 0 1,0 132.90909091,-110.93506494"/>
+</svg>

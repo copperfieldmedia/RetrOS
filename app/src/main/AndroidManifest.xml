@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <queries>
+        <package android:name="com.oplus.games"/>
+        <package android:name="com.coloros.smartsidebar"/>
+        <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
+        <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/></intent>
+        <package android:name="app.gamenative"/><package android:name="com.winlator"/>
+        <package android:name="com.retroarch" /><package android:name="com.retroarch.aarch64" /><package android:name="com.retroarch.ra32" />
+        <package android:name="org.ppsspp.ppsspp" /><package android:name="org.ppsspp.ppssppgold" />
+        <package android:name="org.dolphinemu.dolphinemu" />
+        <package android:name="xyz.aethersx2.android" />
+    </queries>
+    <application android:name=".RetrosApplication" android:allowNativeHeapPointerTagging="false" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules" android:label="RetrOS" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:banner="@drawable/banner" android:theme="@style/Theme.RetrOS" android:supportsRtl="true" android:usesCleartextTraffic="false">
+        <service android:name=".input.ReturnToFrontendService" android:label="@string/controller_return_label" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/controller_return_service"/>
+        </service>
+        <service android:name=".transfer.TransferService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <service android:name=".online.ArtworkService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <receiver android:name=".display.DisplayRecoveryReceiver" android:exported="false" />
+        <receiver android:name=".startup.StartupReceiver" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+        </receiver>
+        <activity android:name=".startup.RecoveryActivity" android:process=":recovery" android:taskAffinity="org.retros.console.recovery" android:exported="false" android:launchMode="singleTop" android:label="RetrOS recovery" />
+        <activity android:name=".emulation.runtime.NativeGameActivity" android:excludeFromRecents="true" android:process=":emulation" android:taskAffinity="org.retros.console.emulation" android:exported="false" android:launchMode="singleTop" android:label="RetrOS game" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|density" />
+        <activity android:name=".startup.HomeEntryActivity" android:process=":recovery" android:taskAffinity="org.retros.console.home" android:exported="true" android:launchMode="singleTask" android:label="RetrOS">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.HOME" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+        </activity>
+        <provider android:name=".display.DisplayBridgeProvider" android:authorities="org.retros.console.displaybridge" android:exported="true" android:permission="android.permission.DUMP" android:grantUriPermissions="false" />
+        <provider android:name=".emulation.runtime.NativeControlProvider" android:authorities="org.retros.console.nativecontrol" android:exported="false" android:grantUriPermissions="false" />
+        <activity android:name=".HdmiConsoleActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="org.retros.console.hdmi" android:launchMode="singleTop" android:configChanges="keyboard|keyboardHidden|navigation" />
+        <activity android:name=".MainActivity" android:exported="true" android:configChanges="keyboard|keyboardHidden|navigation" >
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Hylian Shield</title>
+  <desc>The Legend of Zelda · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 L 172,-162 L 165,-89 Q 154,-46 102,-16 Q 50,-46 39,-89 L 32,-162 L 102,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-172 L 157,-153 L 151,-93 Q 142,-60 102,-32 Q 62,-60 53,-93 L 47,-153 L 102,-172"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-156 L 81,-120 L 123,-120 L 102,-156"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 92,-138 L 112,-138 L 102,-120 L 92,-138"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-110 L 102,-53 M 102,-90 L 89,-99 L 82,-111 L 66,-114 L 72,-98 L 86,-88 L 74,-84 L 63,-92 L 71,-73 L 90,-69 L 102,-58 M 102,-90 L 115,-99 L 122,-111 L 138,-114 L 132,-98 L 118,-88 L 130,-84 L 141,-92 L 133,-73 L 114,-69 L 102,-58"/>
+</svg>

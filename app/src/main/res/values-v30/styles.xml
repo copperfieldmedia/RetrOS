@@ -1,0 +1,7 @@
+<resources>
+    <!-- Starting windows are created before Activity/Compose can inspect the display.
+         Fill their background on every display; phone content restores its safe insets. -->
+    <style name="Theme.RetrOS" parent="Theme.RetrOS.Base">
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+</resources>

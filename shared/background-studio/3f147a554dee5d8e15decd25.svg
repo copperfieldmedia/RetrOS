@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Health Bar</title>
+  <desc>Street Fighter · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-140.3902439 L 187,-140.3902439 L 173.52439024,-86.48780488 L 30.47560976,-86.48780488 L 17,-140.3902439"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 39.80487805,-127.95121951 L 170.41463415,-127.95121951 L 163.15853659,-98.92682927 L 47.06097561,-98.92682927 L 39.80487805,-127.95121951 M 131.02439024,-127.95121951 L 131.02439024,-98.92682927 M 146.57317073,-127.95121951 L 146.57317073,-98.92682927"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 29.43902439,-70.93902439 L 80.23170732,-70.93902439 M 123.76829268,-70.93902439 L 174.56097561,-70.93902439"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-82.34146341 L 113.40243902,-71.97560976 L 102,-61.6097561 L 90.59756098,-71.97560976 L 102,-82.34146341"/>
+</svg>

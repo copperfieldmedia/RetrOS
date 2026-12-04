@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Grapple</title>
+  <desc>Tomb Raider · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 96.03508772,-186 L 107.96491228,-186 L 107.96491228,-99.50877193 L 132.81871345,-131.32163743 L 148.7251462,-116.40935673 L 115.91812865,-78.63157895 L 115.91812865,-61.73099415 L 88.08187135,-61.73099415 L 88.08187135,-78.63157895 L 55.2748538,-116.40935673 L 71.18128655,-131.32163743 L 96.03508772,-99.50877193 L 96.03508772,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 58.25730994,-116.40935673 L 29.42690058,-156.1754386 L 29.42690058,-112.43274854 L 71.18128655,-79.62573099 M 145.74269006,-116.40935673 L 174.57309942,-156.1754386 L 174.57309942,-112.43274854 L 132.81871345,-79.62573099"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-61.73099415 C 102,-41.84795322 49.30994152,-51.78947368 42.35087719,-30.9122807 C 35.39181287,-10.03508772 100.01169591,-16 123.87134503,-27.92982456 C 145.74269006,-37.87134503 167.61403509,-29.91812865 172.58479532,-16"/>
+</svg>

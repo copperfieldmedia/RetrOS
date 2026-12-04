@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Spellbook</title>
+  <desc>Dragon Quest · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-172.31766382 Q 57.32051282,-189.75356125 102,-167.95868946 Q 146.67948718,-189.75356125 187,-172.31766382 L 187,-32.83048433 Q 144.5,-48.08689459 102,-21.93304843 Q 59.5,-48.08689459 17,-32.83048433 L 17,-172.31766382 M 102,-167.95868946 L 102,-21.93304843"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 30.07692308,-154.88176638 Q 62.76923077,-164.68945869 87.83333333,-152.7022792 M 30.07692308,-56.8048433 Q 62.76923077,-67.7022792 87.83333333,-54.62535613 M 116.16666667,-54.62535613 Q 145.58974359,-66.61253561 171.74358974,-56.8048433"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 57.32051282,-130.90740741 L 64.36640014,-114.45139317 L 82.19429863,-112.83554418 L 68.72099798,-101.04931908 L 72.69335788,-83.59465525 L 57.32051282,-92.76638177 L 41.94766776,-83.59465525 L 45.92002766,-101.04931908 L 32.44672701,-112.83554418 L 50.2746255,-114.45139317 L 57.32051282,-130.90740741"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 121.61538462,-115.65099715 A 25.06410256,25.06410256 0 1,0 171.74358974,-115.65099715 A 25.06410256,25.06410256 0 1,0 121.61538462,-115.65099715"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 146.67948718,-152.7022792 L 146.67948718,-142.89458689 M 146.67948718,-88.40740741 L 146.67948718,-78.5997151 M 111.80769231,-115.65099715 L 119.43589744,-115.65099715 M 173.92307692,-115.65099715 L 181.55128205,-115.65099715"/>
+</svg>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Shield</title>
+  <desc>Dungeon Crawl · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 L 176.31137725,-160.5508982 L 176.31137725,-106.5988024 Q 172.23952096,-50.61077844 102,-16 Q 31.76047904,-50.61077844 27.68862275,-106.5988024 L 27.68862275,-160.5508982 L 102,-186 M 102,-166.65868263 L 156.97005988,-147.31736527 L 156.97005988,-105.58083832 Q 151.88023952,-64.86227545 102,-37.37724551 Q 52.11976048,-64.86227545 47.02994012,-105.58083832 L 47.02994012,-147.31736527 L 102,-166.65868263"/>
+</svg>

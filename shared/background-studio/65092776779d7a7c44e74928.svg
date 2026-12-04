@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>podium</title>
+  <desc>Achievements · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 19,-90 L 73,-90 L 73,-128 L 131,-128 L 131,-72 L 185,-72 L 185,-16 L 19,-16 L 19,-90"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 73,-90 L 73,-16"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 131,-72 L 131,-16"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 L 108.46563778,-170.89918694 L 124.82535639,-169.41640786 L 112.46162168,-158.60081306 L 116.10684606,-142.58359214 L 102,-151 L 87.89315394,-142.58359214 L 91.53837832,-158.60081306 L 79.17464361,-169.41640786 L 95.53436222,-170.89918694 L 102,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 96,-98 L 103,-105"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 103,-105 L 103,-58"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 94,-58 L 112,-58"/>
+</svg>

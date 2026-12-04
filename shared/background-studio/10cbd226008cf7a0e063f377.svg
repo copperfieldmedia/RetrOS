@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Kirby outline</title>
+  <desc>Kirby · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 48.38144443,-80.37938543 C 31.77910829,-115.53727372 43.49840439,-157.53141806 80.60950869,-171.20393017 C 114.79078897,-184.87644228 156.78493331,-165.34428213 163.62118937,-129.20978583 C 180.2235255,-133.11621786 192.9194296,-116.51388173 184.12995753,-101.86476161 L 164.59779737,-77.44956141"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 48.38144443,-80.37938543 C 35.68554032,-76.4729534 15.17677216,-87.21564149 17.12998817,-103.81797762 C 19.08320419,-118.46709774 29.82589228,-123.35013778 39.59197236,-120.42031376"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 59.12413252,-54.98757723 C 42.52179638,-63.7770493 22.98963622,-56.94079324 23.96624423,-41.31506512 C 25.91946024,-23.73612097 53.26448447,-20.80629695 72.79664463,-37.40863308 M 123.58026104,-37.40863308 C 143.1124212,-20.80629695 170.45744542,-23.73612097 172.41066144,-41.31506512 C 173.38726945,-56.94079324 153.85510929,-63.7770493 137.25277315,-54.98757723"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 54.24109248,-72.56652137 C 70.84342861,-41.31506512 125.53347706,-33.50220105 151.90189327,-64.75365731"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 84.51594072,-120.42031376 A 5.85964805,16.60233614 0 1,0 96.23523682,-120.42031376 A 5.85964805,16.60233614 0 1,0 84.51594072,-120.42031376"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 111.86096494,-120.42031376 A 5.85964805,16.60233614 0 1,0 123.58026104,-120.42031376 A 5.85964805,16.60233614 0 1,0 111.86096494,-120.42031376"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 94.2820208,-89.16885751 Q 104.04810088,-78.42616942 113.81418096,-89.16885751"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 61.07734853,-92.09868153 A 8.78947207,3.90643203 0 1,0 78.65629267,-92.09868153 A 8.78947207,3.90643203 0 1,0 61.07734853,-92.09868153"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 128.46330108,-92.09868153 A 8.78947207,3.90643203 0 1,0 146.04224522,-92.09868153 A 8.78947207,3.90643203 0 1,0 128.46330108,-92.09868153"/>
+</svg>

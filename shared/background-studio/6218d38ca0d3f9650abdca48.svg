@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>squid silhouette</title>
+  <desc>Splatoon · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 C 86,-166 56,-147 32,-115 L 59,-109 L 53,-73 C 40,-53 42,-30 54,-18 L 72,-39 L 77,-16 L 96,-39 L 102,-18 L 114,-38 L 131,-17 L 137,-40 L 153,-21 C 165,-41 162,-58 151,-75 L 145,-109 L 172,-115 C 148,-147 118,-166 102,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 71,-104 C 69,-121 88,-128 101,-114 C 114,-128 134,-121 133,-104 L 129,-81 Q 116,-65 102,-81 Q 87,-65 75,-81 L 71,-104"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 82,-98 A 5,11 0 1,0 92,-98 A 5,11 0 1,0 82,-98"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 112,-98 A 5,11 0 1,0 122,-98 A 5,11 0 1,0 112,-98"/>
+</svg>

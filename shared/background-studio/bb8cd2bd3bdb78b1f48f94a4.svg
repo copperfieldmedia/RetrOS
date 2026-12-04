@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Chequered Flag</title>
+  <desc>Hot Wheels · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 24.5,-16 L 24.5,-184 M 25.5,-174 C 64.5,-193 96.5,-160 131.5,-178 L 179.5,-186 L 179.5,-77 C 139.5,-55 106.5,-90 70.5,-71 L 25.5,-64 L 25.5,-174"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 25.5,-138 C 64.5,-157 96.5,-124 131.5,-142 L 179.5,-150 M 25.5,-101 C 64.5,-120 96.5,-87 131.5,-105 L 179.5,-113 M 62.5,-179 L 62.5,-69 M 101.5,-170 L 101.5,-76 M 140.5,-180 L 140.5,-70"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 28.5,-168 L 57.5,-145 M 66.5,-140 L 96.5,-111 M 107.5,-166 L 134.5,-146 M 145.5,-144 L 174.5,-119 M 28.5,-94 L 57.5,-74 M 107.5,-99 L 134.5,-78 M 145.5,-179 L 174.5,-155"/>
+</svg>

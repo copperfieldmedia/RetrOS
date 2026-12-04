@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Shield Symbol</title>
+  <desc>Halo · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 Q 139.88571429,-159.77142857 173.88571429,-165.6 L 173.88571429,-105.37142857 C 171.94285714,-65.54285714 143.77142857,-34.45714286 102,-16 C 60.22857143,-34.45714286 32.05714286,-65.54285714 30.11428571,-105.37142857 L 30.11428571,-165.6 Q 64.11428571,-159.77142857 102,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-167.54285714 Q 133.08571429,-147.14285714 155.42857143,-150.05714286 L 155.42857143,-105.37142857 Q 153.48571429,-64.57142857 102,-37.37142857 Q 50.51428571,-64.57142857 48.57142857,-105.37142857 L 48.57142857,-150.05714286 Q 70.91428571,-147.14285714 102,-167.54285714"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 107.82857143,-137.42857143 L 76.74285714,-92.74285714 L 99.08571429,-92.74285714 L 90.34285714,-63.6 L 128.22857143,-109.25714286 L 106.85714286,-109.25714286 L 107.82857143,-137.42857143"/>
+</svg>

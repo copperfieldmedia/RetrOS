@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Warthog Silhouette</title>
+  <desc>Halo · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-82.22093023 L 30.8372093,-107.91860465 L 72.34883721,-107.91860465 L 89.15116279,-140.53488372 L 124.73255814,-140.53488372 L 147.46511628,-104.95348837 L 178.10465116,-99.02325581 L 187,-72.3372093 L 170.19767442,-60.47674419 L 26.88372093,-60.47674419 L 17,-82.22093023"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 21.94186047,-57.51162791 A 27.6744186,27.6744186 0 1,0 77.29069767,-57.51162791 A 27.6744186,27.6744186 0 1,0 21.94186047,-57.51162791"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 36.76744186,-57.51162791 A 12.84883721,12.84883721 0 1,0 62.46511628,-57.51162791 A 12.84883721,12.84883721 0 1,0 36.76744186,-57.51162791"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 122.75581395,-57.51162791 A 27.6744186,27.6744186 0 1,0 178.10465116,-57.51162791 A 27.6744186,27.6744186 0 1,0 122.75581395,-57.51162791"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 137.58139535,-57.51162791 A 12.84883721,12.84883721 0 1,0 163.27906977,-57.51162791 A 12.84883721,12.84883721 0 1,0 137.58139535,-57.51162791"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 86.18604651,-136.58139535 L 102.98837209,-103.96511628 L 144.5,-103.96511628 M 102,-133.61627907 L 102,-104.95348837 M 77.29069767,-94.08139535 L 125.72093023,-94.08139535 M 127.69767442,-140.53488372 L 127.69767442,-165.24418605 L 154.38372093,-172.1627907 L 159.3255814,-164.25581395 L 135.60465116,-154.37209302 L 135.60465116,-126.69767442 M 26.88372093,-99.02325581 L 58.51162791,-97.04651163 M 30.8372093,-79.25581395 L 61.47674419,-79.25581395"/>
+</svg>

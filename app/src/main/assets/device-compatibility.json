@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "policy": "Candidate records are not detected capabilities or tested performance profiles.",
+  "devices": [
+    {"id": "pixel-6", "name": "Google Pixel 6", "status": "unverified-candidate", "evidence": [], "externalVideo": "unknown", "headlessBoot": "unknown", "pcRuntimePerformance": "unknown"},
+    {"id": "teclast-m40-pro", "name": "Teclast M40 Pro", "status": "unverified-candidate", "evidence": [], "externalVideo": "unknown", "headlessBoot": "unknown", "pcRuntimePerformance": "unknown"},
+    {"id": "oppo-find-x2-pro", "name": "OPPO Find X2 Pro", "status": "unverified-candidate", "evidence": [], "externalVideo": "unknown", "headlessBoot": "unknown", "pcRuntimePerformance": "unknown"}
+  ]
+}

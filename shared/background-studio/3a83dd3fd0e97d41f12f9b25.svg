@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>arcade credit counter</title>
+  <desc>Neo Geo and SNK · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 26.6835443,-166.63291139 L 177.3164557,-166.63291139 Q 187,-166.63291139 187,-156.94936709 L 187,-45.05063291 Q 187,-35.36708861 177.3164557,-35.36708861 L 26.6835443,-35.36708861 Q 17,-35.36708861 17,-45.05063291 L 17,-156.94936709 Q 17,-166.63291139 26.6835443,-166.63291139"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 36.36708861,-150.49367089 L 167.63291139,-150.49367089 Q 170.86075949,-150.49367089 170.86075949,-147.26582278 L 170.86075949,-73.02531646 Q 170.86075949,-69.79746835 167.63291139,-69.79746835 L 36.36708861,-69.79746835 Q 33.13924051,-69.79746835 33.13924051,-73.02531646 L 33.13924051,-147.26582278 Q 33.13924051,-150.49367089 36.36708861,-150.49367089"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 63.91139241,-139.73417722 L 75.3164557,-139.73417722 L 86.72151899,-128.32911392 L 86.72151899,-94.11392405 L 75.3164557,-82.70886076 L 63.91139241,-82.70886076 L 52.50632911,-94.11392405 L 52.50632911,-128.32911392 L 63.91139241,-139.73417722 M 58.20886076,-94.11392405 L 81.01898734,-128.32911392 M 103.82911392,-139.73417722 L 138.0443038,-139.73417722 L 120.93670886,-111.22151899 L 138.0443038,-111.22151899 L 138.0443038,-94.11392405 L 126.63924051,-82.70886076 L 103.82911392,-82.70886076"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 37.44303797,-51.50632911 L 72.94936709,-51.50632911"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 150.41772152,-53.65822785 A 6.4556962,6.4556962 0 1,0 163.32911392,-53.65822785 A 6.4556962,6.4556962 0 1,0 150.41772152,-53.65822785"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 89.08860759,-55.81012658 L 124.59493671,-55.81012658"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 89.08860759,-47.20253165 L 124.59493671,-47.20253165"/>
+</svg>

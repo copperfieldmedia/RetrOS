@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Crafting Table</title>
+  <desc>Minecraft · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 L 181,-144 L 181,-58 L 102,-16 L 23,-58 L 23,-144 L 102,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 23,-144 L 102,-102 L 181,-144 M 102,-102 L 102,-16 M 49,-158 L 128,-116 M 76,-172 L 155,-130 M 49,-130 L 128,-172 M 76,-116 L 155,-158 M 40,-133 L 40,-49 M 84,-111 L 84,-27 M 120,-111 L 120,-27 M 164,-133 L 164,-49"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 51,-102 L 72,-91 L 72,-68 L 62,-73 L 62,-50 M 134,-90 L 153,-100 L 153,-77 L 142,-71 L 142,-50"/>
+</svg>

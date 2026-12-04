@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Bob-omb</title>
+  <desc>Super Mario · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 36.76744186,-85.18604651 A 52.38372093,52.38372093 0 1,0 141.53488372,-85.18604651 A 52.38372093,52.38372093 0 1,0 36.76744186,-85.18604651"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 73.3372093,-148.44186047 L 105.95348837,-148.44186047 Q 108.91860465,-148.44186047 108.91860465,-145.47674419 L 108.91860465,-134.60465116 Q 108.91860465,-131.63953488 105.95348837,-131.63953488 L 73.3372093,-131.63953488 Q 70.37209302,-131.63953488 70.37209302,-134.60465116 L 70.37209302,-145.47674419 Q 70.37209302,-148.44186047 73.3372093,-148.44186047"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 87.1744186,-148.44186047 C 84.20930233,-162.27906977 92.11627907,-174.13953488 108.91860465,-170.18604651 L 119.79069767,-178.09302326"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 137.58139535,-95.06976744 L 160.31395349,-95.06976744 L 160.31395349,-107.91860465 L 172.1744186,-107.91860465 L 172.1744186,-72.3372093 L 160.31395349,-72.3372093 L 160.31395349,-85.18604651 L 141.53488372,-85.18604651"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 31.8255814,-29.8372093 A 27.6744186,13.8372093 0 1,0 87.1744186,-29.8372093 A 27.6744186,13.8372093 0 1,0 31.8255814,-29.8372093"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 89.15116279,-29.8372093 A 27.6744186,13.8372093 0 1,0 144.5,-29.8372093 A 27.6744186,13.8372093 0 1,0 89.15116279,-29.8372093"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 70.37209302,-95.06976744 A 3.95348837,11.86046512 0 1,0 78.27906977,-95.06976744 A 3.95348837,11.86046512 0 1,0 70.37209302,-95.06976744 M 98.04651163,-95.06976744 A 3.95348837,11.86046512 0 1,0 105.95348837,-95.06976744 A 3.95348837,11.86046512 0 1,0 98.04651163,-95.06976744"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 116.8255814,-178.09302326 L 130.6627907,-178.09302326 M 120.77906977,-185.01162791 L 120.77906977,-171.1744186 M 112.87209302,-186 L 127.69767442,-171.1744186"/>
+</svg>

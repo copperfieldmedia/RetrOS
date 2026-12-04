@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Candle</title>
+  <desc>Castlevania · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 78.75595238,-125.28571429 L 129.35119048,-125.28571429 Q 132.38690476,-125.28571429 132.38690476,-122.25 L 132.38690476,-38.26190476 Q 132.38690476,-35.22619048 129.35119048,-35.22619048 L 78.75595238,-35.22619048 Q 75.7202381,-35.22619048 75.7202381,-38.26190476 L 75.7202381,-122.25 Q 75.7202381,-125.28571429 78.75595238,-125.28571429"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 75.7202381,-113.14285714 Q 85.83928571,-94.92857143 94.94642857,-115.16666667 Q 105.06547619,-129.33333333 113.16071429,-109.0952381 Q 122.26785714,-91.89285714 132.38690476,-111.11904762"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 104.05357143,-127.30952381 C 67.625,-143.5 88.875,-167.78571429 104.05357143,-186 C 108.10119048,-164.75 135.42261905,-146.53571429 104.05357143,-127.30952381 M 104.05357143,-126.29761905 L 104.05357143,-114.1547619"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 58.51785714,-33.20238095 L 149.58928571,-33.20238095 L 159.70833333,-16 L 48.39880952,-16 L 58.51785714,-33.20238095 M 67.625,-63.55952381 Q 45.36309524,-61.53571429 44.35119048,-41.29761905 Q 43.33928571,-23.08333333 59.5297619,-23.08333333"/>
+</svg>

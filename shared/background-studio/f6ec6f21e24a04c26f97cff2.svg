@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Heart Container</title>
+  <desc>The Legend of Zelda · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-22.01866647 C 70.125,-47.51866647 17,-84.70616647 17,-133.58116647 C 17,-188.83116647 83.9375,-194.14366647 102,-152.70616647 C 120.0625,-194.14366647 187,-188.83116647 187,-133.58116647 C 187,-84.70616647 133.875,-47.51866647 102,-22.01866647"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-44.33116647 C 79.05,-62.69116647 40.8,-89.46616647 40.8,-124.65616647 C 40.8,-164.43616647 88.995,-168.26116647 102,-138.42616647 C 115.005,-168.26116647 163.2,-164.43616647 163.2,-124.65616647 C 163.2,-89.46616647 124.95,-62.69116647 102,-44.33116647"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-152.70616647 L 102,-177.14366647 M 31.875,-163.33116647 L 49.9375,-145.26866647 M 172.125,-163.33116647 L 154.0625,-145.26866647 M 102,-22.01866647 L 102,-43.26866647"/>
+</svg>

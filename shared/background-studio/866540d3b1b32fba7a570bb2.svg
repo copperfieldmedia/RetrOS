@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Power Bomb</title>
+  <desc>Metroid · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-101 A 85,85 0 1,0 187,-101 A 85,85 0 1,0 17,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 57.26315789,-173.69736842 L 71.80263158,-146.85526316 L 132.19736842,-146.85526316 L 146.73684211,-173.69736842 M 29.30263158,-145.73684211 L 56.14473684,-131.19736842 L 56.14473684,-70.80263158 L 29.30263158,-56.26315789 M 57.26315789,-28.30263158 L 71.80263158,-55.14473684 L 132.19736842,-55.14473684 L 146.73684211,-28.30263158 M 174.69736842,-56.26315789 L 147.85526316,-70.80263158 L 147.85526316,-131.19736842 L 174.69736842,-145.73684211"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 62.85526316,-101 A 39.14473684,39.14473684 0 1,0 141.14473684,-101 A 39.14473684,39.14473684 0 1,0 62.85526316,-101"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 87.46052632,-113.30263158 L 87.46052632,-86.46052632 L 116.53947368,-86.46052632 L 116.53947368,-113.30263158 L 87.46052632,-113.30263158 M 89.69736842,-113.30263158 L 95.28947368,-124.48684211 L 108.71052632,-124.48684211 L 114.30263158,-113.30263158"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 94.17105263,-99.88157895 L 96.40789474,-99.88157895 M 107.59210526,-99.88157895 L 109.82894737,-99.88157895"/>
+</svg>

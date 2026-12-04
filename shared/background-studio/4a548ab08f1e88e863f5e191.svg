@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Dragon Egg</title>
+  <desc>Spyro · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 102,-186 C 77.56886228,-186 34.81437126,-120.8502994 31.76047904,-78.09580838 C 26.67065868,-32.28742515 63.31736527,-16 102,-16 C 140.68263473,-16 177.32934132,-32.28742515 172.23952096,-78.09580838 C 169.18562874,-120.8502994 126.43113772,-186 102,-186"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 35.83233533,-90.31137725 L 65.35329341,-111.68862275 L 88.76646707,-88.2754491 L 114.21556886,-111.68862275 L 141.7005988,-87.25748503 L 169.18562874,-105.58083832"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 65.35329341,-143.24550898 A 12.21556886,19.34131737 0 1,0 89.78443114,-143.24550898 A 12.21556886,19.34131737 0 1,0 65.35329341,-143.24550898"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 114.21556886,-56.71856287 A 14.25149701,10.17964072 0 1,0 142.71856287,-56.71856287 A 14.25149701,10.17964072 0 1,0 114.21556886,-56.71856287"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 55.17365269,-53.66467066 A 9.16167665,12.21556886 0 1,0 73.49700599,-53.66467066 A 9.16167665,12.21556886 0 1,0 55.17365269,-53.66467066"/>
+</svg>

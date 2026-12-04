@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="5 -198 194 194">
+  <title>Maze Corner</title>
+  <desc>Pac-Man · retrOS outline collection. Reference-matched 4.08-unit stroke.</desc>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 17,-186 L 17,-64.41059603 Q 17,-16 65.41059603,-16 L 187,-16 M 44.01986755,-186 L 44.01986755,-64.41059603 Q 44.01986755,-43.01986755 65.41059603,-43.01986755 L 187,-43.01986755"/>
+  <path style="stroke:currentColor;stroke-width:4.08;stroke-linecap:round;stroke-linejoin:round;fill:none" d="M 90.17880795,-186 L 90.17880795,-109.44370861 Q 90.17880795,-91.43046358 108.19205298,-91.43046358 L 187,-91.43046358 M 117.1986755,-186 L 117.1986755,-124.0794702 Q 117.1986755,-118.45033113 122.82781457,-118.45033113 L 187,-118.45033113"/>
+</svg>
