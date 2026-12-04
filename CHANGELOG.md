@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 preview 2
+
+- Set the main and highlight colours with a controller or touch colour wheel. The highlight colours focus rings, active tabs, raised surfaces and the ends of primary buttons. Scale the interface from 75% to 200%.
+- The Backups page groups each export with its matching restore action. Buttons wrap on narrow displays. Home, Library and Settings buttons share a single rounded outline for the fill and press effect.
+- Nintendo 3DS can display the main screen full size with an optional second-screen inset. A controller hotkey switches to a thumbstick stylus.
+- Windows CI preserves upstream line endings when verifying the native cores.
+
 ## 0.3.0 development — CPS-2 arcade games — 2026-12-03
 
 - Play Dingoo CPS-2 games directly from the Arcade library using the bundled ARM64 MAME 2016 core. The scanner recognises loose `.cp2` files and games wrapped individually in ZIP or 7z. The Windows companion accepts the same files.
@@ -28,7 +35,7 @@
 - Add selectable native performance overlays, phone-display controls with capability checks, and right-thumbstick page/modal scrolling.
 - Integrate source-built ARM64 PPSSPP, Flycast and melonDS DS, and Wii through official Dolphin. New profiles remain experimental; Dreamcast retail/VMU testing awaits supplied ROMs.
 - Correct PSP system-dialog assets, DS touch/control layout, Wii automatic controller-profile persistence and motion passthrough. Fix Dolphin reopening in the same process after exit.
-- Pass 594 release tests across 95 suites, zero lint errors, native ABI contracts and actual APK/signature/resource checks. Independent final critic: 8.2/10, development-phase PASS. See the [phase review](docs/home-studio-phase-review.md) for device evidence and remaining limits.
+- Pass 594 release tests across 95 suites, zero lint errors, native ABI contracts and actual APK/signature/resource checks. Independent final critic: 8.2/10, development-phase PASS. See the phase review for device evidence and remaining limits.
 
 ## 0.3.0 development — native polish and 3D cores — 2026-11-26
 
@@ -48,7 +55,7 @@
 - Source identity is base HEAD `daad46d1d14c769b3471c91429cf897651e9bb9d` plus the November 26 working-tree changes, not that commit alone. Matching source archive/rebuild awaits the physical retest and documentation freeze.
 - The actual signed APK passes independent signature, component-boundary, native ELF, 16 KiB ZIP, catalogue and licence checks. All 26 native libraries and the binary manifest remain byte-identical to `4d319…`.
 - The exact release passes a preserving disposable-emulator update with four complete game rows and five save hashes unchanged. Normal unsafe-ZIP Play shows **Stopped** and the unsafe-path error, returns to the same Game page and leaves Library usable; original diagnostic rows/saves remain unchanged and no escaped/staged fixture remains.
-- Work stopped at the user's request. Remaining required local work and separate operational handoffs are listed in [the November 26 handoff](docs/native-phase-handoff-20261126.md).
+- Work stopped at the user's request. Remaining required local work and separate operational handoffs are listed in the November 26 handoff.
 - On the installed `4d319…` candidate, Save and return after the failed HDMI reconnect restored the same scrolled GBC detail on independent 1280 × 800 HDMI display 5. RetrOS was selected as default Home through Android's normal chooser; the optional monitor remains off and native controller-focus recovery remains unverified.
 
 ## 0.3.0 development — native hardware follow-up — 2026-11-26

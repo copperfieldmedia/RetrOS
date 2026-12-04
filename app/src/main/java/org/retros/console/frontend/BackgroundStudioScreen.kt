@@ -93,8 +93,13 @@ import org.retros.console.theme.*
             "Appearance"->item {Panel(Modifier.fillMaxWidth()) {
                 SettingToggle("Icons","Draw the selected icon pool.",s.enabled){change(s.copy(enabled=it))}
                 ChoiceRow("Colours",listOf("Theme","Classic","Custom","Cycle"),s.colourMode.replaceFirstChar {it.uppercase()}){change(s.copy(colourMode=it.lowercase()))}
-                if(s.colourMode=="custom")StudioColours(s.palette){change(s.copy(palette=it))}
-                StudioColours(listOf(s.backgroundColor),"Background colour"){change(s.copy(backgroundColor=it.first()))}
+                val colours = listOf("Background colour" to s.backgroundColor) + if (s.colourMode == "custom")
+                    s.palette.mapIndexed { index, hex -> "Palette ${index + 1}" to hex } else emptyList()
+                ColourWheelEditor(colours) { index, hex ->
+                    val current = draft.studio
+                    change(if (index == 0) current.copy(backgroundColor=hex)
+                        else current.copy(palette=current.palette.mapIndexed { n, previous -> if (n == index - 1) hex else previous }))
+                }
                 SettingSlider("Density",s.density.toFloat(),0f..64f,{change(s.copy(density=it.toInt()))},"${s.count(lowMemory)} visible / ${s.density} requested",1f)
                 SettingSlider("Smallest icon",s.sizeMin,16f..220f,{change(s.copy(sizeMin=it,sizeMax=maxOf(it,s.sizeMax)))},"${s.sizeMin.toInt()}",2f)
                 SettingSlider("Largest icon",s.sizeMax,16f..220f,{change(s.copy(sizeMax=it,sizeMin=minOf(it,s.sizeMin)))},"${s.sizeMax.toInt()}",2f)
@@ -125,10 +130,3 @@ import org.retros.console.theme.*
     }
 }
 
-@Composable private fun StudioColours(colours: List<String>,label: String="Palette",change: (List<String>)->Unit) {
-    var draft by remember(colours){mutableStateOf(colours)}
-    var error by remember{mutableStateOf(false)}
-    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {draft.forEachIndexed {index,colour->org.retros.console.theme.ConsoleTextField(colour,{value->draft=draft.toMutableList().also {it[index]=value.take(7)};error=false},label={Text(if(draft.size==1)label else "$label ${index+1}")},singleLine=true,isError=error,modifier=Modifier.weight(1f).consoleTextNavigation())}}
-    ConsoleButton("Apply $label",{if(draft.all {it.matches(Regex("#[0-9a-fA-F]{6}"))})change(draft.map {it.uppercase()}) else error=true})
-    if(error)Text("Use # followed by six hexadecimal digits.",color=LocalTokens.current.error)
-}

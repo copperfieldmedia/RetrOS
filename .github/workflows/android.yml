@@ -1,5 +1,8 @@
 name: Android
-on: [push, pull_request]
+on:
+  push:
+    branches: ['**']
+  pull_request:
 jobs:
   verify:
     runs-on: windows-2025
@@ -8,12 +11,24 @@ jobs:
       CMAKE_BUILD_PARALLEL_LEVEL: '2'
       RETROS_NATIVE_JOBS: '2'
     steps:
-      - run: git config --global core.longpaths true
+      - name: Preserve byte-exact native sources on Windows
+        shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          # git init copies info/attributes before checkout, above nested upstream attributes.
+          $template = Join-Path $env:RUNNER_TEMP 'retros-git-template'
+          New-Item -ItemType Directory -Force (Join-Path $template 'info') | Out-Null
+          Set-Content (Join-Path $template 'info/attributes') 'native/cores/** -text -eol -filter -ident -working-tree-encoding' -Encoding ascii
+          git config --global init.templateDir $template
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '21'}
       - uses: actions/setup-python@v6
         with: {python-version: '3.10.11'}
+      - name: Check links in the public documentation
+        run: python scripts/check-public-links.py
       - uses: android-actions/setup-android@v3
         with: {packages: 'platform-tools'} # v3 defaults include the retired "tools" package.
       - name: Install the pinned Android native toolchain

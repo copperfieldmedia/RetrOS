@@ -134,8 +134,8 @@ import kotlin.math.*
     Switch(value,change,Modifier.pressResponse(source).consoleFocusOutline(focused,RoundedCornerShape(18.dp))
         .semantics {contentDescription=label},interactionSource=source)
 }
-@Composable fun SettingSlider(title: String,value: Float,range: ClosedFloatingPointRange<Float>,onChange: (Float)->Unit,display: String="${(value*100).toInt()}%",increment: Float=.01f) {
-    Column { Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) { Text(title,color=LocalTokens.current.text); Text(display,color=LocalTokens.current.accentText) }; ControllerSlider(title,value,onChange,range,increment=increment) }
+@Composable fun SettingSlider(title: String,value: Float,range: ClosedFloatingPointRange<Float>,onChange: (Float)->Unit,display: String="${(value*100).toInt()}%",increment: Float=.01f,centre: Float?=null) {
+    Column { Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) { Text(title,color=LocalTokens.current.text); Text(display,color=LocalTokens.current.accentText) }; ControllerSlider(title,value,onChange,range,increment=increment,centre=centre) }
 }
 @Composable fun EmptyPanel(title: String,detail: String,action: String?=null,onAction: ()->Unit={}) {
     Panel(Modifier.fillMaxWidth()) { SectionTitle(title,detail); if(action!=null) ConsoleButton(action,onAction,primary=true) }

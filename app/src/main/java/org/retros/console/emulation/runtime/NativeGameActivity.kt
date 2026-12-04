@@ -28,6 +28,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -46,6 +49,7 @@ import org.retros.console.frontend.presentationDisplay
 import org.retros.console.frontend.rememberFrontendDisplays
 import org.retros.console.input.ControllerBindings
 import org.retros.console.input.ControllerConfig
+import org.retros.console.input.NativeHotkeys
 import org.retros.console.input.consoleKeyEvent
 import org.retros.console.theme.ConsoleTheme
 import org.retros.console.theme.LocalTokens
@@ -116,21 +120,32 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
     private var shaderMessage by mutableStateOf("")
     private var shaderRetry by mutableIntStateOf(0)
     private val inputRouter=NativeInputRouter(HostSettings.allowedInputKeys)
+    private var stylusFocused by mutableStateOf(false)
+    private var stylusChord = emptySet<Int>()
+    private var stylusChordDown = false
+    private var suppressedStylusKeys = emptySet<Int>()
+    private var pendingSelect = false
     private val padMappers=mutableMapOf<Int,org.retros.console.input.NativePadMapper>()
     private val menuAxisClicks=org.retros.console.input.NativeMenuAxisClicks()
     private val analogSystem get()=::snapshot.isInitialized && snapshot.optString("system") in setOf("n64","psx","ps1","gc","gamecube","psp","dreamcast","wii","wiiu","nds","n3ds")
     private fun padMapper(device: InputDevice)=padMappers.getOrPut(device.id) {org.retros.console.input.NativePadMapper(org.retros.console.input.NativeControllerProfiles.load(this,device))}
     private fun syncPad(device: InputDevice) {
         val mapper=padMapper(device);val keys=mapper.keys()
-        (HostSettings.allowedInputKeys+combo).forEach {inputRouter.gamepadKey(device.id,it,it in keys)}
+        (HostSettings.allowedInputKeys+combo+stylusChord).forEach {inputRouter.gamepadKey(device.id,it,it in keys)}
         val lx=mapper.axis("lx",MotionEvent.AXIS_X);val ly=mapper.axis("ly",MotionEvent.AXIS_Y)
         val rx=mapper.axis("rx",MotionEvent.AXIS_Z);val ry=mapper.axis("ry",MotionEvent.AXIS_RZ)
         if(listOf(lx,ly,rx,ry,mapper.trigger(true),mapper.trigger(false)).any {kotlin.math.abs(it)>host.deadZone})inputRouter.claimGamepad(device.id)
         inputRouter.gamepadMotion(device.id,if(analogSystem && snapshot.optString("system")!="nds" && !overlay)0f else lx,if(analogSystem && snapshot.optString("system")!="nds" && !overlay)0f else ly,mapper.hat(MotionEvent.AXIS_HAT_X),mapper.hat(MotionEvent.AXIS_HAT_Y))
         if(analogSystem && ::session.isInitialized && inputRouter.snapshot().assignedGamepadId==device.id) {
             fun filtered(v: Float)=if(kotlin.math.abs(v)<=host.deadZone)0f else (kotlin.math.abs(v)-host.deadZone)/(1f-host.deadZone)*if(v<0)-1f else 1f
-            session.analog(filtered(lx),filtered(ly),filtered(rx),filtered(ry))
-            session.triggers(mapper.trigger(true),mapper.trigger(false))
+            if (stylusFocused) {
+                val left = lx*lx+ly*ly >= rx*rx+ry*ry
+                session.analog(0f,0f,filtered(if(left) lx else rx),filtered(if(left) ly else ry))
+                session.triggers(0f,0f)
+            } else {
+                session.analog(filtered(lx),filtered(ly),filtered(rx),filtered(ry))
+                session.triggers(mapper.trigger(true),mapper.trigger(false))
+            }
         }
     }
     private val dialogs=mutableSetOf<Window>()
@@ -276,7 +291,7 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
             }
         }
     }
-    private fun configureHost(){host=HostSettingsLayers.resolve(owner.hostLayers.orEmpty()).settings;inputRouter.configure(HostSettings.allowedInputKeys+combo,host.deadZone);releaseInput();if(::session.isInitialized)session.configure(host)}
+    private fun configureHost(){host=HostSettingsLayers.resolve(owner.hostLayers.orEmpty()).settings;inputRouter.configure(HostSettings.allowedInputKeys+combo+stylusChord,host.deadZone);releaseInput();if(::session.isInitialized)session.configure(host)}
     private fun changeHost(value: HostSettings?){
         val layers=owner.hostLayers.orEmpty().toMutableMap();val delta=if(value!=null)HostSettingsLayers.diff(host,value) else HostSettingsPatch()
         if(value==null)layers.remove(hostScope) else layers[hostScope]=HostSettingsLayers.merge(layers[hostScope] ?: HostSettingsPatch(),delta)
@@ -336,9 +351,11 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
                 return
             }
             owner.register(applicationContext,nativeToken)
-            theme=ThemeSpec.parse(snapshot.getString("theme"));scale=snapshot.optDouble("scale",1.0).toFloat().also {require(it.isFinite() && it in 1f..2f)}
+            theme=ThemeSpec.parse(snapshot.getString("theme"));scale=snapshot.optDouble("scale",1.0).toFloat().also {require(it.isFinite() && it in org.retros.console.display.interfaceScaleRange)}
             displayMode=NativeWindowDisplayMode(this,NativeDisplayPreferences.parse(snapshot.optJSONObject("display")))
             combo=snapshot.getJSONArray("combo").let {a->require(a.length() in 2..3);(0 until a.length()).map {a.getInt(it).also {code->require(code in ControllerBindings.buttons)}}.toSet()}
+            stylusChord = if (core.id == "azahar") NativeHotkeys.buttons(
+                snapshot.optString(NativeHotkeys.STYLUS, NativeHotkeys.defaults.getValue(NativeHotkeys.STYLUS))) else emptySet()
             ControllerBindings.config.value=ControllerConfig(confirm=snapshot.getInt("confirm"),back=snapshot.getInt("back"),menu=snapshot.getInt("menu"),
                 previous=snapshot.optInt("previous",KeyEvent.KEYCODE_BUTTON_L1),next=snapshot.optInt("next",KeyEvent.KEYCODE_BUTTON_R1),combo=combo)
             if(owner.hostLayers==null)owner.hostLayers=snapshot.getJSONObject("hostLayers").let {j->require(j.length()<=CoreSettingsLayer.entries.size);j.keys().asSequence().associate {name->CoreSettingsLayer.valueOf(name) to HostSettingsLayers.parsePatch(j.getString(name))}}
@@ -412,7 +429,12 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
         else {closing.exit();watchShutdown()}
     }
     private fun showMenu() {if(::session.isInitialized){stateLoadTicket=null;incomingState=null;releaseInput();session.pause();if(!overlay)menuFocusGeneration++;overlay=true;owner.menuOpened=true}}
-    private fun releaseInput(){org.retros.console.input.ControllerPageScroll.releaseStick();menuAxisClicks.reset();padMappers.values.forEach {it.clear()};inputRouter.releaseAll();comboLatched=false;axis.reset();if(::session.isInitialized){session.input(0);session.analog(0f,0f,0f,0f);session.triggers(0f,0f)}}
+    private fun setStylusFocus(active: Boolean) {
+        if (active == stylusFocused) return
+        stylusFocused = active
+        session.threeDsStylusFocus(active, owner.effectiveOptions.toMap())
+    }
+    private fun releaseInput(){setStylusFocus(false);stylusChordDown=false;pendingSelect=false;suppressedStylusKeys=emptySet();org.retros.console.input.ControllerPageScroll.releaseStick();menuAxisClicks.reset();padMappers.values.forEach {it.clear()};inputRouter.releaseAll();comboLatched=false;captureKeys=emptySet();axis.reset();if(::session.isInitialized){session.input(0);session.analog(0f,0f,0f,0f);session.triggers(0f,0f)}}
     override fun onResume(){super.onResume();resumed=true;displayMode?.resume();input.registerInputDeviceListener(this,null);refreshControllers(trackReconnect=false);if(::session.isInitialized)session.foreground(window.decorView.hasWindowFocus());reportDisplay()}
     override fun onPause(){cancelControllerRecovery();cancelDisplayReattachment();resumed=false;displayMode?.pause();releaseInput();if(::session.isInitialized){session.foreground(false);showMenu()};audioFocus.release();input.unregisterInputDeviceListener(this);reportDisplay();super.onPause()}
     override fun onDestroy(){if(captureDelegate.isInitialized()){if(::session.isInitialized)session.captureAudio=null;gameCapture.close()};cancelControllerRecovery();cancelDisplayReattachment();destroyed=true;displayMode?.pause();reports.removeCallbacksAndMessages(null);audioFocus.close();super.onDestroy()}
@@ -454,7 +476,14 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
     override fun onInputDeviceAdded(deviceId: Int){refreshControllers();android.util.Log.i("RetrOSDisplay","Native controller added; connected=$controllerConnected; focus=${hasWindowFocus()}; resumed=$resumed; paused=$overlay")}
     override fun onInputDeviceChanged(deviceId: Int){padMappers.remove(deviceId);inputRouter.releaseDevice(deviceId);refreshControllers()}
     override fun onInputDeviceRemoved(deviceId: Int){org.retros.console.input.ControllerPageScroll.reset();padMappers.remove(deviceId);inputRouter.removeDevice(deviceId);refreshControllers();showMenu();android.util.Log.i("RetrOSDisplay","Native controller removed; connected=$controllerConnected; focus=${hasWindowFocus()}; resumed=$resumed")}
-    private fun updateInput(){if(::session.isInitialized){val state=inputRouter.snapshot();session.input(host.buttonMask(state.pressedKeys) or host.axisMask(state.axisX,state.axisY) or state.touchBits)}}
+    private fun updateInput(){
+        if(!::session.isInitialized)return
+        val state=inputRouter.snapshot()
+        val padKeys=state.gamepadKeys-suppressedStylusKeys
+        val keys=state.keyboardKeys + if(pendingSelect)padKeys-KeyEvent.KEYCODE_BUTTON_SELECT else padKeys
+        if(stylusFocused)session.input(if(ControllerBindings.config.value.confirm in keys) 1 shl 15 else 0)
+        else session.input(host.buttonMask(keys) or host.axisMask(state.axisX,state.axisY) or state.touchBits)
+    }
     internal fun controllerMenuKey(event: KeyEvent): KeyEvent? {
         if(!org.retros.console.input.NativeControllerProfiles.isPad(event.device))return event
         val code=padMapper(event.device!!).canonicalKey(event.keyCode) ?: return null
@@ -522,13 +551,27 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
     }
     private fun updateHotkeyAndInput() {
         val pressed=inputRouter.snapshot().gamepadKeys
+        suppressedStylusKeys = suppressedStylusKeys.intersect(pressed)
         val active=setOf("capture_screenshot","capture_video").filter {kind->
             val keys=snapshot.optString(kind).split(',').mapNotNull(String::toIntOrNull).toSet()
             keys.size==2 && pressed.containsAll(keys)
         }.toSet()
+        val complete=pressed.containsAll(combo)
+        val focusDown=stylusChord.isNotEmpty() && pressed.containsAll(stylusChord)
+        val select=KeyEvent.KEYCODE_BUTTON_SELECT
+        // Select is the default shortcut modifier. Deliver a solo tap on release so opening
+        // the touchscreen cannot also open a game's inventory or advance its title screen.
+        if(pendingSelect && select !in pressed && !stylusFocused && !overlay)
+            session.input(host.buttonMask(setOf(select)))
+        pendingSelect=!stylusFocused && select in stylusChord && select !in suppressedStylusKeys &&
+            pressed.size==1 && select in pressed
+        if(!complete && active.isEmpty() && focusDown && !stylusChordDown && !overlay && session.status.value.ready) {
+            suppressedStylusKeys = suppressedStylusKeys + pressed
+            setStylusFocus(!stylusFocused)
+        }
+        stylusChordDown=focusDown
         for(kind in active-captureKeys)capture(kind)
         captureKeys=active
-        val complete=pressed.containsAll(combo)
         if(complete && !comboLatched){comboLatched=true;showMenu()} else updateInput()
         if(!complete)comboLatched=false
     }
@@ -560,6 +603,7 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
                 })}
             } else key(sessionGeneration) {
                 val state by session.status.collectAsStateWithLifecycle()
+                val controller by ControllerBindings.config.collectAsStateWithLifecycle()
                 val savedStates by session.savedStates.collectAsStateWithLifecycle()
                 val ps2Patches by session.ps2Patches.collectAsStateWithLifecycle()
                 val menuFocus=remember {FocusRequester()}
@@ -583,6 +627,21 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
                 val effectiveOptions=remember(sessionGeneration){owner.effectiveOptions.apply {
                     if(owner.optionsSession!==session){clear();snapshot.getJSONObject("options").let {j->j.keys().forEach {key->put(key,j.getString(key))}};owner.optionsSession=session}
                 }}
+                fun changeCoreOption(key:String,value:String) {
+                    if(resettingCore)return
+                    val restart=core.coreOptions.byKey.getValue(key).restartRequired
+                    if(!restart)session.coreOption(key,value)
+                    effectiveOptions[key]=value
+                    coreOptionMessage=if(restart)"Saving for the next launch…" else "Saving for this game…"
+                    NativeControlClient.coreProfile(applicationContext,nativeToken,core,key,value){ok->
+                        coreOptionMessage=when {
+                            ok && restart -> "Saved for this game. Relaunch to apply."
+                            ok -> "Applied and saved for this game."
+                            restart -> "Could not save this change. Please try again."
+                            else -> "Applied for this session. Could not save for future launches."
+                        }
+                    }
+                }
                 val recordPermission=android.Manifest.permission.RECORD_AUDIO
                 val requestMic=androidx.activity.compose.rememberLauncherForActivityResult(
                     androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { granted ->
@@ -594,7 +653,8 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
                     val gameSystem=snapshot.optString("system",core.systems.first())
                     val touchLayout=if(gameSystem=="wii")when(state.inputLayout){2->"wii-sideways";3->"wii-classic";4->"wii-remote";else->"wii"} else gameSystem
                     val touchHeight=minOf(maxHeight*.35f,220.dp)
-                    val reserveTouch=gameSystem in setOf("nds","n3ds") && !controllerConnected && !overlay
+                    val full3ds=core.id=="azahar" && effectiveOptions["citra_layout_option"] in setOf("single_screen","picture_in_picture")
+                    val reserveTouch=(gameSystem=="nds" || (gameSystem=="n3ds" && !full3ds)) && !controllerConnected && !overlay
                     val videoTop=if(reserveTouch)with(density){64.dp.toPx()}.toInt() else 0
                     val availableHeight=if(reserveTouch)(constraints.maxHeight-videoTop-with(density){touchHeight.toPx()}.toInt()).coerceAtLeast(1) else constraints.maxHeight.coerceAtLeast(1)
                     val coreAspect=if(core.id=="armsx2" && effectiveOptions["armsx2_aspect_ratio"]=="Stretch")
@@ -619,16 +679,30 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
                             shaderMessage=notice
                         })
                     if(!overlay && state.error==null) {
-                        if(gameSystem in setOf("nds","n3ds","wii","wiiu"))NativeGamePointer(gameSystem,videoModifier){x,y,pressed,mouse->session.pointer(x,y,pressed,mouse && gameSystem=="n3ds")}
-                        NativeMetricsOverlay(state,host,core.id)
-                        Row(Modifier.align(Alignment.TopEnd).padding(start=12.dp,end=12.dp,top=maxOf(12.dp,touchEdge)),
-                            verticalAlignment=Alignment.CenterVertically) {org.retros.console.frontend.BatteryStatus();ConsoleButton("Menu",::showMenu)}
-                        if(!controllerConnected)NativeTouchControls(touchLayout,Modifier.align(Alignment.BottomCenter).fillMaxWidth().absolutePadding(left=touchEdge).height(if(reserveTouch)touchHeight else minOf(maxHeight*.55f,240.dp)),
-                            n64Alternate=effectiveOptions["mupen64plus-alt-map"]=="True",onAnalog={lx,ly,rx,ry->session.analog(lx,ly,rx,ry)}) {mask->
-                            repeat(16){inputRouter.touchButton(it,mask and (1 shl it)!=0)};updateInput()
+                        val left=(constraints.maxWidth-viewport.width)/2
+                        val top=videoTop+(availableHeight-viewport.height)/2
+                        val inputArea=IntRect(left,top,left+viewport.width,top+viewport.height)
+                        val controlHeight=if(reserveTouch)touchHeight else minOf(maxHeight*.55f,240.dp)
+                        val noticeTop=if(maxWidth<600.dp)58.dp else 12.dp
+                        val tileAtTopRight=full3ds && (stylusFocused || effectiveOptions["citra_layout_option"]=="picture_in_picture") &&
+                            effectiveOptions["citra_pip_corner"]=="top_right"
+                        Box(if(full3ds)Modifier.fillMaxSize().threeDsPointer(inputArea,session::pointer) else Modifier.fillMaxSize()) {
+                            if(full3ds)Box(videoModifier.semantics {contentDescription="3DS touchscreen"})
+                            else if(gameSystem in setOf("nds","n3ds","wii","wiiu"))NativeGamePointer(gameSystem,videoModifier){x,y,pressed,mouse->session.pointer(x,y,pressed,mouse && gameSystem=="n3ds")}
+                            NativeMetricsOverlay(state,host,core.id)
+                            Row(Modifier.align(if(tileAtTopRight)Alignment.TopStart else Alignment.TopEnd).padding(start=12.dp,end=12.dp,top=maxOf(12.dp,touchEdge)),
+                                horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {
+                                if(stylusFocused) Text("Stylus · "+ControllerBindings.label(controller.confirm)+" to tap",
+                                    Modifier.background(token.background,androidx.compose.foundation.shape.RoundedCornerShape(16.dp)).padding(horizontal=10.dp,vertical=4.dp),color=token.secondaryText)
+                                org.retros.console.frontend.BatteryStatus();ConsoleButton("Menu",::showMenu)
+                            }
+                            if(!controllerConnected)NativeTouchControls(touchLayout,Modifier.align(Alignment.BottomCenter).fillMaxWidth().absolutePadding(left=touchEdge).height(controlHeight),
+                                n64Alternate=effectiveOptions["mupen64plus-alt-map"]=="True",passThroughUnused=full3ds,onAnalog={lx,ly,rx,ry->session.analog(lx,ly,rx,ry)}) {mask->
+                                repeat(16){inputRouter.touchButton(it,mask and (1 shl it)!=0)};updateInput()
+                            }
+                            if(state.ready && !exitPending) AchievementCapsule(session.achievementNotices,
+                                Modifier.align(Alignment.TopCenter).padding(start=8.dp,end=8.dp,top=noticeTop))
                         }
-                        if(state.ready && !exitPending) AchievementCapsule(session.achievementNotices,
-                            Modifier.align(Alignment.TopCenter).padding(start=8.dp,end=8.dp,top=if(maxWidth<600.dp)58.dp else 12.dp))
                     }
                     org.retros.console.theme.MenuPresence(overlay || !state.ready || state.error!=null || exitPending) {
                         val playable=state.ready && state.error==null && !exitPending && switchPending==null
@@ -698,17 +772,7 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
                                                 ConsoleButton("Allow device microphone",{requestMic.launch(recordPermission)},compact=true)
                                         }
                                         if(coreOptionMessage.isNotBlank())Text(coreOptionMessage,color=token.secondaryText)
-                                        NativeCoreOptionsPanel(core.coreOptions,effectiveOptions){key,value->
-                                            if(resettingCore)return@NativeCoreOptionsPanel
-                                            val restart=core.coreOptions.byKey.getValue(key).restartRequired
-                                            if(!restart)session.coreOption(key,value)
-                                            effectiveOptions[key]=value
-                                            coreOptionMessage=if(restart)"Restart required · saving for the next launch…" else "Applied · saving for this game…"
-                                            NativeControlClient.coreProfile(applicationContext,nativeToken,core,key,value){ok->
-                                                coreOptionMessage=if(ok)if(restart)"Saved for this game. Exit and relaunch to apply." else "Applied and saved for this game."
-                                                    else if(restart)"Could not save this restart change. Please try again." else "Applied to this session; could not save for future launches."
-                                            }
-                                        }
+                                        NativeCoreOptionsPanel(core.coreOptions,effectiveOptions,::changeCoreOption)
                                     }else{
                                     if(menuPage=="Game patches" && core.id=="azahar") {
                                         ConsoleButton("Core options",{menuPage="Core"},compact=true)
@@ -730,6 +794,10 @@ class NativeGameActivity: ComponentActivity(),InputManager.InputDeviceListener {
                                             if(patches.groups.any {it.cheat} && effectiveOptions["armsx2_cheats"]!="enabled")Text("Enable cheats in Core options → Patches to select individual cheats.")
                                         }
                                     }else if(menuPage=="Display") {
+                                        if(core.id=="azahar") {
+                                            ThreeDsScreenPanel(core.coreOptions,effectiveOptions,stylusChord,ControllerBindings.label(controller.confirm),::changeCoreOption)
+                                            if(coreOptionMessage.isNotBlank())Text(coreOptionMessage,color=token.secondaryText)
+                                        }
                                         NativePhoneDisplayPanel(nativeToken)
                                     }else if(menuPage=="States") {
                                         if("serialize" in core.capabilities)org.retros.console.frontend.SavedStatesPanel(savedStates,{loadAndPlay(it.request())},session::deleteState,session::renameState,session::save,compact=true,loadEnabled=stateLoadTicket==null)

@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>RetrOS Companion</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>0.3.0.2</Version>
     <Description>Local game transfers from Windows to Android RetrOS</Description>
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>

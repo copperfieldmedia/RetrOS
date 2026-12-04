@@ -8,7 +8,7 @@
   "sourceArchive": {
     "method": "Pinned Git tree with an individually hashed Android source snapshot",
     "tree": "28412a40855a176ecf86dc30c2bdb6c9c111d1b5",
-    "sha256": "b7aa3a6e4d84d6495f976f9338d26aeec07921b4d740c37ffa02261851365dea"
+    "sha256": "5e0a5c8cc8e6deb51e9b249cdba9d264d5433c8c2d27386e7079d06a013f9db1"
   },
   "dependencies": [
     {
@@ -120,6 +120,7 @@
   "sourceModifications": [
     "Embedded EGL/GLES and software renderers; no built-in key blob.",
     "Pinned archive build identity, Android libc compatibility, sandboxed storage choices and title-ID lookup for patches.",
-    "Omit unused frontends, firmware keys, binaries and development fixtures."
+    "Omit unused frontends, firmware keys, binaries and development fixtures.",
+    "Compose a touch-aware picture-in-picture viewport and resolve only the visible 3DS LCDs and stereo eyes."
   ]
 }

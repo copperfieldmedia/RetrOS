@@ -10,6 +10,7 @@
 namespace LibRetro {
 
 enum CStickFunction { Both, CStick, Touchscreen };
+enum class TileCorner { TopLeft, TopRight, BottomLeft, BottomRight };
 
 struct CoreSettings {
 
@@ -28,6 +29,9 @@ struct CoreSettings {
     bool enable_touch_pointer_timeout;
 
     std::string swap_screen_mode;
+    bool picture_in_picture = false;
+    unsigned tile_width_percent = 30;
+    TileCorner tile_corner = TileCorner::TopLeft;
 
     bool enable_motion;
 

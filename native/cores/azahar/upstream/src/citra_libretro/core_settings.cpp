@@ -481,12 +481,28 @@ static constexpr retro_core_option_v2_definition option_definitions[] = {
         config::category::layout,
         {
             { "default", "Default Top-Bottom" },
-            { "single_screen", "Single Screen Only" },
+            { "single_screen", "Full screen" },
+            { "picture_in_picture", "Full screen + second-screen tile" },
             { "large_screen", "Large Screen, Small Screen" },
             { "side_by_side", "Side by Side" },
             { nullptr, nullptr }
         },
         "default"
+    },
+    {
+        "citra_pip_corner", "Second-screen tile position", "Tile position",
+        "Choose a corner of the main screen for the picture-in-picture tile.",
+        nullptr, config::category::layout,
+        { {"top_left", "Top left"}, {"top_right", "Top right"},
+          {"bottom_left", "Bottom left"}, {"bottom_right", "Bottom right"}, {nullptr, nullptr} },
+        "top_left"
+    },
+    {
+        "citra_pip_width", "Second-screen tile size", "Tile size",
+        "Set the tile width as a percentage of the main screen. Both screens keep their original proportions.",
+        nullptr, config::category::layout,
+        { {"20", "Small (20%)"}, {"30", "Medium (30%)"}, {"40", "Large (40%)"}, {nullptr, nullptr} },
+        "30"
     },
     {
         config::layout::swap_screen,
@@ -1015,7 +1031,7 @@ static void ParseGraphicsOptions(void) {
 }
 
 static Settings::LayoutOption GetLayoutOption(const std::string& name) {
-    if (name == "single_screen" || name == "Single Screen Only")
+    if (name == "single_screen" || name == "Single Screen Only" || name == "picture_in_picture")
         return Settings::LayoutOption::SingleScreen;
     if (name == "large_screen" || name == "Large Screen, Small Screen")
         return Settings::LayoutOption::LargeScreen;
@@ -1041,8 +1057,16 @@ static Settings::StereoRenderOption GetStereoRenderOption(const std::string& nam
 }
 
 static void ParseLayoutOptions(void) {
-    Settings::values.layout_option =
-        GetLayoutOption(LibRetro::FetchVariable(config::layout::layout_option, "default"));
+    const auto layout = LibRetro::FetchVariable(config::layout::layout_option, "default");
+    Settings::values.layout_option = GetLayoutOption(layout);
+    settings.picture_in_picture = layout == "picture_in_picture";
+    const auto size = LibRetro::FetchVariable("citra_pip_width", "30");
+    settings.tile_width_percent = size == "20" ? 20 : size == "40" ? 40 : 30;
+    const auto corner = LibRetro::FetchVariable("citra_pip_corner", "top_left");
+    if (corner == "bottom_right") settings.tile_corner = TileCorner::BottomRight;
+    else if (corner == "bottom_left") settings.tile_corner = TileCorner::BottomLeft;
+    else if (corner == "top_right") settings.tile_corner = TileCorner::TopRight;
+    else settings.tile_corner = TileCorner::TopLeft;
 
     Settings::values.render_3d =
         GetStereoRenderOption(LibRetro::FetchVariable(config::layout::render_3d, "off"));

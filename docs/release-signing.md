@@ -1,5 +1,7 @@
 # Local release signing
 
+Test-record filenames below refer to the development checkout.
+
 `prepare-release-signing.ps1` creates the local RetrOS release identity. `build-release.ps1` verifies that identity, builds a signed APK, runs release unit tests/lint by default, and verifies its certificate and 16 KiB ZIP alignment. These scripts neither publish nor install the APK. The existing development debug keystore and debug signing configuration remain unchanged.
 
 Use Windows PowerShell 7 and a JDK (the Android Studio JBR is the default). From the project root:
@@ -59,7 +61,7 @@ Creation reads the existing PKCS12, password, public certificate and metadata in
 
 `SigningRecoveryProbe.java` runs separately, accepts only a decrypted bounded stream on standard input, loads PKCS12 in memory, checks the exact public certificate, and signs/verifies a fresh random challenge. It rejects a changed challenge. It takes no signing-directory or DPAPI input and never writes the recovered keystore/password. The wrapper also rejects a wrong recovery identity, incorrect expected certificate, truncated ciphertext and tampered ciphertext. Process memory remains accessible to sufficiently privileged local tools; buffer clearing is not a claim of secure erasure of operating-system memory or SSD history.
 
-The local proof passed with certificate `02f78b16e0d5b6249711780664328b4a0489e1358d46446e1df29aa1c78128da`, including a separate Verify invocation supplied an absent original directory. Evidence is [creation/unchanged originals](../artifacts/signing-portable-recovery-created.json), [independent recovery and negative checks](../artifacts/signing-portable-recovery.json), and [disposable rehearsal](../artifacts/signing-portable-fixture-test.json). These reports contain public fingerprints and booleans, not secrets. This is a local cryptographic recovery proof, not a claim that a second physical machine has been tested.
+The local proof passed with certificate `02f78b16e0d5b6249711780664328b4a0489e1358d46446e1df29aa1c78128da`, including a separate Verify invocation supplied an absent original directory. Evidence is creation/unchanged originals (`signing-portable-recovery-created.json`), independent recovery and negative checks (`signing-portable-recovery.json`), and disposable rehearsal (`signing-portable-fixture-test.json`). These reports contain public fingerprints and booleans, not secrets. This is a local cryptographic recovery proof, not a claim that a second physical machine has been tested.
 
 **User handoff remains:** copy the encrypted `.age` file to storage outside this PC, and preserve the secret `.key` in a separate secure location, such as a trusted password manager or separately protected offline medium. Keep the recovery identity away from a publicly shared source/APK folder. Confirm both copies are retrievable before treating the signing identity as protected against loss of this PC. Nothing was uploaded or copied to external storage by these helpers.
 

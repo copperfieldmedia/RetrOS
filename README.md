@@ -90,7 +90,7 @@ The ARM64 catalogue has **23 current core providers**, plus an older SameBoy for
 
 **Game-specific settings.** Available options are grouped in the pause menu. The UI identifies changes that require a restart. Multiple providers can share a library card while keeping their own saves. [Core and firmware guide](docs/native-install-files.md)
 
-**3DS preparation.** Play handles supported cartridges, ZIPs and base-game CIA files, verifies stale encryption flags and preserves the source file. Genuinely encrypted games can use the owner’s imported keys. [Nintendo 3DS](docs/native-3ds.md)
+**Nintendo 3DS.** Run the main screen full size, add an optional second-screen inset and use a controller hotkey to operate the touch screen with a thumbstick. RetrOS accepts supported cartridges, ZIPs and base-game CIA files. For encrypted games you can import your own keys. [Nintendo 3DS guide](docs/native-3ds.md)
 
 **Video and input.** Supported native paths offer GLSL and Slang presets, per-game overrides, capture and a selectable performance overlay. Remap a controller, configure hotkeys, or hide touch controls when a physical controller connects. [Shaders](docs/native-video-shaders.md) · [Controllers](docs/user-guide.md#controls)
 

@@ -15,7 +15,6 @@
 
 #ifdef ENABLE_OPENGL
 #include <glad/glad.h>
-#include "video_core/shader/generator/glsl_shader_gen.h"
 #endif
 
 #ifdef ENABLE_VULKAN
@@ -27,41 +26,6 @@
 namespace LibRetro {
 
 namespace Input {
-
-/// Shared cursor coordinate calculation
-struct CursorCoordinates {
-    float centerX, centerY;
-    float renderWidth, renderHeight;
-    float boundingLeft, boundingTop, boundingRight, boundingBottom;
-    float verticalLeft, verticalRight, verticalTop, verticalBottom;
-    float horizontalLeft, horizontalRight, horizontalTop, horizontalBottom;
-
-    CursorCoordinates(int bufferWidth, int bufferHeight, float projectedX, float projectedY,
-                      float renderRatio, const Layout::FramebufferLayout& layout) {
-        // Convert to normalized device coordinates
-        centerX = (projectedX / bufferWidth) * 2 - 1;
-        centerY = (projectedY / bufferHeight) * 2 - 1;
-
-        renderWidth = renderRatio / bufferWidth;
-        renderHeight = renderRatio / bufferHeight;
-
-        boundingLeft = (layout.bottom_screen.left / (float)bufferWidth) * 2 - 1;
-        boundingTop = (layout.bottom_screen.top / (float)bufferHeight) * 2 - 1;
-        boundingRight = (layout.bottom_screen.right / (float)bufferWidth) * 2 - 1;
-        boundingBottom = (layout.bottom_screen.bottom / (float)bufferHeight) * 2 - 1;
-
-        // Calculate cursor dimensions
-        verticalLeft = std::fmax(centerX - renderWidth / 5, boundingLeft);
-        verticalRight = std::fmin(centerX + renderWidth / 5, boundingRight);
-        verticalTop = -std::fmax(centerY - renderHeight, boundingTop);
-        verticalBottom = -std::fmin(centerY + renderHeight, boundingBottom);
-
-        horizontalLeft = std::fmax(centerX - renderWidth, boundingLeft);
-        horizontalRight = std::fmin(centerX + renderWidth, boundingRight);
-        horizontalTop = -std::fmax(centerY - renderHeight / 5, boundingTop);
-        horizontalBottom = -std::fmin(centerY + renderHeight / 5, boundingBottom);
-    }
-};
 
 MouseTracker::MouseTracker() {
     // Create renderer-specific cursor renderer based on current graphics API
@@ -82,7 +46,7 @@ MouseTracker::MouseTracker() {
         break;
     }
 
-    last_moved = std::chrono::steady_clock::time_point::min();
+    last_moved = std::chrono::steady_clock::now() - std::chrono::seconds(5);
 }
 
 MouseTracker::~MouseTracker() = default;
@@ -101,6 +65,19 @@ void MouseTracker::Update(int bufferWidth, int bufferHeight,
                           const Layout::FramebufferLayout& layout) {
     bool state = false;
     bool wasMoved = false;
+    const auto width = layout.bottom_screen.GetWidth();
+    const auto height = layout.bottom_screen.GetHeight();
+    if (!layout.bottom_screen_enabled || !width || !height) {
+        isPressed = false;
+        framebuffer_layout = layout;
+        return;
+    }
+    if (!framebuffer_layout.bottom_screen_enabled || framebuffer_layout.bottom_screen.GetWidth() != width ||
+        framebuffer_layout.bottom_screen.GetHeight() != height) {
+        x = static_cast<int>(width / 2);
+        y = static_cast<int>(height / 2);
+        isPressed = false;
+    }
 
     if (LibRetro::settings.enable_mouse_touchscreen) {
         state |= LibRetro::CheckInput(0, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT);
@@ -116,7 +93,14 @@ void MouseTracker::Update(int bufferWidth, int bufferHeight,
         auto newX = static_cast<int>((pointerX + 0x7fff) / (float)(0x7fff * 2) * bufferWidth);
         auto newY = static_cast<int>((pointerY + 0x7fff) / (float)(0x7fff * 2) * bufferHeight);
 
-        if (layout.IsWithinTouchscreen(newX, newY) || isPressed) {
+        bool covered_by_tile = false;
+        if (settings.picture_in_picture && Settings::values.swap_screen.GetValue()) {
+            auto tile = layout;
+            tile.bottom_screen = layout.top_screen;
+            tile.cardboard.bottom_screen_right_eye = layout.cardboard.top_screen_right_eye;
+            covered_by_tile = tile.IsWithinTouchscreen(newX, newY);
+        }
+        if (!covered_by_tile && (layout.IsWithinTouchscreen(newX, newY) || isPressed)) {
             wasMoved = !isPressed || newX != lastMouseX || newY != lastMouseY;
             lastMouseX = newX;
             lastMouseY = newY;
@@ -163,11 +147,14 @@ void MouseTracker::Update(int bufferWidth, int bufferHeight,
             wasMoved = true;
         }
 
-        OnMouseMove(static_cast<int>(controllerX * widthSpeed),
-                    static_cast<int>(controllerY * heightSpeed));
+        auto step = [](float axis, double speed) -> int {
+            if (axis == 0) return 0;
+            return static_cast<int>(std::copysign(std::max(1.0, std::round(std::abs(axis) * speed)), axis));
+        };
+        OnMouseMove(step(controllerX, widthSpeed), step(controllerY, heightSpeed));
     }
 
-    Restrict(0, 0, layout.bottom_screen.GetWidth(), layout.bottom_screen.GetHeight());
+    Restrict(0, 0, layout.bottom_screen.GetWidth() - 1, layout.bottom_screen.GetHeight() - 1);
 
     // Store as bottom-screen-local pixel coordinates
     projectedX = static_cast<float>(x);
@@ -200,6 +187,8 @@ void MouseTracker::Render(int bufferWidth, int bufferHeight, void* framebuffer_d
 }
 
 Frontend::EmuWindow::CursorInfo MouseTracker::GetCursorInfo() {
+    if (!framebuffer_layout.bottom_screen_enabled || !framebuffer_layout.bottom_screen.GetWidth())
+        return {};
     bool visible = true;
     auto current = std::chrono::steady_clock::now();
     uint64_t since_last_moved =
@@ -214,100 +203,57 @@ Frontend::EmuWindow::CursorInfo MouseTracker::GetCursorInfo() {
 #ifdef ENABLE_OPENGL
 // OpenGL-specific cursor renderer implementation
 OpenGLCursorRenderer::OpenGLCursorRenderer() {
-    // Could potentially also use Citra's built-in shaders, if they can be
-    //  wrangled to cooperate.
-
-    std::string vertex;
-    if (Settings::values.use_gles) {
-        vertex += fragment_shader_precision_OES;
-    }
-
-    vertex += R"(
-        in vec2 position;
-
-        void main()
-        {
-            gl_Position = vec4(position, 0.0, 1.0);
+    const std::string precision = Settings::values.use_gles ? "precision highp float;\n" : "";
+    const auto vertex = precision + R"(
+        uniform vec4 bounds;
+        void main() {
+            vec2 corner = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1));
+            gl_Position = vec4(mix(bounds.xy, bounds.zw, corner), 0.0, 1.0);
         }
     )";
-
-    std::string fragment;
-    if (Settings::values.use_gles) {
-        fragment += fragment_shader_precision_OES;
-    }
-    fragment += R"(
+    const auto fragment = precision + R"(
+        uniform vec4 cursor;
         out vec4 color;
-
-        void main()
-        {
-            color = vec4(1.0, 1.0, 1.0, 1.0);
+        void main() {
+            vec2 distance = abs(gl_FragCoord.xy - cursor.xy);
+            float along = max(distance.x, distance.y);
+            float across = min(distance.x, distance.y);
+            if (along > cursor.z + 1.0 || across > cursor.w + 1.0) discard;
+            float ink = along <= cursor.z && across <= cursor.w ? 1.0 : 0.04;
+            color = vec4(vec3(ink), 1.0);
         }
     )";
-
     vao.Create();
-    vbo.Create();
-
-    glBindVertexArray(vao.handle);
-    glBindBuffer(GL_ARRAY_BUFFER, vbo.handle);
-
-    shader.Create(vertex.c_str(), fragment.c_str());
-
-    auto positionVariable = (GLuint)glGetAttribLocation(shader.handle, "position");
-    glEnableVertexAttribArray(positionVariable);
-
-    glVertexAttribPointer(positionVariable, 2, GL_FLOAT, GL_FALSE, 0, 0);
+    shader.Create(vertex, fragment);
+    bounds_uniform = glGetUniformLocation(shader.handle, "bounds");
+    cursor_uniform = glGetUniformLocation(shader.handle, "cursor");
 }
 
-OpenGLCursorRenderer::~OpenGLCursorRenderer() {
-    shader.Release();
-    vao.Release();
-    vbo.Release();
-}
+OpenGLCursorRenderer::~OpenGLCursorRenderer() = default;
 
 void OpenGLCursorRenderer::Render(int bufferWidth, int bufferHeight, float projectedX,
                                   float projectedY, float renderRatio,
                                   const Layout::FramebufferLayout& layout, void* framebuffer_data) {
-    // Use shared coordinate calculation
-    CursorCoordinates coords(bufferWidth, bufferHeight, projectedX, projectedY, renderRatio,
-                             layout);
-
+    // Draw directly into the composed image so shaders and HDMI use the same cursor.
+    const auto& rect = layout.bottom_screen;
+    float radius = std::max(5.0f, renderRatio);
+    float extent = radius + 2.0f;
+    float x = std::floor(projectedX) + 0.5f;
+    float y = bufferHeight - std::floor(projectedY) - 0.5f;
+    auto ndc_x = [&](float px) { return 2.0f * px / bufferWidth - 1.0f; };
+    auto ndc_y = [&](float py) { return 2.0f * py / bufferHeight - 1.0f; };
+    glDisable(GL_BLEND);
     glUseProgram(shader.handle);
-
     glBindVertexArray(vao.handle);
-
-    // clang-format off
-    GLfloat cursor[] = {
-            // | in the cursor
-            coords.verticalLeft,  coords.verticalTop,
-            coords.verticalRight, coords.verticalTop,
-            coords.verticalRight, coords.verticalBottom,
-
-            coords.verticalLeft,  coords.verticalTop,
-            coords.verticalRight, coords.verticalBottom,
-            coords.verticalLeft,  coords.verticalBottom,
-
-            // - in the cursor
-            coords.horizontalLeft,  coords.horizontalTop,
-            coords.horizontalRight, coords.horizontalTop,
-            coords.horizontalRight, coords.horizontalBottom,
-
-            coords.horizontalLeft,  coords.horizontalTop,
-            coords.horizontalRight, coords.horizontalBottom,
-            coords.horizontalLeft,  coords.horizontalBottom
-    };
-    // clang-format on
-
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_ONE_MINUS_DST_COLOR, GL_ONE_MINUS_SRC_COLOR);
-
-    glBindBuffer(GL_ARRAY_BUFFER, vbo.handle);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(cursor), cursor, GL_STATIC_DRAW);
-
-    glDrawArrays(GL_TRIANGLES, 0, 12);
-
+    glUniform4f(bounds_uniform,
+                ndc_x(std::max<float>(rect.left, x-extent)),
+                ndc_y(std::max<float>(bufferHeight-rect.bottom, y-extent)),
+                ndc_x(std::min<float>(rect.right, x+extent)),
+                ndc_y(std::min<float>(bufferHeight-rect.top, y+extent)));
+    glUniform4f(cursor_uniform, x, y, radius, std::max(1.5f, radius/5.0f));
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
     glBindVertexArray(0);
     glUseProgram(0);
-    glDisable(GL_BLEND);
 }
 #endif
 
@@ -335,46 +281,24 @@ void SoftwareCursorRenderer::Render(int bufferWidth, int bufferHeight, float pro
         return; // No framebuffer data available
     }
 
-    // Convert coordinates to screen space
-    int centerX = static_cast<int>(projectedX);
-    int centerY = static_cast<int>(projectedY);
-    int radius = static_cast<int>(renderRatio);
-
-    // Calculate cursor dimensions within bounds
-    int verticalLeft = std::max(centerX - radius / 5, static_cast<int>(layout.bottom_screen.left));
-    int verticalRight =
-        std::min(centerX + radius / 5, static_cast<int>(layout.bottom_screen.right));
-    int verticalTop = std::max(centerY - radius, static_cast<int>(layout.bottom_screen.top));
-    int verticalBottom = std::min(centerY + radius, static_cast<int>(layout.bottom_screen.bottom));
-
-    int horizontalLeft = std::max(centerX - radius, static_cast<int>(layout.bottom_screen.left));
-    int horizontalRight = std::min(centerX + radius, static_cast<int>(layout.bottom_screen.right));
-    int horizontalTop = std::max(centerY - radius / 5, static_cast<int>(layout.bottom_screen.top));
-    int horizontalBottom =
-        std::min(centerY + radius / 5, static_cast<int>(layout.bottom_screen.bottom));
-
-    // Draw cursor directly to framebuffer (assuming RGBA8888 format)
-    uint32_t* pixels = static_cast<uint32_t*>(framebuffer_data);
-    const uint32_t cursorColor = 0xFFFFFFFF; // White cursor
-
-    // Draw vertical line of cursor
-    for (int y = verticalTop; y < verticalBottom; ++y) {
-        for (int x = verticalLeft; x < verticalRight; ++x) {
-            if (x >= 0 && x < bufferWidth && y >= 0 && y < bufferHeight) {
-                int pixelIndex = y * bufferWidth + x;
-                // XOR blend for visibility on any background
-                pixels[pixelIndex] ^= cursorColor;
-            }
-        }
-    }
-
-    // Draw horizontal line of cursor
-    for (int y = horizontalTop; y < horizontalBottom; ++y) {
-        for (int x = horizontalLeft; x < horizontalRight; ++x) {
-            if (x >= 0 && x < bufferWidth && y >= 0 && y < bufferHeight) {
-                int pixelIndex = y * bufferWidth + x;
-                // XOR blend for visibility on any background
-                pixels[pixelIndex] ^= cursorColor;
+    const int cx = static_cast<int>(projectedX);
+    const int cy = static_cast<int>(projectedY);
+    const int radius = std::max(5, static_cast<int>(std::round(renderRatio)));
+    const int stroke = std::max(1, radius / 5);
+    const int extent = radius + 1;
+    const auto& rect = layout.bottom_screen;
+    const int left = std::max({0, static_cast<int>(rect.left), cx - extent});
+    const int right = std::min({bufferWidth, static_cast<int>(rect.right), cx + extent + 1});
+    const int top = std::max({0, static_cast<int>(rect.top), cy - extent});
+    const int bottom = std::min({bufferHeight, static_cast<int>(rect.bottom), cy + extent + 1});
+    auto* pixels = static_cast<uint32_t*>(framebuffer_data);
+    for (int y = top; y < bottom; ++y) {
+        for (int x = left; x < right; ++x) {
+            const int dx = std::abs(x - cx), dy = std::abs(y - cy);
+            const int across = std::min(dx, dy);
+            if (across <= stroke + 1) {
+                const bool inner = across <= stroke && std::max(dx, dy) <= radius;
+                pixels[y * bufferWidth + x] = inner ? 0x00FFFFFF : 0x000A0A0A;
             }
         }
     }

@@ -22412,8 +22412,16 @@
         "reset"
       ],
       "firmware": [
-        {"id": "3ds-aes-keys", "filename": "aes_keys.txt", "required": false},
-        {"id": "3ds-title-seeds", "filename": "seeddb.bin", "required": false}
+        {
+          "id": "3ds-aes-keys",
+          "filename": "aes_keys.txt",
+          "required": false
+        },
+        {
+          "id": "3ds-title-seeds",
+          "filename": "seeddb.bin",
+          "required": false
+        }
       ],
       "coreOptions": {
         "schemaVersion": 1,
@@ -22795,14 +22803,16 @@
             "choices": [
               "default",
               "single_screen",
+              "picture_in_picture",
               "large_screen",
               "side_by_side"
             ],
             "choiceLabels": {
               "default": "Default Top-Bottom",
               "large_screen": "Large Screen, Small Screen",
+              "picture_in_picture": "Full screen + second-screen tile",
               "side_by_side": "Side by Side",
-              "single_screen": "Single Screen Only"
+              "single_screen": "Full screen"
             },
             "restartRequired": false,
             "group": "Layout",
@@ -22824,6 +22834,46 @@
             "restartRequired": false,
             "group": "Layout",
             "description": "How screen swapping behaves when using the screen swap hotkey. Press the left stick or the Swap touch button to switch screens."
+          },
+          {
+            "key": "citra_pip_corner",
+            "label": "Second-screen tile position",
+            "type": "choice",
+            "default": "top_left",
+            "choices": [
+              "top_left",
+              "top_right",
+              "bottom_left",
+              "bottom_right"
+            ],
+            "choiceLabels": {
+              "bottom_left": "Bottom left",
+              "bottom_right": "Bottom right",
+              "top_left": "Top left",
+              "top_right": "Top right"
+            },
+            "restartRequired": false,
+            "group": "Layout",
+            "description": "Choose a corner of the main screen for the picture-in-picture tile."
+          },
+          {
+            "key": "citra_pip_width",
+            "label": "Second-screen tile size",
+            "type": "choice",
+            "default": "30",
+            "choices": [
+              "20",
+              "30",
+              "40"
+            ],
+            "choiceLabels": {
+              "20": "Small (20%)",
+              "30": "Medium (30%)",
+              "40": "Large (40%)"
+            },
+            "restartRequired": false,
+            "group": "Layout",
+            "description": "Set the tile width as a percentage of the main screen. Both screens keep their original proportions."
           },
           {
             "key": "citra_factor_3d",

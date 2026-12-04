@@ -36,5 +36,11 @@ core=dict(id="azahar",displayName="Azahar",version="2026.12.4+"+raw["version"],c
     recommended=True,testedDevices=[],contentScope="3DS cartridges, base-game CIA packages and homebrew. RetrOS verifies and prepares the playable content on demand. Encrypted games use your imported 3DS keys and optional title seeds. Dual screens, Circle Pad, C-stick, touch and game patches. Game saves use the emulated SD card and NAND.")
 manifest=root/"app/src/main/assets/core-manifest.json"
 data=json.loads(manifest.read_text(encoding="utf-8"))
-data["cores"]=[v for v in data["cores"] if v["id"]!="azahar"]+[core]
+for index,existing in enumerate(data["cores"]):
+    if existing["id"] == "azahar":
+        core["testedDevices"] = existing.get("testedDevices", [])
+        data["cores"][index] = core
+        break
+else:
+    data["cores"].append(core)
 manifest.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")

@@ -53,7 +53,7 @@ private val LocalLight=staticCompositionLocalOf<NavigationLight?> {null}
         }
     }
     Box(modifier.drawWithCache {
-        val wash=Brush.horizontalGradient(listOf(tokens.focus.copy(alpha=.22f),tokens.secondary.copy(alpha=.075f)))
+        val wash=Brush.horizontalGradient(listOf(tokens.focus.copy(alpha=.28f),tokens.elevated.copy(alpha=.70f)))
         val radius=CornerRadius(14.dp.toPx())
         onDrawBehind {
             if(bounds!=null) {

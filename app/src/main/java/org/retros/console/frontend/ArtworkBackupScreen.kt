@@ -13,6 +13,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.retros.console.AppViewModel
 import org.retros.console.theme.*
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable fun ArtworkBackupScreen(vm: AppViewModel) {
     val busy by vm.artworkBackupBusy.collectAsStateWithLifecycle()
     val status by vm.artworkBackupStatus.collectAsStateWithLifecycle()
@@ -23,26 +24,31 @@ import org.retros.console.theme.*
     var type by rememberSaveable {mutableStateOf("scrapes")}
     val saveCollection=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")){u->if(u!=null)vm.collectionBackup(u,type,false)}
     val loadCollection=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){u->if(u!=null)vm.collectionBackup(u,type,true)}
-    PageScrollColumn {
-        Panel(Modifier.fillMaxWidth()){
+    val t=LocalTokens.current
+    PageScrollColumn(verticalArrangement=Arrangement.spacedBy(16.dp)) {
+        Panel(Modifier.fillMaxWidth()) {
+            Eyebrow("Collection backup")
             ChoiceRow("Backup contents",listOf("Scraped media","Save states"),if(type=="states")"Save states" else "Scraped media"){type=if(it=="Save states")"states" else "scrapes"}
-            Text(if(type=="states")"All native save slots, names and previews." else "Covers, box artwork, videos, manuals and guides.")
-            ConsoleButton("Save backup to device",{saveCollection.launch("RetrOS-$type.zip")},enabled=!busy,primary=true)
-            ConsoleButton("Restore backup",{loadCollection.launch(arrayOf("application/zip","application/octet-stream"))},enabled=!busy)
+            Text(if(type=="states")"All native save slots, names and previews." else "Covers, box artwork, videos, manuals and guides.",color=t.muted)
+            FlowRow(Modifier.padding(top=4.dp),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                ConsoleButton("Save backup to device",{saveCollection.launch("RetrOS-$type.zip")},enabled=!busy,primary=true)
+                ConsoleButton("Restore backup",{loadCollection.launch(arrayOf("application/zip","application/octet-stream"))},enabled=!busy)
+            }
         }
 
         Panel(Modifier.fillMaxWidth()) {
-            Eyebrow("All systems")
+            Eyebrow("Artwork backup")
             Text("${games.count {!it.demo && it.artwork.isNotBlank()}} games with artwork")
-            Text("One portable file with downloaded covers, descriptions and credits. Import it after scanning your games on another device.",color=LocalTokens.current.muted)
-            ConsoleButton("Back up artwork",{export.launch("RetrOS-artwork-${java.time.LocalDate.now()}.zip")},enabled=!busy,primary=true)
+            Text("Take covers, descriptions and credits to another device. Scan its games before importing so RetrOS can match them.",color=t.muted)
+            SettingToggle("Replace existing artwork","When off, import only fills missing covers.",replace){replace=it}
+            FlowRow(Modifier.padding(top=4.dp),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                ConsoleButton("Back up artwork",{export.launch("RetrOS-artwork-${java.time.LocalDate.now()}.zip")},enabled=!busy,primary=true)
+                ConsoleButton("Import artwork backup",{import.launch(arrayOf("application/zip","application/octet-stream"))},enabled=!busy)
+            }
         }
-        Panel(Modifier.fillMaxWidth()) {
-            SettingToggle("Replace existing artwork","Off fills missing covers and keeps your current choices.",replace){replace=it}
-            ConsoleButton("Import artwork backup",{import.launch(arrayOf("application/zip","application/octet-stream"))},enabled=!busy)
-            Text("Automatically matches games on this device by ROM content, then a unique system and filename or title. Different folders and compressed copies are supported. Ambiguous matches are skipped; accounts, ROMs and save states are excluded.",color=LocalTokens.current.muted)
+        if(busy || status.isNotBlank())Panel(Modifier.fillMaxWidth()) {
+            if(status.isNotBlank())Text(status)
+            if(busy){LinearProgressIndicator(Modifier.fillMaxWidth());ConsoleButton("Cancel",vm::cancelArtworkBackup)}
         }
-        if(busy){LinearProgressIndicator(Modifier.fillMaxWidth());ConsoleButton("Cancel",vm::cancelArtworkBackup)}
-        if(status.isNotBlank())Text(status)
     }
 }

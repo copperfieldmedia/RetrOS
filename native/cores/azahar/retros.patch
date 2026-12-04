@@ -44,13 +44,27 @@ index bee4155..b061e38 100644
  git_branch_name(GIT_BRANCH)
  get_timestamp(BUILD_DATE)
 diff --git a/src/citra_libretro/citra_libretro.cpp b/src/citra_libretro/citra_libretro.cpp
-index 54df4dc..e192308 100644
+index 54df4dc..5c99068 100644
 --- a/src/citra_libretro/citra_libretro.cpp
 +++ b/src/citra_libretro/citra_libretro.cpp
-@@ -68,6 +68,14 @@ public:
+@@ -63,11 +63,28 @@ public:
+     std::unique_ptr<EmuWindow_LibRetro> emu_window;
+     bool game_loaded = false;
+     bool first_run_loop = true;
++    bool swap_held = false;
++    bool swap_toggled = false;
+     struct retro_hw_render_callback hw_render{};
+ };
  
  CitraLibRetro* emu_instance;
  
++static void ApplyScreenSwap() {
++    const bool prefer_bottom = LibRetro::FetchVariable("citra_swap_screen", "Top") == "Bottom";
++    const bool inverted = LibRetro::settings.swap_screen_mode == "Toggle"
++                              ? emu_instance->swap_toggled : emu_instance->swap_held;
++    Settings::values.swap_screen = prefer_bottom != inverted;
++}
++
 +// The host mounts per-title mods before opening the game. Use the same loader
 +// as emulation so compressed and uncompressed cartridges resolve identically.
 +extern "C" RETRO_API uint64_t retro_retros_title_id(const char* path) {
@@ -62,7 +76,57 @@ index 54df4dc..e192308 100644
  void retro_init() {
      emu_instance = new CitraLibRetro();
      Common::Log::LibRetroStart(LibRetro::GetLoggingBackend());
-@@ -457,6 +465,8 @@ static void context_reset() {
+@@ -227,6 +244,7 @@ void retro_run() {
+     // Check to see if we actually have any config updates to process.
+     if (LibRetro::HasUpdatedConfig()) {
+         LibRetro::ParseCoreOptions();
++        ApplyScreenSwap();
+         Core::System::GetInstance().ApplySettings();
+         emu_instance->emu_window->UpdateLayout();
+     }
+@@ -238,36 +256,15 @@ void retro_run() {
+     }
+ 
+     // Check if the screen swap button is pressed
+-    static bool screen_swap_button_state = false;
+-    static bool screens_swapped = false;
+     bool screen_swap_btn =
+         !!LibRetro::CheckInput(0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L3);
+-    if (screen_swap_btn != screen_swap_button_state) {
+-        if (LibRetro::settings.swap_screen_mode == "Toggle") {
+-            if (!screen_swap_button_state)
+-                screens_swapped = !screens_swapped;
+-
+-            if (screens_swapped)
+-                Settings::values.swap_screen =
+-                    LibRetro::FetchVariable("citra_swap_screen", "Top") != "Bottom";
+-            else
+-                Settings::values.swap_screen =
+-                    LibRetro::FetchVariable("citra_swap_screen", "Top") == "Bottom";
+-        } else {
+-            if (screen_swap_btn)
+-                Settings::values.swap_screen =
+-                    LibRetro::FetchVariable("citra_swap_screen", "Top") != "Bottom";
+-            else
+-                Settings::values.swap_screen =
+-                    LibRetro::FetchVariable("citra_swap_screen", "Top") == "Bottom";
+-        }
+-
++    if (screen_swap_btn != emu_instance->swap_held) {
++        emu_instance->swap_held = screen_swap_btn;
++        if (screen_swap_btn && LibRetro::settings.swap_screen_mode == "Toggle")
++            emu_instance->swap_toggled = !emu_instance->swap_toggled;
++        ApplyScreenSwap();
+         Core::System::GetInstance().ApplySettings();
+-
+-        // Update the framebuffer sizing.
+         emu_instance->emu_window->UpdateLayout();
+-
+-        screen_swap_button_state = screen_swap_btn;
+     }
+ 
+ #ifdef ENABLE_OPENGL
+@@ -457,6 +454,8 @@ static void context_reset() {
  
              if (!loaded) {
                  LOG_CRITICAL(Frontend, "Glad failed to load (frontend-provided symbols)!");
@@ -71,7 +135,7 @@ index 54df4dc..e192308 100644
                  return;
              }
          } else {
-@@ -482,6 +492,7 @@ static void context_reset() {
+@@ -482,6 +481,7 @@ static void context_reset() {
  
      if (!emu_instance->game_loaded) {
          emu_instance->game_loaded = do_load_game();
@@ -79,11 +143,51 @@ index 54df4dc..e192308 100644
      } else {
          // Game is already loaded, just recreate the renderer for the new GL context
          if (Settings::values.graphics_api.GetValue() == Settings::GraphicsAPI::OpenGL) {
+@@ -511,6 +511,8 @@ void retro_reset() {
+  * libretro callback; Called when a game is to be loaded.
+  */
+ bool retro_load_game(const struct retro_game_info* info) {
++    emu_instance->swap_held = false;
++    emu_instance->swap_toggled = false;
+     LOG_INFO(Frontend, "Starting Azahar RetroArch game...");
+ 
+ #if CITRA_ARCH(x86_64) && CITRA_HAS_SSE42
 diff --git a/src/citra_libretro/core_settings.cpp b/src/citra_libretro/core_settings.cpp
-index c9c9464..7a1fcbd 100644
+index c9c9464..b849aee 100644
 --- a/src/citra_libretro/core_settings.cpp
 +++ b/src/citra_libretro/core_settings.cpp
-@@ -943,7 +943,7 @@ static Settings::TextureFilter GetTextureFilter(const std::string& name) {
+@@ -481,13 +481,29 @@ static constexpr retro_core_option_v2_definition option_definitions[] = {
+         config::category::layout,
+         {
+             { "default", "Default Top-Bottom" },
+-            { "single_screen", "Single Screen Only" },
++            { "single_screen", "Full screen" },
++            { "picture_in_picture", "Full screen + second-screen tile" },
+             { "large_screen", "Large Screen, Small Screen" },
+             { "side_by_side", "Side by Side" },
+             { nullptr, nullptr }
+         },
+         "default"
+     },
++    {
++        "citra_pip_corner", "Second-screen tile position", "Tile position",
++        "Choose a corner of the main screen for the picture-in-picture tile.",
++        nullptr, config::category::layout,
++        { {"top_left", "Top left"}, {"top_right", "Top right"},
++          {"bottom_left", "Bottom left"}, {"bottom_right", "Bottom right"}, {nullptr, nullptr} },
++        "top_left"
++    },
++    {
++        "citra_pip_width", "Second-screen tile size", "Tile size",
++        "Set the tile width as a percentage of the main screen. Both screens keep their original proportions.",
++        nullptr, config::category::layout,
++        { {"20", "Small (20%)"}, {"30", "Medium (30%)"}, {"40", "Large (40%)"}, {nullptr, nullptr} },
++        "30"
++    },
+     {
+         config::layout::swap_screen,
+         "Prominent 3DS Screen",
+@@ -943,7 +959,7 @@ static Settings::TextureFilter GetTextureFilter(const std::string& name) {
          return Settings::TextureFilter::Bicubic;
      if (name == "ScaleForce")
          return Settings::TextureFilter::ScaleForce;
@@ -92,7 +196,35 @@ index c9c9464..7a1fcbd 100644
          return Settings::TextureFilter::xBRZ;
      if (name == "MMPX")
          return Settings::TextureFilter::MMPX;
-@@ -1077,8 +1077,9 @@ static void ParseStorageOptions(void) {
+@@ -1015,7 +1031,7 @@ static void ParseGraphicsOptions(void) {
+ }
+ 
+ static Settings::LayoutOption GetLayoutOption(const std::string& name) {
+-    if (name == "single_screen" || name == "Single Screen Only")
++    if (name == "single_screen" || name == "Single Screen Only" || name == "picture_in_picture")
+         return Settings::LayoutOption::SingleScreen;
+     if (name == "large_screen" || name == "Large Screen, Small Screen")
+         return Settings::LayoutOption::LargeScreen;
+@@ -1041,8 +1057,16 @@ static Settings::StereoRenderOption GetStereoRenderOption(const std::string& nam
+ }
+ 
+ static void ParseLayoutOptions(void) {
+-    Settings::values.layout_option =
+-        GetLayoutOption(LibRetro::FetchVariable(config::layout::layout_option, "default"));
++    const auto layout = LibRetro::FetchVariable(config::layout::layout_option, "default");
++    Settings::values.layout_option = GetLayoutOption(layout);
++    settings.picture_in_picture = layout == "picture_in_picture";
++    const auto size = LibRetro::FetchVariable("citra_pip_width", "30");
++    settings.tile_width_percent = size == "20" ? 20 : size == "40" ? 40 : 30;
++    const auto corner = LibRetro::FetchVariable("citra_pip_corner", "top_left");
++    if (corner == "bottom_right") settings.tile_corner = TileCorner::BottomRight;
++    else if (corner == "bottom_left") settings.tile_corner = TileCorner::BottomLeft;
++    else if (corner == "top_right") settings.tile_corner = TileCorner::TopRight;
++    else settings.tile_corner = TileCorner::TopLeft;
+ 
+     Settings::values.render_3d =
+         GetStereoRenderOption(LibRetro::FetchVariable(config::layout::render_3d, "off"));
+@@ -1077,8 +1101,9 @@ static void ParseStorageOptions(void) {
      auto use_libretro_saves = LibRetro::FetchVariable(config::storage::use_libretro_save_path,
                                                        "LibRetro Default") == "LibRetro Default";
  
@@ -104,11 +236,81 @@ index c9c9464..7a1fcbd 100644
          if (target_dir.empty()) {
              LOG_INFO(Frontend, "No save dir provided; trying system dir...");
              target_dir = LibRetro::GetSystemDir();
+diff --git a/src/citra_libretro/core_settings.h b/src/citra_libretro/core_settings.h
+index ecb695f..ec097e2 100644
+--- a/src/citra_libretro/core_settings.h
++++ b/src/citra_libretro/core_settings.h
+@@ -10,6 +10,7 @@
+ namespace LibRetro {
+ 
+ enum CStickFunction { Both, CStick, Touchscreen };
++enum class TileCorner { TopLeft, TopRight, BottomLeft, BottomRight };
+ 
+ struct CoreSettings {
+ 
+@@ -28,6 +29,9 @@ struct CoreSettings {
+     bool enable_touch_pointer_timeout;
+ 
+     std::string swap_screen_mode;
++    bool picture_in_picture = false;
++    unsigned tile_width_percent = 30;
++    TileCorner tile_corner = TileCorner::TopLeft;
+ 
+     bool enable_motion;
+ 
 diff --git a/src/citra_libretro/emu_window/libretro_window.cpp b/src/citra_libretro/emu_window/libretro_window.cpp
-index 307e14a..b4e6a20 100644
+index 307e14a..1f2a553 100644
 --- a/src/citra_libretro/emu_window/libretro_window.cpp
 +++ b/src/citra_libretro/emu_window/libretro_window.cpp
-@@ -289,7 +289,10 @@ LayoutGeometry ComputeLayoutGeometry() {
+@@ -75,8 +75,14 @@ void EmuWindow_LibRetro::SwapBuffers() {
+ #ifdef ENABLE_OPENGL
+         auto current_state = OpenGL::OpenGLState::GetCurState();
+         ResetGLState();
+-        if (enableEmulatedPointer && tracker) {
++        if (enableEmulatedPointer && tracker && tracker->GetCursorInfo().visible) {
++            // ResetGLState binds the default framebuffer. RetrOS presents the libretro FBO.
++            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, static_cast<GLuint>(LibRetro::GetFramebuffer()));
++            glViewport(0, 0, width, height);
++            glDisable(GL_DEPTH_TEST);
++            glDisable(GL_SCISSOR_TEST);
+             tracker->Render(width, height);
++            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+         }
+         LibRetro::UploadVideoFrame(RETRO_HW_FRAME_BUFFER_VALID, static_cast<unsigned>(width),
+                                    static_cast<unsigned>(height), 0);
+@@ -153,16 +159,20 @@ void EmuWindow_LibRetro::SwapBuffers() {
+             }
+         };
+ 
+-        if (layout.top_screen_enabled) {
++        const bool swapped_tile = LibRetro::settings.picture_in_picture && Settings::values.swap_screen.GetValue();
++        if (layout.top_screen_enabled && !swapped_tile) {
+             blit_screen(VideoCore::ScreenId::TopLeft, layout.top_screen);
+         }
+         if (layout.bottom_screen_enabled) {
+             blit_screen(VideoCore::ScreenId::Bottom, layout.bottom_screen);
+         }
++        if (swapped_tile) {
++            blit_screen(VideoCore::ScreenId::TopLeft, layout.top_screen);
++        }
+ 
+         // Software cursor rendering with framebuffer access
+         if (enableEmulatedPointer && tracker) {
+-            tracker->Render(width, height, data);
++            tracker->Render(static_cast<int>(pitch / sizeof(u32)), height, data);
+         }
+ 
+         LibRetro::UploadVideoFrame(data, static_cast<unsigned>(width),
+@@ -250,7 +260,7 @@ LayoutGeometry ComputeLayoutGeometry() {
+         } else { // Top screen visible
+             baseX = Core::kScreenTopWidth;
+             baseY = Core::kScreenTopHeight;
+-            emulated_pointer = false;
++            emulated_pointer = LibRetro::settings.picture_in_picture;
+         }
+         baseX *= scaling;
+         baseY *= scaling;
+@@ -289,10 +299,17 @@ LayoutGeometry ComputeLayoutGeometry() {
          break;
      }
  
@@ -120,6 +322,13 @@ index 307e14a..b4e6a20 100644
  }
  
  void EmuWindow_LibRetro::UpdateLayout() {
++    if (hasTouched) {
++        TouchReleased();
++        hasTouched = false;
++    }
+     auto geom = ComputeLayoutGeometry();
+     unsigned baseX = geom.width;
+     unsigned baseY = geom.height;
 diff --git a/src/citra_libretro/environment.cpp b/src/citra_libretro/environment.cpp
 index 72aa8d4..27b4677 100644
 --- a/src/citra_libretro/environment.cpp
@@ -137,10 +346,89 @@ index 72aa8d4..27b4677 100644
      info->geometry.aspect_ratio = (float)geom.width / (float)geom.height;
  }
 diff --git a/src/citra_libretro/input/mouse_tracker.cpp b/src/citra_libretro/input/mouse_tracker.cpp
-index 7766b23..5890330 100644
+index 7766b23..be5ff88 100644
 --- a/src/citra_libretro/input/mouse_tracker.cpp
 +++ b/src/citra_libretro/input/mouse_tracker.cpp
-@@ -116,22 +116,17 @@ void MouseTracker::Update(int bufferWidth, int bufferHeight,
+@@ -15,7 +15,6 @@
+ 
+ #ifdef ENABLE_OPENGL
+ #include <glad/glad.h>
+-#include "video_core/shader/generator/glsl_shader_gen.h"
+ #endif
+ 
+ #ifdef ENABLE_VULKAN
+@@ -28,41 +27,6 @@ namespace LibRetro {
+ 
+ namespace Input {
+ 
+-/// Shared cursor coordinate calculation
+-struct CursorCoordinates {
+-    float centerX, centerY;
+-    float renderWidth, renderHeight;
+-    float boundingLeft, boundingTop, boundingRight, boundingBottom;
+-    float verticalLeft, verticalRight, verticalTop, verticalBottom;
+-    float horizontalLeft, horizontalRight, horizontalTop, horizontalBottom;
+-
+-    CursorCoordinates(int bufferWidth, int bufferHeight, float projectedX, float projectedY,
+-                      float renderRatio, const Layout::FramebufferLayout& layout) {
+-        // Convert to normalized device coordinates
+-        centerX = (projectedX / bufferWidth) * 2 - 1;
+-        centerY = (projectedY / bufferHeight) * 2 - 1;
+-
+-        renderWidth = renderRatio / bufferWidth;
+-        renderHeight = renderRatio / bufferHeight;
+-
+-        boundingLeft = (layout.bottom_screen.left / (float)bufferWidth) * 2 - 1;
+-        boundingTop = (layout.bottom_screen.top / (float)bufferHeight) * 2 - 1;
+-        boundingRight = (layout.bottom_screen.right / (float)bufferWidth) * 2 - 1;
+-        boundingBottom = (layout.bottom_screen.bottom / (float)bufferHeight) * 2 - 1;
+-
+-        // Calculate cursor dimensions
+-        verticalLeft = std::fmax(centerX - renderWidth / 5, boundingLeft);
+-        verticalRight = std::fmin(centerX + renderWidth / 5, boundingRight);
+-        verticalTop = -std::fmax(centerY - renderHeight, boundingTop);
+-        verticalBottom = -std::fmin(centerY + renderHeight, boundingBottom);
+-
+-        horizontalLeft = std::fmax(centerX - renderWidth, boundingLeft);
+-        horizontalRight = std::fmin(centerX + renderWidth, boundingRight);
+-        horizontalTop = -std::fmax(centerY - renderHeight / 5, boundingTop);
+-        horizontalBottom = -std::fmin(centerY + renderHeight / 5, boundingBottom);
+-    }
+-};
+-
+ MouseTracker::MouseTracker() {
+     // Create renderer-specific cursor renderer based on current graphics API
+     cursor_renderer = nullptr;
+@@ -82,7 +46,7 @@ MouseTracker::MouseTracker() {
+         break;
+     }
+ 
+-    last_moved = std::chrono::steady_clock::time_point::min();
++    last_moved = std::chrono::steady_clock::now() - std::chrono::seconds(5);
+ }
+ 
+ MouseTracker::~MouseTracker() = default;
+@@ -101,6 +65,19 @@ void MouseTracker::Update(int bufferWidth, int bufferHeight,
+                           const Layout::FramebufferLayout& layout) {
+     bool state = false;
+     bool wasMoved = false;
++    const auto width = layout.bottom_screen.GetWidth();
++    const auto height = layout.bottom_screen.GetHeight();
++    if (!layout.bottom_screen_enabled || !width || !height) {
++        isPressed = false;
++        framebuffer_layout = layout;
++        return;
++    }
++    if (!framebuffer_layout.bottom_screen_enabled || framebuffer_layout.bottom_screen.GetWidth() != width ||
++        framebuffer_layout.bottom_screen.GetHeight() != height) {
++        x = static_cast<int>(width / 2);
++        y = static_cast<int>(height / 2);
++        isPressed = false;
++    }
+ 
+     if (LibRetro::settings.enable_mouse_touchscreen) {
+         state |= LibRetro::CheckInput(0, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT);
+@@ -116,22 +93,24 @@ void MouseTracker::Update(int bufferWidth, int bufferHeight,
          auto newX = static_cast<int>((pointerX + 0x7fff) / (float)(0x7fff * 2) * bufferWidth);
          auto newY = static_cast<int>((pointerY + 0x7fff) / (float)(0x7fff * 2) * bufferHeight);
  
@@ -160,7 +448,14 @@ index 7766b23..5890330 100644
 -                // pressed. Otherwise, ignore the touch entirely.
 -                state = false;
 -            }
-+        if (layout.IsWithinTouchscreen(newX, newY) || isPressed) {
++        bool covered_by_tile = false;
++        if (settings.picture_in_picture && Settings::values.swap_screen.GetValue()) {
++            auto tile = layout;
++            tile.bottom_screen = layout.top_screen;
++            tile.cardboard.bottom_screen_right_eye = layout.cardboard.top_screen_right_eye;
++            covered_by_tile = tile.IsWithinTouchscreen(newX, newY);
++        }
++        if (!covered_by_tile && (layout.IsWithinTouchscreen(newX, newY) || isPressed)) {
 +            wasMoved = !isPressed || newX != lastMouseX || newY != lastMouseY;
 +            lastMouseX = newX;
 +            lastMouseY = newY;
@@ -173,6 +468,276 @@ index 7766b23..5890330 100644
 +            state = false;
          }
      }
+ 
+@@ -168,11 +147,14 @@ void MouseTracker::Update(int bufferWidth, int bufferHeight,
+             wasMoved = true;
+         }
+ 
+-        OnMouseMove(static_cast<int>(controllerX * widthSpeed),
+-                    static_cast<int>(controllerY * heightSpeed));
++        auto step = [](float axis, double speed) -> int {
++            if (axis == 0) return 0;
++            return static_cast<int>(std::copysign(std::max(1.0, std::round(std::abs(axis) * speed)), axis));
++        };
++        OnMouseMove(step(controllerX, widthSpeed), step(controllerY, heightSpeed));
+     }
+ 
+-    Restrict(0, 0, layout.bottom_screen.GetWidth(), layout.bottom_screen.GetHeight());
++    Restrict(0, 0, layout.bottom_screen.GetWidth() - 1, layout.bottom_screen.GetHeight() - 1);
+ 
+     // Store as bottom-screen-local pixel coordinates
+     projectedX = static_cast<float>(x);
+@@ -205,6 +187,8 @@ void MouseTracker::Render(int bufferWidth, int bufferHeight, void* framebuffer_d
+ }
+ 
+ Frontend::EmuWindow::CursorInfo MouseTracker::GetCursorInfo() {
++    if (!framebuffer_layout.bottom_screen_enabled || !framebuffer_layout.bottom_screen.GetWidth())
++        return {};
+     bool visible = true;
+     auto current = std::chrono::steady_clock::now();
+     uint64_t since_last_moved =
+@@ -219,100 +203,57 @@ Frontend::EmuWindow::CursorInfo MouseTracker::GetCursorInfo() {
+ #ifdef ENABLE_OPENGL
+ // OpenGL-specific cursor renderer implementation
+ OpenGLCursorRenderer::OpenGLCursorRenderer() {
+-    // Could potentially also use Citra's built-in shaders, if they can be
+-    //  wrangled to cooperate.
+-
+-    std::string vertex;
+-    if (Settings::values.use_gles) {
+-        vertex += fragment_shader_precision_OES;
+-    }
+-
+-    vertex += R"(
+-        in vec2 position;
+-
+-        void main()
+-        {
+-            gl_Position = vec4(position, 0.0, 1.0);
++    const std::string precision = Settings::values.use_gles ? "precision highp float;\n" : "";
++    const auto vertex = precision + R"(
++        uniform vec4 bounds;
++        void main() {
++            vec2 corner = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1));
++            gl_Position = vec4(mix(bounds.xy, bounds.zw, corner), 0.0, 1.0);
+         }
+     )";
+-
+-    std::string fragment;
+-    if (Settings::values.use_gles) {
+-        fragment += fragment_shader_precision_OES;
+-    }
+-    fragment += R"(
++    const auto fragment = precision + R"(
++        uniform vec4 cursor;
+         out vec4 color;
+-
+-        void main()
+-        {
+-            color = vec4(1.0, 1.0, 1.0, 1.0);
++        void main() {
++            vec2 distance = abs(gl_FragCoord.xy - cursor.xy);
++            float along = max(distance.x, distance.y);
++            float across = min(distance.x, distance.y);
++            if (along > cursor.z + 1.0 || across > cursor.w + 1.0) discard;
++            float ink = along <= cursor.z && across <= cursor.w ? 1.0 : 0.04;
++            color = vec4(vec3(ink), 1.0);
+         }
+     )";
+-
+     vao.Create();
+-    vbo.Create();
+-
+-    glBindVertexArray(vao.handle);
+-    glBindBuffer(GL_ARRAY_BUFFER, vbo.handle);
+-
+-    shader.Create(vertex.c_str(), fragment.c_str());
+-
+-    auto positionVariable = (GLuint)glGetAttribLocation(shader.handle, "position");
+-    glEnableVertexAttribArray(positionVariable);
+-
+-    glVertexAttribPointer(positionVariable, 2, GL_FLOAT, GL_FALSE, 0, 0);
++    shader.Create(vertex, fragment);
++    bounds_uniform = glGetUniformLocation(shader.handle, "bounds");
++    cursor_uniform = glGetUniformLocation(shader.handle, "cursor");
+ }
+ 
+-OpenGLCursorRenderer::~OpenGLCursorRenderer() {
+-    shader.Release();
+-    vao.Release();
+-    vbo.Release();
+-}
++OpenGLCursorRenderer::~OpenGLCursorRenderer() = default;
+ 
+ void OpenGLCursorRenderer::Render(int bufferWidth, int bufferHeight, float projectedX,
+                                   float projectedY, float renderRatio,
+                                   const Layout::FramebufferLayout& layout, void* framebuffer_data) {
+-    // Use shared coordinate calculation
+-    CursorCoordinates coords(bufferWidth, bufferHeight, projectedX, projectedY, renderRatio,
+-                             layout);
+-
++    // Draw directly into the composed image so shaders and HDMI use the same cursor.
++    const auto& rect = layout.bottom_screen;
++    float radius = std::max(5.0f, renderRatio);
++    float extent = radius + 2.0f;
++    float x = std::floor(projectedX) + 0.5f;
++    float y = bufferHeight - std::floor(projectedY) - 0.5f;
++    auto ndc_x = [&](float px) { return 2.0f * px / bufferWidth - 1.0f; };
++    auto ndc_y = [&](float py) { return 2.0f * py / bufferHeight - 1.0f; };
++    glDisable(GL_BLEND);
+     glUseProgram(shader.handle);
+-
+     glBindVertexArray(vao.handle);
+-
+-    // clang-format off
+-    GLfloat cursor[] = {
+-            // | in the cursor
+-            coords.verticalLeft,  coords.verticalTop,
+-            coords.verticalRight, coords.verticalTop,
+-            coords.verticalRight, coords.verticalBottom,
+-
+-            coords.verticalLeft,  coords.verticalTop,
+-            coords.verticalRight, coords.verticalBottom,
+-            coords.verticalLeft,  coords.verticalBottom,
+-
+-            // - in the cursor
+-            coords.horizontalLeft,  coords.horizontalTop,
+-            coords.horizontalRight, coords.horizontalTop,
+-            coords.horizontalRight, coords.horizontalBottom,
+-
+-            coords.horizontalLeft,  coords.horizontalTop,
+-            coords.horizontalRight, coords.horizontalBottom,
+-            coords.horizontalLeft,  coords.horizontalBottom
+-    };
+-    // clang-format on
+-
+-    glEnable(GL_BLEND);
+-    glBlendFunc(GL_ONE_MINUS_DST_COLOR, GL_ONE_MINUS_SRC_COLOR);
+-
+-    glBindBuffer(GL_ARRAY_BUFFER, vbo.handle);
+-    glBufferData(GL_ARRAY_BUFFER, sizeof(cursor), cursor, GL_STATIC_DRAW);
+-
+-    glDrawArrays(GL_TRIANGLES, 0, 12);
+-
++    glUniform4f(bounds_uniform,
++                ndc_x(std::max<float>(rect.left, x-extent)),
++                ndc_y(std::max<float>(bufferHeight-rect.bottom, y-extent)),
++                ndc_x(std::min<float>(rect.right, x+extent)),
++                ndc_y(std::min<float>(bufferHeight-rect.top, y+extent)));
++    glUniform4f(cursor_uniform, x, y, radius, std::max(1.5f, radius/5.0f));
++    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+     glBindVertexArray(0);
+     glUseProgram(0);
+-    glDisable(GL_BLEND);
+ }
+ #endif
+ 
+@@ -340,46 +281,24 @@ void SoftwareCursorRenderer::Render(int bufferWidth, int bufferHeight, float pro
+         return; // No framebuffer data available
+     }
+ 
+-    // Convert coordinates to screen space
+-    int centerX = static_cast<int>(projectedX);
+-    int centerY = static_cast<int>(projectedY);
+-    int radius = static_cast<int>(renderRatio);
+-
+-    // Calculate cursor dimensions within bounds
+-    int verticalLeft = std::max(centerX - radius / 5, static_cast<int>(layout.bottom_screen.left));
+-    int verticalRight =
+-        std::min(centerX + radius / 5, static_cast<int>(layout.bottom_screen.right));
+-    int verticalTop = std::max(centerY - radius, static_cast<int>(layout.bottom_screen.top));
+-    int verticalBottom = std::min(centerY + radius, static_cast<int>(layout.bottom_screen.bottom));
+-
+-    int horizontalLeft = std::max(centerX - radius, static_cast<int>(layout.bottom_screen.left));
+-    int horizontalRight = std::min(centerX + radius, static_cast<int>(layout.bottom_screen.right));
+-    int horizontalTop = std::max(centerY - radius / 5, static_cast<int>(layout.bottom_screen.top));
+-    int horizontalBottom =
+-        std::min(centerY + radius / 5, static_cast<int>(layout.bottom_screen.bottom));
+-
+-    // Draw cursor directly to framebuffer (assuming RGBA8888 format)
+-    uint32_t* pixels = static_cast<uint32_t*>(framebuffer_data);
+-    const uint32_t cursorColor = 0xFFFFFFFF; // White cursor
+-
+-    // Draw vertical line of cursor
+-    for (int y = verticalTop; y < verticalBottom; ++y) {
+-        for (int x = verticalLeft; x < verticalRight; ++x) {
+-            if (x >= 0 && x < bufferWidth && y >= 0 && y < bufferHeight) {
+-                int pixelIndex = y * bufferWidth + x;
+-                // XOR blend for visibility on any background
+-                pixels[pixelIndex] ^= cursorColor;
+-            }
+-        }
+-    }
+-
+-    // Draw horizontal line of cursor
+-    for (int y = horizontalTop; y < horizontalBottom; ++y) {
+-        for (int x = horizontalLeft; x < horizontalRight; ++x) {
+-            if (x >= 0 && x < bufferWidth && y >= 0 && y < bufferHeight) {
+-                int pixelIndex = y * bufferWidth + x;
+-                // XOR blend for visibility on any background
+-                pixels[pixelIndex] ^= cursorColor;
++    const int cx = static_cast<int>(projectedX);
++    const int cy = static_cast<int>(projectedY);
++    const int radius = std::max(5, static_cast<int>(std::round(renderRatio)));
++    const int stroke = std::max(1, radius / 5);
++    const int extent = radius + 1;
++    const auto& rect = layout.bottom_screen;
++    const int left = std::max({0, static_cast<int>(rect.left), cx - extent});
++    const int right = std::min({bufferWidth, static_cast<int>(rect.right), cx + extent + 1});
++    const int top = std::max({0, static_cast<int>(rect.top), cy - extent});
++    const int bottom = std::min({bufferHeight, static_cast<int>(rect.bottom), cy + extent + 1});
++    auto* pixels = static_cast<uint32_t*>(framebuffer_data);
++    for (int y = top; y < bottom; ++y) {
++        for (int x = left; x < right; ++x) {
++            const int dx = std::abs(x - cx), dy = std::abs(y - cy);
++            const int across = std::min(dx, dy);
++            if (across <= stroke + 1) {
++                const bool inner = across <= stroke && std::max(dx, dy) <= radius;
++                pixels[y * bufferWidth + x] = inner ? 0x00FFFFFF : 0x000A0A0A;
+             }
+         }
+     }
+diff --git a/src/citra_libretro/input/mouse_tracker.h b/src/citra_libretro/input/mouse_tracker.h
+index e838d0b..66d8de4 100644
+--- a/src/citra_libretro/input/mouse_tracker.h
++++ b/src/citra_libretro/input/mouse_tracker.h
+@@ -59,19 +59,19 @@ public:
+     Frontend::EmuWindow::CursorInfo GetCursorInfo();
+ 
+ private:
+-    int x;
+-    int y;
++    int x = 0;
++    int y = 0;
+ 
+-    float lastMouseX;
+-    float lastMouseY;
++    float lastMouseX = 0;
++    float lastMouseY = 0;
+ 
+-    float projectedX;
+-    float projectedY;
++    float projectedX = 0;
++    float projectedY = 0;
+ 
+     std::chrono::steady_clock::time_point last_moved;
+-    bool isPressed;
++    bool isPressed = false;
+ 
+-    Layout::FramebufferLayout framebuffer_layout;
++    Layout::FramebufferLayout framebuffer_layout{};
+     std::unique_ptr<CursorRenderer> cursor_renderer;
+ };
+ 
+@@ -87,7 +87,8 @@ public:
+ private:
+     OpenGL::OGLProgram shader;
+     OpenGL::OGLVertexArray vao;
+-    OpenGL::OGLBuffer vbo;
++    int bounds_uniform;
++    int cursor_uniform;
+ };
+ #endif
  
 diff --git a/src/common/error.cpp b/src/common/error.cpp
 index 45683c9..0593d89 100644
@@ -187,6 +752,46 @@ index 45683c9..0593d89 100644
      // Thread safe (GNU-specific)
      const char* str = strerror_r(e, err_str, sizeof(err_str));
      return std::string(str);
+diff --git a/src/core/frontend/emu_window.cpp b/src/core/frontend/emu_window.cpp
+index 52b6c67..ecf7215 100644
+--- a/src/core/frontend/emu_window.cpp
++++ b/src/core/frontend/emu_window.cpp
+@@ -8,6 +8,9 @@
+ #include "core/3ds.h"
+ #include "core/frontend/emu_window.h"
+ #include "core/frontend/input.h"
++#ifdef HAVE_LIBRETRO
++#include "citra_libretro/core_settings.h"
++#endif
+ 
+ namespace Frontend {
+ /// We need a global touch state that is shared across the different window instances
+@@ -281,6 +284,25 @@ void EmuWindow::UpdateCurrentFramebufferLayout(u32 width, u32 height, bool is_po
+     }
+ #endif
+ 
++#ifdef HAVE_LIBRETRO
++    // Compose before stereo projections so drawing and stylus input share the same rectangles.
++    if (window_info.type == WindowSystemType::LibRetro && LibRetro::settings.picture_in_picture) {
++        const bool swapped = Settings::values.swap_screen.GetValue();
++        const auto& main = swapped ? layout.bottom_screen : layout.top_screen;
++        const u32 tile_width = main.GetWidth() * LibRetro::settings.tile_width_percent / 100;
++        const u32 tile_height = tile_width * Core::kScreenBottomHeight /
++                                (swapped ? Core::kScreenTopWidth : Core::kScreenBottomWidth);
++        const u32 margin = std::max(1u, main.GetHeight() / 40);
++        const auto corner = LibRetro::settings.tile_corner;
++        const bool right = corner == LibRetro::TileCorner::TopRight || corner == LibRetro::TileCorner::BottomRight;
++        const bool bottom = corner == LibRetro::TileCorner::BottomLeft || corner == LibRetro::TileCorner::BottomRight;
++        const u32 x = right ? main.right - margin - tile_width : main.left + margin;
++        const u32 y = bottom ? main.bottom - margin - tile_height : main.top + margin;
++        auto& tile = swapped ? layout.top_screen : layout.bottom_screen;
++        tile = {x, y, x + tile_width, y + tile_height};
++        layout.top_screen_enabled = layout.bottom_screen_enabled = true;
++    }
++#endif
+     if (render_full_stereo) {
+         layout.width = width * 2;
+     }
 diff --git a/src/video_core/gpu.cpp b/src/video_core/gpu.cpp
 index d91f888..0fb42d1 100644
 --- a/src/video_core/gpu.cpp
@@ -204,6 +809,28 @@ index d91f888..0fb42d1 100644
          const PAddr phys_address_right =
              (!stereoscopic || info.address_right == 0)
                  ? *phys_address_left
+diff --git a/src/video_core/renderer_opengl/renderer_opengl.cpp b/src/video_core/renderer_opengl/renderer_opengl.cpp
+index 8244a83..5af4ef4 100644
+--- a/src/video_core/renderer_opengl/renderer_opengl.cpp
++++ b/src/video_core/renderer_opengl/renderer_opengl.cpp
+@@ -204,6 +204,17 @@ void RendererOpenGL::PrepareRendertarget() {
+     const auto& framebuffer_config = pica.regs.framebuffer_config;
+     const auto& regs_lcd = pica.regs_lcd;
+     for (u32 i = 0; i < 3; i++) {
++#ifdef HAVE_LIBRETRO
++        // Resolving a hidden LCD or stereo eye can flush guest VRAM back to the CPU on mobile GPUs.
++        const auto& layout = render_window.GetFramebufferLayout();
++        if (!settings.screenshot_requested.load() &&
++            (i == 2 ? !layout.bottom_screen_enabled
++                    : !layout.top_screen_enabled ||
++                      (layout.render_3d_mode == Settings::StereoRenderOption::Off &&
++                       i != static_cast<u32>(Settings::values.mono_render_option.GetValue())))) {
++            continue;
++        }
++#endif
+         const u32 fb_id = i == 2 ? 1 : 0;
+         const auto& framebuffer = framebuffer_config[fb_id];
+         auto& texture = screen_infos[i].texture;
 diff --git a/src/video_core/renderer_software/renderer_software.cpp b/src/video_core/renderer_software/renderer_software.cpp
 index 14aabca..7a270d5 100644
 --- a/src/video_core/renderer_software/renderer_software.cpp

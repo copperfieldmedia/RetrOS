@@ -8,6 +8,9 @@
 #include "core/3ds.h"
 #include "core/frontend/emu_window.h"
 #include "core/frontend/input.h"
+#ifdef HAVE_LIBRETRO
+#include "citra_libretro/core_settings.h"
+#endif
 
 namespace Frontend {
 /// We need a global touch state that is shared across the different window instances
@@ -281,6 +284,25 @@ void EmuWindow::UpdateCurrentFramebufferLayout(u32 width, u32 height, bool is_po
     }
 #endif
 
+#ifdef HAVE_LIBRETRO
+    // Compose before stereo projections so drawing and stylus input share the same rectangles.
+    if (window_info.type == WindowSystemType::LibRetro && LibRetro::settings.picture_in_picture) {
+        const bool swapped = Settings::values.swap_screen.GetValue();
+        const auto& main = swapped ? layout.bottom_screen : layout.top_screen;
+        const u32 tile_width = main.GetWidth() * LibRetro::settings.tile_width_percent / 100;
+        const u32 tile_height = tile_width * Core::kScreenBottomHeight /
+                                (swapped ? Core::kScreenTopWidth : Core::kScreenBottomWidth);
+        const u32 margin = std::max(1u, main.GetHeight() / 40);
+        const auto corner = LibRetro::settings.tile_corner;
+        const bool right = corner == LibRetro::TileCorner::TopRight || corner == LibRetro::TileCorner::BottomRight;
+        const bool bottom = corner == LibRetro::TileCorner::BottomLeft || corner == LibRetro::TileCorner::BottomRight;
+        const u32 x = right ? main.right - margin - tile_width : main.left + margin;
+        const u32 y = bottom ? main.bottom - margin - tile_height : main.top + margin;
+        auto& tile = swapped ? layout.top_screen : layout.bottom_screen;
+        tile = {x, y, x + tile_width, y + tile_height};
+        layout.top_screen_enabled = layout.bottom_screen_enabled = true;
+    }
+#endif
     if (render_full_stereo) {
         layout.width = width * 2;
     }

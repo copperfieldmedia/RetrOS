@@ -75,8 +75,14 @@ void EmuWindow_LibRetro::SwapBuffers() {
 #ifdef ENABLE_OPENGL
         auto current_state = OpenGL::OpenGLState::GetCurState();
         ResetGLState();
-        if (enableEmulatedPointer && tracker) {
+        if (enableEmulatedPointer && tracker && tracker->GetCursorInfo().visible) {
+            // ResetGLState binds the default framebuffer. RetrOS presents the libretro FBO.
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, static_cast<GLuint>(LibRetro::GetFramebuffer()));
+            glViewport(0, 0, width, height);
+            glDisable(GL_DEPTH_TEST);
+            glDisable(GL_SCISSOR_TEST);
             tracker->Render(width, height);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
         }
         LibRetro::UploadVideoFrame(RETRO_HW_FRAME_BUFFER_VALID, static_cast<unsigned>(width),
                                    static_cast<unsigned>(height), 0);
@@ -153,16 +159,20 @@ void EmuWindow_LibRetro::SwapBuffers() {
             }
         };
 
-        if (layout.top_screen_enabled) {
+        const bool swapped_tile = LibRetro::settings.picture_in_picture && Settings::values.swap_screen.GetValue();
+        if (layout.top_screen_enabled && !swapped_tile) {
             blit_screen(VideoCore::ScreenId::TopLeft, layout.top_screen);
         }
         if (layout.bottom_screen_enabled) {
             blit_screen(VideoCore::ScreenId::Bottom, layout.bottom_screen);
         }
+        if (swapped_tile) {
+            blit_screen(VideoCore::ScreenId::TopLeft, layout.top_screen);
+        }
 
         // Software cursor rendering with framebuffer access
         if (enableEmulatedPointer && tracker) {
-            tracker->Render(width, height, data);
+            tracker->Render(static_cast<int>(pitch / sizeof(u32)), height, data);
         }
 
         LibRetro::UploadVideoFrame(data, static_cast<unsigned>(width),
@@ -250,7 +260,7 @@ LayoutGeometry ComputeLayoutGeometry() {
         } else { // Top screen visible
             baseX = Core::kScreenTopWidth;
             baseY = Core::kScreenTopHeight;
-            emulated_pointer = false;
+            emulated_pointer = LibRetro::settings.picture_in_picture;
         }
         baseX *= scaling;
         baseY *= scaling;
@@ -296,6 +306,10 @@ LayoutGeometry ComputeLayoutGeometry() {
 }
 
 void EmuWindow_LibRetro::UpdateLayout() {
+    if (hasTouched) {
+        TouchReleased();
+        hasTouched = false;
+    }
     auto geom = ComputeLayoutGeometry();
     unsigned baseX = geom.width;
     unsigned baseY = geom.height;

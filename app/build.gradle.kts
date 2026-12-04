@@ -128,8 +128,8 @@ android {
         if (testBuildType == "release") testApplicationId = "org.retros.console.releasecheck"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0-dev"
+        versionCode = 4
+        versionName = "0.3.0-preview.2"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64", "armeabi-v7a", "x86") }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions { annotationProcessorOptions { arguments["room.schemaLocation"] = "$projectDir/schemas" } }

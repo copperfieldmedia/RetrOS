@@ -277,7 +277,7 @@ Related guides  [Launch, pause and save](#play) · [HDMI, TV size and phone scre
 
 ## HDMI, TV size and phone screen
 
-1. Connect the display and open Settings → Display or Display in the Quick Menu. Prefer the external display, then use UI size for comfortable viewing. Check the actual HDMI resolution and refresh rate before accepting a mode.
+1. Connect the display and open Settings → Display or Display in the Quick Menu. UI size runs from 75% to 200%, with 100% at the centre. Use left or right on the D-pad to change it in 5% steps. Check the actual HDMI resolution and refresh rate before accepting a mode.
 2. Games keep their intended aspect ratio unless you change it. The display settings also cover fullscreen, emulator profiles, cutout handling and focus recovery. On supported setups the phone shows Android settings while the TV owns play.
 3. Dim phone is available on stock devices. Turning the internal panel fully off requires a supported, connected display helper. Disconnect HDMI to recover the phone interface and recheck the active output if a cable or adapter changes.
 
@@ -297,7 +297,7 @@ Related guides  [HDMI, TV size and phone screen](#display) · [Connection, scann
 
 ## Themes, background and motion
 
-1. Open Settings → Appearance to choose a preset, set accent and highlight colours or import/export a theme. High contrast, reduced motion, text scale and safe area options help with TV and smaller screens.
+1. Open Settings → Appearance and choose Main colour or Highlight. Main colour sets the base panels. Highlight colours active tabs, selection rings, raised controls and the ends of primary buttons. Move the marker with the left stick. Press the stick or your confirm button to apply. D-pad left or right changes brightness, and up or down leaves the wheel. On a touchscreen, drag across the disc for colour or around the outer ring for brightness, then lift to apply. You can also save, import and export theme presets.
 2. Open Background Studio for symbol packs, colours, motion, density, size and quality. Try reduced effects or fewer icons on lower-end devices.
 3. The paired companion inherits the console’s appearance. On Windows open Manage console → Appearance to edit the connected device’s settings, then save.
 
@@ -368,8 +368,9 @@ Related guides  [BIOS, keys and Nintendo 3DS preparation](#firmware) · [Choose 
 ## PSP, Nintendo DS, 3DS and Dreamcast
 
 1. Use PPSSPP for PSP, melonDS DS for DS, Azahar for 3DS and Flycast for Dreamcast. Place disc descriptors and their track files together. Check Storage & BIOS for the mode or game you choose.
-2. For DS and 3DS choose a two-screen layout in the core menu. On the 3DS the right stick can position the stylus and the stick button touches. Swap or tap the lower screen when the active layout allows.
-3. Open Pause → States to see snapshot support for the running core. The 3DS preparation article covers encrypted games and base-game CIA files.
+2. On 3DS, open Pause → Display → 3DS screens. Choose Full screen for the main screen alone, or Full screen + second-screen tile to choose the tile’s corner and size. The game remembers your layout. DS layouts are available under Pause → Core.
+3. Press Select + R3 (Xbox View + right-stick click) to focus the 3DS touchscreen. A hidden touchscreen appears temporarily. Move either stick, press A to tap, or hold A while moving to drag. Press the shortcut again to return. Settings → Controllers lets you change the shortcut. A remapped confirm button also acts as the stylus press.
+4. Open Pause → States to see snapshot support for the running core. The 3DS preparation article covers encrypted games and base-game CIA files.
 
 Related guides  [BIOS, keys and Nintendo 3DS preparation](#firmware) · [Choose a core and tune a game](#cores) · [Controllers, touch and hotkeys](#controls)
 

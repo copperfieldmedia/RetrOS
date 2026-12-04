@@ -59,19 +59,19 @@ public:
     Frontend::EmuWindow::CursorInfo GetCursorInfo();
 
 private:
-    int x;
-    int y;
+    int x = 0;
+    int y = 0;
 
-    float lastMouseX;
-    float lastMouseY;
+    float lastMouseX = 0;
+    float lastMouseY = 0;
 
-    float projectedX;
-    float projectedY;
+    float projectedX = 0;
+    float projectedY = 0;
 
     std::chrono::steady_clock::time_point last_moved;
-    bool isPressed;
+    bool isPressed = false;
 
-    Layout::FramebufferLayout framebuffer_layout;
+    Layout::FramebufferLayout framebuffer_layout{};
     std::unique_ptr<CursorRenderer> cursor_renderer;
 };
 
@@ -87,7 +87,8 @@ public:
 private:
     OpenGL::OGLProgram shader;
     OpenGL::OGLVertexArray vao;
-    OpenGL::OGLBuffer vbo;
+    int bounds_uniform;
+    int cursor_uniform;
 };
 #endif
 

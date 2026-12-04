@@ -214,6 +214,7 @@ class AppViewModel(app: Application): AndroidViewModel(app), KoinComponent {
     fun onboard(demo: Boolean) = action { repository.demo(demo); settingsRepository.onboard(demo) }
     fun guideStep(step: Int?) = action { settingsRepository.guideStep(step) }
     fun theme(value: ThemeSpec) = action { settingsRepository.theme(value) }
+    fun editTheme(change: (ThemeSpec) -> ThemeSpec) = action { settingsRepository.editTheme(change) }
     fun option(key: String,value: String) = action { settingsRepository.option(key,value) }
     fun favourite(game: Game) = action { repository.update(game.id) { it.copy(favourite=!it.favourite) } }
     fun update(game: Game,change: (Game)->Game) = action { repository.update(game.id,change) }

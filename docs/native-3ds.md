@@ -10,11 +10,15 @@ For genuinely encrypted games, import your own **aes_keys.txt** in **Emulation �
 
 Preparation runs offline. Its cache is disposable and uses up to 8 GiB. Android can reclaim it, and RetrOS can rebuild it from the original backup. The packaged conversion components and their licences are recorded in the project. [Pinned cia3ds-android source](https://github.com/Hinoaaaaaf212/cia3ds-android/tree/bd34fc356f84fc655aa3b79964027b8f8eeeee99)
 
-The default layout places both screens side by side. Tap the lower screen directly, or move the stylus with the right stick and press it to touch. The left stick controls the Circle Pad. Press the left stick or the on-screen **Swap** button to exchange screens. The Input tab also offers a dedicated C-Stick mapping. Homebrew using the standard libctru sound API receives the open-source OpenDSP component on its virtual SD card. RetrOS preserves any existing DSP file.
+**Pause → Display → 3DS screens** changes the layout for the current game. Choose **Full screen** for the main screen alone, or **Full screen + second-screen tile** to keep the touchscreen in view. Choose any corner and a tile width of 20%, 30% or 40%. The default layout places both screens side by side. Press the left stick or the on-screen **Swap** button to exchange screens.
+
+Press **Select + R3** (Xbox **View + right-stick click**) to focus the touchscreen. A cursor appears on the lower screen, including a temporary tile when the lower screen is hidden. Move either stick, press your confirm button (normally **A**) to tap, or hold it while moving to drag. Press the shortcut again to restore game controls and your previous layout. Change the shortcut under **Settings → Controllers → 3DS touchscreen focus**. Direct touch works on the lower screen. The Input tab also offers a dedicated C-Stick mapping.
+
+Homebrew using the standard libctru sound API receives the open-source OpenDSP component on its virtual SD card. RetrOS preserves any existing DSP file.
 
 ## Settings, states and patches
 
-**Pause → Core options** exposes all 33 settings reported by this Azahar build, grouped into System, Graphics, Layout, Input, Audio, CPU and Storage. The menu identifies changes that take effect after relaunch. Start with the 1× OpenGL ES renderer. Software rendering is available for comparison and can be substantially slower. The optional frontend microphone uses Android's microphone permission.
+**Pause → Core options** exposes all 35 settings reported by this Azahar build, grouped into System, Graphics, Layout, Input, Audio, CPU and Storage. The menu identifies changes that take effect after relaunch. Start with the 1× OpenGL ES renderer. Software rendering is available for comparison and can be substantially slower. The optional frontend microphone uses Android's microphone permission.
 
 **Pause → Shaders** uses the same preset picker as other native cores. **Pause → States** saves multiple slots with previews. Load a slot there or from the game details page. Normal saves and state backups use the existing RetrOS managers. Changing the core storage option switches between that game's virtual 3DS and a virtual 3DS shared with other titles.
 

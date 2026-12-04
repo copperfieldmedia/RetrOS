@@ -11,7 +11,7 @@ The attached `retros-corresponding-source.zip` can be extracted directly. For a 
 ```powershell
 git clone --no-checkout -c core.longpaths=true -c core.autocrlf=false -c core.eol=lf https://github.com/copperfieldmedia/RetrOS.git
 cd RetrOS
-Add-Content -LiteralPath .git/info/attributes -Encoding ascii -Value 'native/cores/** -text -ident'
+Add-Content -LiteralPath .git/info/attributes -Encoding ascii -Value 'native/cores/** -text -eol -filter -ident -working-tree-encoding'
 git checkout main
 ```
 

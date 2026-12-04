@@ -93,6 +93,11 @@ class NativeDiscPerformanceTest {
             if(id=="ppsspp") PspAssets.prepare(context).copyRecursively(system,overwrite=true)
             if(id=="flycast") NativeSupplies.dreamcast(system)
             val options = NativeRuntime.coreOptions(core, game, emptyMap()).toMutableMap()
+            val threeDsLayout = args.getString("azaharLayout")?.takeIf { id == "azahar" }
+            if(threeDsLayout!=null) {
+                core.coreOptions.validate("citra_layout_option",threeDsLayout)
+                options["citra_layout_option"]=threeDsLayout
+            }
             if (id == "cemu" && args.getString("wiiuBaseline") == "true") {
                 for (key in listOf("cemu_internal_resolution","cemu_zgp_dd87e69818aaab4c","cemu_render_ahead","cemu_bc1_16bit"))
                     options[key] = core.coreOptions.byKey.getValue(key).defaultValue
@@ -156,7 +161,7 @@ class NativeDiscPerformanceTest {
                 var earlierWiiUPicture: IntArray? = null
                 fun hasPicture(pixels: IntArray) = pixels.size > 2 && (3 until pixels.size).any { pixels[it] != pixels[2] }
                 repeat(windows) { window ->
-                    if(id=="azahar" && window==1)backend.option(handle,"citra_layout_option","default")
+                    if(id=="azahar" && window==1 && threeDsLayout==null)backend.option(handle,"citra_layout_option","default")
                     var info = backend.info(handle)
                     val begin = frames(info)
                     val firstSample = samples
@@ -187,7 +192,8 @@ class NativeDiscPerformanceTest {
                         check(SystemClock.elapsedRealtime() - start < 100000) { "Guest frame counter stalled" }
                     }
                     val elapsed = (SystemClock.elapsedRealtime() - start).coerceAtLeast(1) / 1000.0
-                    if(id=="azahar" && window==1) assertNotEquals("3DS screen layout did not update",initialGeometry,info.take(2))
+                    if(id=="azahar" && window==1 && threeDsLayout==null) assertNotEquals("3DS screen layout did not update",initialGeometry,info.take(2))
+                    if(threeDsLayout in setOf("single_screen","picture_in_picture"))assertEquals("3DS primary aspect",400.0/240,info[2],0.01)
                     Log.i("RetrOSDiscCheck", String.format(Locale.ROOT,"%s window=%d ticks/s=%.2f target=%.2f stereoSamples/s=%.0f drawn=%d clock=%s",
                         id, window + 1, (frames(info) - begin) / elapsed, info[3], (samples-firstSample) / (2*elapsed),
                         present.get() - drawn, args.getString("clock") ?: "profile"))

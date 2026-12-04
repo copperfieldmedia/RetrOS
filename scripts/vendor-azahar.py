@@ -77,7 +77,8 @@ def capture(checkout,dest):
         tree=git(checkout,"rev-parse","HEAD^{tree}").decode().strip(),sha256=sha((BASE/"source-files.sha256").read_bytes())),
         dependencies=dependencies,sourceModifications=["Embedded EGL/GLES and software renderers; no built-in key blob.",
         "Pinned archive build identity, Android libc compatibility, sandboxed storage choices and title-ID lookup for patches.",
-        "Omit unused frontends, firmware keys, binaries and development fixtures."])
+        "Omit unused frontends, firmware keys, binaries and development fixtures.",
+        "Compose a touch-aware picture-in-picture viewport and resolve only the visible 3DS LCDs and stereo eyes."])
     (BASE/"provenance.json").write_text(json.dumps(record,indent=2)+"\n")
     # The source exporter deliberately skips build directories. These are only Zstd's
     # upstream source CMake scripts, not objects or build outputs.

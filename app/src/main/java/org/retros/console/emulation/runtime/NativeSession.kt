@@ -141,6 +141,21 @@ internal class NativeSession(
         if(onComplete!=null)Handler(Looper.getMainLooper()).post {onComplete(loaded)}
     }
     fun reset()=submit {operation {backend.reset(handle);achievementClient?.reset();videoTimeline.value++;restoredPreview=null;clearInput();message("Game reset.")}}
+    fun threeDsStylusFocus(focused: Boolean, options: Map<String, String>) {
+        if(core.id!="azahar") return
+        clearInput()
+        submit { operation {
+            if (handle == 0L) return@operation
+            fun preference(key:String) = options[key] ?: core.coreOptions.byKey.getValue(key).defaultValue
+            backend.option(handle,"citra_analog_function",if(focused)"touchscreen_pointer" else preference("citra_analog_function"))
+            backend.option(handle,"citra_enable_touch_pointer_timeout",if(focused)"disabled" else preference("citra_enable_touch_pointer_timeout"))
+            if(preference("citra_layout_option")=="single_screen") {
+                val aspect=status.value.aspect
+                val bottomIsPrimary=kotlin.math.abs(aspect-4f/3)<.01f || kotlin.math.abs(aspect-8f/3)<.01f
+                if(!focused || !bottomIsPrimary)backend.option(handle,"citra_layout_option",if(focused)"picture_in_picture" else "single_screen")
+            }
+        } }
+    }
     fun coreOption(key: String,value: String)=submit {operation {
         core.coreOptions.validate(key,value)
         require(core.coreOptions.byKey.getValue(key).unavailableReason.isBlank()) {"This option is not supported by the current host."}

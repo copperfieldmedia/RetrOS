@@ -17,7 +17,7 @@ class ThemePaletteTest {
             val tokens=themeTokens(spec)
             assertEquals(hexColor(main),tokens.accent)
             assertEquals(hexColor("#AB72CD"),tokens.secondary)
-            for(surface in listOf(tokens.background,tokens.panel,tokens.elevated,tokens.border)) {
+            for(surface in listOf(tokens.background,tokens.panel,tokens.border)) {
                 val rgb=listOf(surface.red,surface.green,surface.blue)
                 assertTrue("Surface retained an unrelated hue for $main",rgb[channel]>rgb[(channel+1)%3] && rgb[channel]>rgb[(channel+2)%3])
             }
@@ -30,7 +30,7 @@ class ThemePaletteTest {
     @Test fun neutralMainColoursGiveNeutralSurfacesInsteadOfBlue() {
         for(main in listOf("#000000","#808080","#FFFFFF")) {
             val t=themeTokens(ThemeSpec(accent=main))
-            for(surface in listOf(t.background,t.panel,t.elevated,t.border)) {
+            for(surface in listOf(t.background,t.panel,t.border)) {
                 assertEquals(surface.red,surface.green,.0001f)
                 assertEquals(surface.green,surface.blue,.0001f)
             }
@@ -53,17 +53,29 @@ class ThemePaletteTest {
                 assertTrue("Focus contrast ${spec.accent}",contrastRatio(t.focus,surface)>=3f)
             }
             assertTrue(contrastRatio(t.onAccent,t.accent)>=4.5f)
+            assertTrue(contrastRatio(t.onAccent,t.primaryEnd)>=4.5f)
             assertTrue(contrastRatio(t.accentText,t.elevated)>=4.5f)
             assertTrue(contrastRatio(t.focus,t.elevated)>=3f)
             if(highContrast) assertTrue(contrastRatio(t.border,panel)>=3f)
         }
     }
 
-    @Test fun changingOnlyHighlightDoesNotRetintMainPanels() {
-        val first=themeTokens(ThemeSpec(accent="#E86A9C",secondary="#00FF00"))
-        val second=themeTokens(ThemeSpec(accent="#E86A9C",secondary="#0000FF"))
-        assertEquals(first.panel,second.panel)
-        assertEquals(first.elevated,second.elevated)
-        assertNotEquals(first.secondary,second.secondary)
+    @Test fun changingHighlightVisiblyChangesSelectionAndFocusEvenWithStaticBackground() {
+        for(highContrast in listOf(true,false)) {
+            val spec=ThemeSpec(accent="#E86A9C",secondary="#00FF00",background="static",highContrast=highContrast)
+            val green=themeTokens(spec)
+            val blue=themeTokens(spec.copy(secondary="#0000FF"))
+            assertEquals(green.panel,blue.panel)
+            assertEquals(green.background,blue.background)
+            assertTrue(green.elevated.green-blue.elevated.green>.10f)
+            assertTrue(blue.elevated.blue-green.elevated.blue>.10f)
+            assertNotEquals(green.primaryEnd,blue.primaryEnd)
+            assertNotEquals(green.focus,blue.focus)
+            for(colour in listOf("#110044","#222222","#FFFFFF")) {
+                val t=themeTokens(spec.copy(secondary=colour))
+                assertTrue(contrastRatio(t.focus,t.elevated)>=4.5f)
+                assertTrue(contrastRatio(t.primaryEnd,t.onAccent)>=4.5f)
+            }
+        }
     }
 }

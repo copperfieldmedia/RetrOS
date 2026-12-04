@@ -145,6 +145,14 @@ class FrontendTest {
         scrollTo("Interface size: 100%")
         compose.onNodeWithContentDescription("Interface size: 100%").assertIsDisplayed().performClick()
         awaitScale(1f)
+        scrollTo("Interface size: 75%")
+        compose.onNodeWithContentDescription("Interface size: 75%").performClick()
+        awaitScale(.75f)
+        scrollTo("Output: Phone")
+        val compact = compose.onNodeWithContentDescription("Output: Phone").fetchSemanticsNode().boundsInRoot.height
+        Assert.assertTrue("Compact scale must reduce the actual layout size", compact < before * .85f)
+        compose.activityRule.scenario.recreate()
+        awaitScale(.75f)
     }
     @Test @Config(qualifiers="w360dp-h800dp-port-mdpi")
     fun maximumInterfacePreferenceKeepsSmallPhoneNavigationAndResetAccessible() {
@@ -301,16 +309,22 @@ class FrontendTest {
         compose.onNodeWithText("Make it yours.").assertDoesNotExist()
         compose.onNodeWithContentDescription("Open Appearance").performClick()
         compose.onNodeWithText("Set the atmosphere.").assertDoesNotExist()
-        compose.onNodeWithText("Main colour hex").performScrollTo().performTextReplacement("#E86A9C")
-        compose.onNodeWithText("Highlight hex").performScrollTo().performTextReplacement("#45DCA7")
-        compose.onNodeWithText("Apply colours").performScrollTo().performClick()
-        val saved=awaitSettings {it.theme.accent=="#E86A9C" && it.theme.secondary=="#45DCA7"}.theme
+        val wheel=compose.onNodeWithContentDescription("Main colour wheel")
+        wheel.performScrollTo().performTouchInput { click(center) }
+        awaitSettings { it.theme.accent=="#FFFFFF" }
+        compose.onNodeWithText("Highlight").performScrollTo().performClick()
+        val highlight=compose.onNodeWithContentDescription("Highlight wheel")
+        highlight.performScrollTo().performTouchInput {
+            click(androidx.compose.ui.geometry.Offset(centerX + width * .39f, centerY))
+        }
+        val saved=awaitSettings {it.theme.accent=="#FFFFFF" && it.theme.secondary=="#FF0000"}.theme
         Assert.assertEquals("Custom",saved.name)
         Assert.assertEquals(saved,ThemeSpec.parse(saved.json()))
-        screenshot("appearance-custom-pink")
-        compose.onNodeWithText("Main colour hex").performScrollTo().performTextReplacement("#bad")
-        compose.onNodeWithText("Apply colours").performScrollTo().performClick()
-        compose.onNodeWithText("Use # followed by six hexadecimal digits, for example #4DE4FF.").assertExists()
+        screenshot("appearance-colour-wheel")
+        compose.onNodeWithText("Main colour hex").assertDoesNotExist()
+        compose.onNodeWithText("Red").assertDoesNotExist()
+        compose.onNodeWithText("Green").assertDoesNotExist()
+        compose.onNodeWithText("Blue").assertDoesNotExist()
         compose.onNodeWithContentDescription("Home").performClick()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithContentDescription("Home").assertIsSelected().assertIsDisplayed()
@@ -319,7 +333,7 @@ class FrontendTest {
         Assert.assertEquals(saved,awaitSettings {it.theme.name=="Custom"}.theme)
         compose.mainClock.advanceTimeByFrame()
         compose.waitForIdle()
-        screenshot("home-custom-pink")
+        screenshot("home-custom-wheel")
     }
     @Test fun gameEditDraftsStayWithTheirGameAndLibraryStateSurvives() {
         prepareFilteredList()

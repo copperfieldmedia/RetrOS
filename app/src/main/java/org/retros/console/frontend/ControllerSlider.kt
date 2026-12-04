@@ -6,16 +6,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Slider
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.retros.console.theme.consoleFocusOutline
+import org.retros.console.theme.LocalTokens
 import kotlin.math.abs
 
 /** A delayed settings echo must not rewind newer controller adjustments. */
@@ -29,10 +31,19 @@ private data class SliderDraft(val value: Float,val awaiting: List<Float> = empt
     }
 }
 
+/** A centre detent can split two unequal numeric spans into equal halves of the track. */
+internal class CentredSliderRange(private val range: ClosedFloatingPointRange<Float>, private val centre: Float) {
+    init { require(centre > range.start && centre < range.endInclusive) }
+    fun position(value: Float) = if (value <= centre) .5f * (value - range.start) / (centre - range.start)
+        else .5f + .5f * (value - centre) / (range.endInclusive - centre)
+    fun value(position: Float) = if (position <= .5f) range.start + 2f * position * (centre - range.start)
+        else centre + (2f * position - 1f) * (range.endInclusive - centre)
+}
+
 /** Left/right adjust, up/down leave. Keep Material touch and accessibility range actions. */
 @Composable fun ControllerSlider(
     title: String,value: Float,onChange: (Float)->Unit,range: ClosedFloatingPointRange<Float>,
-    modifier: Modifier=Modifier,increment: Float=.01f,onFinished: (()->Unit)?=null
+    modifier: Modifier=Modifier,increment: Float=.01f,onFinished: (()->Unit)?=null,centre: Float?=null
 ) {
     require(increment.isFinite() && increment>0f)
     val interactions=remember {MutableInteractionSource()}
@@ -45,8 +56,18 @@ private data class SliderDraft(val value: Float,val awaiting: List<Float> = empt
     var changed by remember {mutableStateOf(false)}
     val finish by rememberUpdatedState(onFinished)
     fun complete() {if(changed){changed=false;finish?.invoke()}}
-    Slider(if(focused)draft.value else value,{draft=SliderDraft(it);onChange(it)},valueRange=range,interactionSource=interactions,onValueChangeFinished=onFinished,
-        modifier=modifier.consoleFocusOutline(focused,RoundedCornerShape(10.dp))
+    val track = remember(range,centre) { centre?.let { CentredSliderRange(range,it) } }
+    val shown = if(focused)draft.value else value
+    val detent = LocalTokens.current.muted
+    Slider(track?.position(shown) ?: shown,{position->
+        val next=track?.value(position) ?: position
+        draft=SliderDraft(next);onChange(next)
+    },valueRange=if(track==null)range else 0f..1f,interactionSource=interactions,onValueChangeFinished=onFinished,
+        modifier=modifier.then(if (track == null) Modifier else Modifier.drawWithContent {
+            drawContent()
+            if (abs(track.position(shown) - .5f) * size.width > 12.dp.toPx())
+                drawLine(detent, center - Offset(0f, 3.dp.toPx()), center + Offset(0f, 3.dp.toPx()), 2.dp.toPx())
+        }).consoleFocusOutline(focused,RoundedCornerShape(10.dp))
             .onFocusChanged {if(!it.hasFocus){complete();draft=SliderDraft(draft.value)}}
             .onPreviewKeyEvent {event ->
                 when(event.key) {
@@ -68,5 +89,12 @@ private data class SliderDraft(val value: Float,val awaiting: List<Float> = empt
                     Key.DirectionCenter,Key.Enter,Key.NumPadEnter,Key.Spacebar -> true
                     else -> false
                 }
-            }.semantics {contentDescription=title})
+            }.semantics {
+                contentDescription=title
+                if(track!=null) {
+                    progressBarRangeInfo=ProgressBarRangeInfo(shown,range)
+                    stateDescription="${kotlin.math.round(shown * 100).toInt()}%"
+                    setProgress { next -> onChange(next.coerceIn(range));true }
+                }
+            })
 }

@@ -12,12 +12,14 @@ private val Context.store by preferencesDataStore("retros_settings")
 data class Settings(val onboarded: Boolean=false, val demo: Boolean=false, val theme: ThemeSpec=ThemeSpec(), val folders: List<LibraryFolder> = emptyList(), val values: Map<String,String> = emptyMap())
 class SettingsRepository(context: Context) {
     private val store=context.store
+    private val themeKey=stringPreferencesKey("theme")
+    private fun savedTheme(p: Preferences) = p[themeKey]?.let { runCatching { ThemeSpec.parse(it) }.getOrNull() } ?: ThemeSpec()
     private fun optionValues(p: Preferences)=p.asMap().filter {it.key.name.startsWith("option_")}
         .mapKeys {it.key.name.removePrefix("option_")}.mapValues {it.value.toString()}
     val settings: Flow<Settings> = store.data.map { p ->
         val array=runCatching { JSONArray(p[stringPreferencesKey("folders")] ?: "[]") }.getOrDefault(JSONArray())
         Settings(p[booleanPreferencesKey("onboarded")] ?: false,p[booleanPreferencesKey("demo")] ?: false,
-            runCatching { ThemeSpec.parse(p[stringPreferencesKey("theme")] ?: ThemeSpec().json()) }.getOrDefault(ThemeSpec()),
+            savedTheme(p),
             (0 until array.length()).map { array.getJSONObject(it).let { o -> LibraryFolder(o.getString("uri"),o.getString("name"),o.optString("systemId","unknown")) } },
             optionValues(p))
     }
@@ -29,7 +31,12 @@ class SettingsRepository(context: Context) {
             if (step == null) prefs.remove(key) else prefs[key] = step.toString()
         }
     }
-    suspend fun theme(theme: ThemeSpec) { store.edit { it[stringPreferencesKey("theme")]=theme.json() } }
+    suspend fun theme(theme: ThemeSpec) { store.edit { it[themeKey]=theme.json() } }
+    suspend fun editTheme(change: (ThemeSpec) -> ThemeSpec) {
+        store.edit { prefs ->
+            prefs[themeKey] = change(savedTheme(prefs)).json()
+        }
+    }
     suspend fun compareAndSetTheme(revision: String,theme: ThemeSpec) {store.edit {values->
         val key=stringPreferencesKey("theme");val current=ThemeSpec.parse(values[key] ?: ThemeSpec().json()).json()
         require(org.retros.console.transfer.TransferProtocol.digest(current.toByteArray())==revision) {"Theme changed on the console. Reload it before saving."}

@@ -3,12 +3,11 @@ package org.retros.console.theme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 
-/** Surface tones follow the saved main colour; custom accent/highlight values stay intact. */
-fun themeTokens(spec: ThemeSpec): ConsoleTokens {
-    val accent=hexColor(spec.accent)
+private fun surfaceTone(accent: Color, light: Float, saturationScale: Float): Color {
     val highest=maxOf(accent.red,accent.green,accent.blue)
     val lowest=minOf(accent.red,accent.green,accent.blue)
     val chroma=highest-lowest
@@ -20,12 +19,17 @@ fun themeTokens(spec: ThemeSpec): ConsoleTokens {
         else -> ((accent.red-accent.green)/chroma+4f)*60f
     }
     val saturation=if(chroma<.0001f) 0f else chroma/(1f-abs(2f*lightness-1f))
-    fun tone(light: Float,saturationScale: Float=.65f)=Color.hsl(hue,(saturation*saturationScale).coerceIn(0f,1f),light)
+    return Color.hsl(hue,(saturation*saturationScale).coerceIn(0f,1f),light)
+}
+
+fun themeTokens(spec: ThemeSpec): ConsoleTokens {
+    val accent=hexColor(spec.accent)
     val secondary=hexColor(spec.secondary)
+    fun tone(light: Float, saturationScale: Float)=surfaceTone(accent,light,saturationScale)
     // Keep even maximum white-glow overlap dark enough for readable light ink.
     val background=tone(.048f,.24f)
     val panel=tone(.115f,.24f).copy(alpha=spec.opacity)
-    val elevated=tone(.181f,.34f)
+    val elevated=lerp(tone(.181f,.34f),surfaceTone(secondary,.19f,.78f),.60f)
     // Text also sits directly on the ambient background. Cover its brightest
     // overlap as well as translucent panels and solid elevated controls.
     val glowIntensity=if(spec.background=="static") 0f else spec.intensity*if(spec.background=="gaming") .3f else 1f

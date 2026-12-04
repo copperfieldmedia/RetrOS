@@ -138,7 +138,7 @@ object NativeRuntime {
             .put("display",NativeDisplayPreferences.fromSettings(values,context.packageName,
                 org.retros.console.display.DisplayRouting.outputs(context).map {it.key}).json())
             .put("options",JSONObject(coreOptions(core,game,values)))
-            .put("capture_screenshot",values["capture_screenshot"] ?: "109,103").put("capture_video",values["capture_video"] ?: "109,105")
+            .apply { org.retros.console.input.NativeHotkeys.defaults.forEach { (key, default) -> put(key, values[key] ?: default) } }
             .put("diagnostics",NativeDiagnostics.enabled(values))
             .put("hostLayers",JSONObject().apply {hostLayers(core,game,values).forEach {(layer,patch)->put(layer.name,HostSettingsLayers.encodePatch(patch))}})
             .put("confirm",controller.confirm).put("back",controller.back).put("menu",controller.menu)

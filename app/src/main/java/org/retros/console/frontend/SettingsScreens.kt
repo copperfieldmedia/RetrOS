@@ -23,7 +23,6 @@ import org.retros.console.AppViewModel
 import org.retros.console.data.Settings
 import org.retros.console.model.*
 import org.retros.console.theme.*
-import kotlin.math.roundToInt
 
 @Composable fun SettingsScreen(open: (String)->Unit) {
     val entries=listOf("Help" to "Search the user guide or replay first-time setup","Console mode" to "Default Home, startup checks and recovery","Appearance" to "Colours, ambient backgrounds, presets and accessibility","Background Studio" to "Icon packs, presets, motion and performance","Display" to "Screen output, orientation, margins and brightness","Folders" to "Game folders, scanning and storage permissions","Transfers" to "Receive games from your Windows PC over Wi-Fi","Emulation" to "Built-in cores, compatibility, firmware and core options","Accounts" to "Artwork services and RetroAchievements","Batch artwork" to "Scrape a system, resume progress and review matches","Backups" to "Scraped media and native save states","Pause controls" to "Emulator pause menus and controller shortcuts","PC & Android games" to "Optional Steam library, local runtimes and native Android games","Controllers" to "Button mapping, return shortcut and input test","Diagnostics" to "Device capabilities and compatibility export","About" to "Privacy, licences and project information")
@@ -37,12 +36,9 @@ import kotlin.math.roundToInt
 fun Modifier.semanticsLabel(text: String)=this.then(Modifier.semantics { contentDescription=text })
 
 @Composable fun AppearanceScreen(vm: AppViewModel,spec: ThemeSpec,onImport: ()->Unit,onExport: ()->Unit) {
-    var hex by remember(spec.accent) { mutableStateOf(spec.accent) }; var secondary by remember(spec.secondary) { mutableStateOf(spec.secondary) }
-    var hexError by remember { mutableStateOf(false) }
     var presetName by rememberSaveable { mutableStateOf("My theme") }
     val settings by vm.settings.collectAsStateWithLifecycle()
-    var recent by rememberSaveable { mutableStateOf(listOf("#4DE4FF","#B69AFF","#FFBF86","#97E6B1","#FFFFFF")) }
-    fun applyAccent(value: String) { vm.theme(spec.copy(accent=value,name="Custom")); recent=(listOf(value)+recent).distinct().take(8) }
+    var recent by rememberSaveable { mutableStateOf(listOf(spec.accent,spec.secondary,"#4DE4FF","#B69AFF","#FFBF86","#97E6B1","#FFFFFF").distinct()) }
     PageLazyColumn(verticalArrangement=Arrangement.spacedBy(18.dp),contentPadding=PaddingValues(bottom=18.dp)) {
         item { Panel(Modifier.fillMaxWidth()) {
             Eyebrow("Theme presets")
@@ -51,14 +47,11 @@ fun Modifier.semanticsLabel(text: String)=this.then(Modifier.semantics { content
             settings.values.filterKeys { it.startsWith("preset_") }.forEach { (key,value)-> ConsoleButton(key.removePrefix("preset_"),{runCatching { ThemeSpec.parse(value) }.onSuccess(vm::theme)}) }
         } }
         item { Panel(Modifier.fillMaxWidth()) {
-            Eyebrow("Main colour")
-            Text("Panels, buttons and borders follow this colour. Highlight controls the background accent. RGB sliders also support left/right keys.",color=LocalTokens.current.muted,fontSize=13.sp)
-            FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) { recent.forEach { colour->ConsoleButton(colour,{applyAccent(colour)},primary=colour==spec.accent,swatch=hexColor(colour)) } }
-            Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) { org.retros.console.theme.ConsoleTextField(hex,{hex=it;hexError=false},label={Text("Main colour hex")},singleLine=true,isError=hexError,modifier=Modifier.consoleTextNavigation().weight(1f)); org.retros.console.theme.ConsoleTextField(secondary,{secondary=it;hexError=false},label={Text("Highlight hex")},singleLine=true,isError=hexError,modifier=Modifier.consoleTextNavigation().weight(1f)) }
-            ConsoleButton("Apply colours",{if(Regex("#[0-9a-fA-F]{6}").matches(hex) && Regex("#[0-9a-fA-F]{6}").matches(secondary)) {vm.theme(spec.copy(accent=hex.uppercase(),secondary=secondary.uppercase(),name="Custom"));recent=(listOf(hex.uppercase())+recent).distinct().take(8)} else hexError=true})
-            if(hexError) Text("Use # followed by six hexadecimal digits, for example #4DE4FF.",color=LocalTokens.current.error)
-            val c=hexColor(spec.accent)
-            listOf("Red" to c.red,"Green" to c.green,"Blue" to c.blue).forEachIndexed { channel,(label,value) -> SettingSlider(label,value,0f..1f,{v -> val rgb=listOf(if(channel==0) v else c.red,if(channel==1) v else c.green,if(channel==2) v else c.blue).map { (it*255).roundToInt().coerceIn(0,255) };vm.theme(spec.copy(accent="#%02X%02X%02X".format(rgb[0],rgb[1],rgb[2]),name="Custom"))},(value*255).roundToInt().toString(),increment=1f/255f) }
+            Eyebrow("Theme colours")
+            ColourWheelEditor(listOf("Main colour" to spec.accent, "Highlight" to spec.secondary), recent) { index, value ->
+                vm.editTheme { if (index == 0) it.copy(accent=value, name="Custom") else it.copy(secondary=value, name="Custom") }
+                recent = (listOf(value) + recent).distinct().take(8)
+            }
         } }
         item { Panel(Modifier.fillMaxWidth()) {
             Eyebrow("Ambient background")
@@ -67,7 +60,9 @@ fun Modifier.semanticsLabel(text: String)=this.then(Modifier.semantics { content
             Box(Modifier.fillMaxWidth().height(220.dp)) { AmbientBackground(); Text("Background preview",color=LocalTokens.current.text,modifier=Modifier.padding(22.dp)) }
             SettingSlider("Intensity",spec.intensity,0f..1f,{vm.theme(spec.copy(intensity=it))})
             SettingSlider("Motion speed",spec.speed,0f..1f,{vm.theme(spec.copy(speed=it))})
-            if(spec.background=="gaming") GamingBackgroundControls(spec,vm::theme)
+            if(spec.background=="gaming") GamingBackgroundControls(spec,vm::theme) { index, value ->
+                vm.editTheme { if (index == 0) it.copy(symbolColor=value) else it.copy(symbolSecondary=value) }
+            }
             SettingSlider("Panel opacity",spec.opacity,.5f..1f,{vm.theme(spec.copy(opacity=it))})
             SettingSlider("Corner softness",spec.radius.toFloat(),0f..28f,{vm.theme(spec.copy(radius=it.toInt()))},"${spec.radius} dp",increment=1f)
             Text("Decorative backgrounds pause during scrolling. Interface motion follows the display refresh rate.",color=LocalTokens.current.muted,fontSize=12.sp)

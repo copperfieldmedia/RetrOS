@@ -204,6 +204,17 @@ void RendererOpenGL::PrepareRendertarget() {
     const auto& framebuffer_config = pica.regs.framebuffer_config;
     const auto& regs_lcd = pica.regs_lcd;
     for (u32 i = 0; i < 3; i++) {
+#ifdef HAVE_LIBRETRO
+        // Resolving a hidden LCD or stereo eye can flush guest VRAM back to the CPU on mobile GPUs.
+        const auto& layout = render_window.GetFramebufferLayout();
+        if (!settings.screenshot_requested.load() &&
+            (i == 2 ? !layout.bottom_screen_enabled
+                    : !layout.top_screen_enabled ||
+                      (layout.render_3d_mode == Settings::StereoRenderOption::Off &&
+                       i != static_cast<u32>(Settings::values.mono_render_option.GetValue())))) {
+            continue;
+        }
+#endif
         const u32 fb_id = i == 2 ? 1 : 0;
         const auto& framebuffer = framebuffer_config[fb_id];
         auto& texture = screen_infos[i].texture;

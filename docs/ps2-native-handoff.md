@@ -27,4 +27,4 @@ The earlier personal test build also launched The Simpsons: Hit & Run from the l
 
 On the same OPPO, isolated fresh directories exercised the installed release setup without clearing the user's library. Public setup installed the verified sound IPL and downloaded all 4,437 patches from the pinned upstream collection. Personal setup installed and verified the sound IPL and eleven personal firmware files, including both PS2 BIOS dumps, and installed the complete patch collection offline. The release passed 650 unit tests and release lint with zero errors.
 
-The earlier PS1 baseline and comparison with the standalone ARMSX2 app are recorded in [the PlayStation investigation](ps-emulation-investigation-20261202.md).
+The earlier PS1 baseline and comparison with the standalone ARMSX2 app are recorded in the PlayStation investigation.

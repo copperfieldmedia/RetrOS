@@ -1,5 +1,7 @@
 # Library, companion and core expansion
 
+Test-record filenames below refer to the development checkout.
+
 The Home/Studio release remains frozen separately in
 `artifacts/milestones/home-studio-reviewed-20261126`. This report records the following
 library/companion development phase. Experimental-core limits remain below.
@@ -10,7 +12,7 @@ The Arcade library automatically selects **CPS-2 · MAME 2016** for a Dingoo `.c
 
 RetrOS reads the game and parent chips inside the package, checks their sizes and CRCs against MAME 0.174, and prepares the identified set in private session storage. The original file stays intact. The core uses MAME's stereo QSound mixer and shares the native pause, input, shader, save-state and core-settings menus. Ordinary chip-set archives continue to use the existing MAME core. A scan of the supplied PC collection matched 58 loose files to 36 distinct board revisions.
 
-All 36 revisions passed short single-player tests on the OPPO CPH2025. The 39 test runs covered the 11 existing 7z library entries, loose games and a ZIP-wrapped game. Each run exercised Coin, Start and action inputs, produced changing video and audible sample data, then closed and reopened the core. Both the first and ninth frames after restoring matched the same points in the original session. Cabinet buttons 1–6 follow the numbered RetrOS touch panel. The release passed 688 unit tests and the package audit. Broader Android hardware, multiplayer and extended play remain untested. [Device results](../artifacts/library-pass/cps2-device-verification.json) · [APK audit](../artifacts/library-pass/cps2-release-audit.json)
+All 36 revisions passed short single-player tests on the OPPO CPH2025. The 39 test runs covered the 11 existing 7z library entries, loose games and a ZIP-wrapped game. Each run exercised Coin, Start and action inputs, produced changing video and audible sample data, then closed and reopened the core. Both the first and ninth frames after restoring matched the same points in the original session. Cabinet buttons 1–6 follow the numbered RetrOS touch panel. The release passed 688 unit tests and the package audit. Broader Android hardware, multiplayer and extended play remain untested. Device results (`cps2-device-verification.json`) · APK audit (`cps2-release-audit.json`)
 
 ## Delivery follow-up — 28 November
 

@@ -16,7 +16,9 @@ class ExternalDisplayModelsTest {
         val key=org.retros.console.display.INTERFACE_SCALE_OPTION
         fun scale(value: String)=org.retros.console.display.interfaceScale(mapOf(key to value))
         for(value in listOf("NaN","Infinity","bad",""))assertEquals(1f,scale(value),0f)
-        assertEquals(1f,scale("-1"),0f);assertEquals(2f,scale("10"),0f)
+        assertEquals(.75f,scale("-1"),0f);assertEquals(2f,scale("10"),0f)
+        assertEquals(.85f,scale(".85"),0f)
+        assertEquals(.75f,org.retros.console.display.effectiveInterfaceScale(.75f,360,640),0f)
         assertEquals(1.5f,org.retros.console.display.interfaceScale(mapOf(key to "1.5","display_output" to "phone")),0f)
         assertEquals(1.5f,org.retros.console.display.interfaceScale(mapOf(key to "1.5","display_output" to "external:another TV")),0f)
         assertEquals(2f,org.retros.console.display.effectiveInterfaceScale(2f,1920,1080),0f)

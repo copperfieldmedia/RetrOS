@@ -132,13 +132,12 @@ internal val LocalSounds = staticCompositionLocalOf<ConsoleSounds?> { null }
         val shoulder = Stroke(4.8.dp.toPx())
         val separation = Stroke((if(highContrast)4.6.dp else 3.1.dp).toPx())
         val edge = Stroke((if(highContrast)2.8.dp else 1.85.dp).toPx())
-        val illuminated = Brush.linearGradient(listOf(lerp(t.focus,Color.White,.83f),
-            lerp(t.focus,Color.White,.48f),lerp(t.focus,t.secondary,.16f)))
+        val illuminated = Brush.linearGradient(listOf(lerp(t.focus,Color.White,.36f),t.focus,t.secondaryText))
         onDrawWithContent {
             drawContent()
             val level = if (!policy.animated) { if(focused)1f else 0f } else if (focused) light.value.coerceAtLeast(.82f) else light.value
             if (level > 0f) {
-                if(!highContrast)drawOutline(outline,t.focus.copy(alpha=.085f*level),style=halo)
+                if(!highContrast)drawOutline(outline,t.focus.copy(alpha=.13f*level),style=halo)
                 if(focused) {
                     // Only the current target owns the bright edge, even when focus changes every frame.
                     drawOutline(outline,t.focus.copy(alpha=.24f*level),style=shoulder)
@@ -277,7 +276,7 @@ internal val LocalSounds = staticCompositionLocalOf<ConsoleSounds?> { null }
         val outline=shape.createOutline(size,layoutDirection,this)
         fun tone(tint: Color,amount: Float)=lerp(base.copy(alpha=1f),tint,amount).copy(alpha=base.alpha)
         val fill=Brush.linearGradient(0f to tone(Color.White,if(highContrast).012f else .041f),
-            .46f to base,1f to tone(t.secondary,if(highContrast)0f else .021f))
+            .46f to base,1f to tone(t.elevated,if(highContrast)0f else .30f))
         onDrawBehind {drawOutline(outline,fill)}
     }
 }
@@ -300,7 +299,7 @@ internal val LocalSounds = staticCompositionLocalOf<ConsoleSounds?> { null }
     val t=LocalTokens.current
     return drawWithCache {
         fun readable(candidate: Color)=if(contrastRatio(candidate,t.onAccent)>=4.5f)candidate else t.accent
-        val fill=Brush.linearGradient(listOf(readable(lerp(t.accent,Color.White,.27f)),t.accent,readable(lerp(t.accent,t.secondary,.25f))))
+        val fill=Brush.linearGradient(listOf(readable(lerp(t.accent,Color.White,.17f)),t.accent,t.primaryEnd))
         val outline=shape.createOutline(size,layoutDirection,this)
         onDrawBehind {drawOutline(outline,fill)}
     }

@@ -63,7 +63,7 @@ object NativeTouchLayout {
 }
 
 /** Tracks every finger together; sliding across the D-pad supports diagonals and never sticks. */
-@Composable fun NativeTouchControls(system: String,modifier: Modifier=Modifier,n64Alternate: Boolean=false,onAnalog: (Float,Float,Float,Float)->Unit={_,_,_,_->},onMask: (Int)->Unit) {
+@Composable fun NativeTouchControls(system: String,modifier: Modifier=Modifier,n64Alternate: Boolean=false,passThroughUnused: Boolean=false,onAnalog: (Float,Float,Float,Float)->Unit={_,_,_,_->},onMask: (Int)->Unit) {
     val send by rememberUpdatedState(onMask)
     val sendAnalog by rememberUpdatedState(onAnalog)
     var pressed by remember(system) {mutableIntStateOf(0)}
@@ -92,24 +92,32 @@ object NativeTouchLayout {
                 (if(system.startsWith("wii") && system!="wiiu")listOf(Button("HOME",if(system=="wii-classic")14 else 11,Offset(width/2,height-65*unit),30*unit,Color(0xFF686876),true)) else emptyList()) +
                 (if(system in setOf("switch","wiiu","psx","ps1","ps2"))listOf(Button("L3",14,Offset(171*unit,height-30*unit),24*unit,Color(0xFF686876),true),Button("R3",15,Offset(width-220*unit,height-139*unit),24*unit,Color(0xFF686876),true)) else emptyList())
         }
-        Canvas(Modifier.fillMaxSize().pointerInput(system,width,height,n64Alternate) {
+        Canvas(Modifier.fillMaxSize().pointerInput(system,width,height,n64Alternate,passThroughUnused) {
             val owners=mutableMapOf<androidx.compose.ui.input.pointer.PointerId,Int>()
+            val stylusPointers=mutableSetOf<androidx.compose.ui.input.pointer.PointerId>()
             try {awaitPointerEventScope {while(true) {
                 val event=awaitPointerEvent();var mask=0
                 val positions=mutableListOf(Offset.Zero,Offset.Zero);val cKeys=mutableSetOf<Int>()
-                owners.keys.retainAll(event.changes.filter {it.pressed}.map {it.id}.toSet())
+                val downs=event.changes.filter {it.pressed}.map {it.id}.toSet()
+                owners.keys.retainAll(downs)
+                stylusPointers.retainAll(downs)
                 event.changes.filter {it.pressed}.forEach {pointer ->
+                    if(pointer.id in stylusPointers)return@forEach
                     val p=pointer.position;val d=p-left
                     if(!pointer.previousPressed)stickCenters.indices.firstOrNull {it in activeSticks && (p-stickCenters[it]).getDistance()<=52*unit && it !in owners.values}?.let {owners[pointer.id]=it}
                     val stick=owners[pointer.id]
+                    var hitControl=stick!=null
                     if(stick!=null) {
                         val delta=(p-stickCenters[stick])/(43*unit)
                         val value=NativeTouchLayout.stick(delta.x,delta.y);positions[stick]=Offset(value.first,value.second)
                     } else {
-                        mask=mask or NativeTouchLayout.direction(d.x/(60*unit*dpadScale),d.y/(60*unit*dpadScale))
-                        controls.forEach {b->val delta=p-b.center;val hit=if(b.pill)abs(delta.x)<=b.radius && abs(delta.y)<=18*unit else Offset(delta.x/b.shape.x,delta.y/b.shape.y).getDistance()<=b.radius+4*unit;if(hit){if(b.bit>=0)mask=mask or (1 shl b.bit) else if(system=="nds" && b.bit==-5)mask=mask or (1 shl 12) or (1 shl 1) else cKeys+=b.bit}}
+                        val direction=NativeTouchLayout.direction(d.x/(60*unit*dpadScale),d.y/(60*unit*dpadScale))
+                        mask=mask or direction
+                        hitControl=direction!=0
+                        controls.forEach {b->val delta=p-b.center;val hit=if(b.pill)abs(delta.x)<=b.radius && abs(delta.y)<=18*unit else Offset(delta.x/b.shape.x,delta.y/b.shape.y).getDistance()<=b.radius+4*unit;if(hit){hitControl=true;if(b.bit>=0)mask=mask or (1 shl b.bit) else if(system=="nds" && b.bit==-5)mask=mask or (1 shl 12) or (1 shl 1) else cKeys+=b.bit}}
                     }
-                    pointer.consume()
+                    if(passThroughUnused && !pointer.previousPressed && !hitControl)stylusPointers+=pointer.id
+                    else pointer.consume()
                 }
                 if(system=="n64")positions[1]=Offset((if(-4 in cKeys)1f else 0f)-(if(-3 in cKeys)1f else 0f),(if(-2 in cKeys)1f else 0f)-(if(-1 in cKeys)1f else 0f))
                 sticks=positions;pressedC=cKeys;pressed=mask;send(mask);sendAnalog(positions[0].x,positions[0].y,positions[1].x,positions[1].y)

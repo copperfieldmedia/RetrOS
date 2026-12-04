@@ -108,10 +108,10 @@ internal fun displayOrientation(preference: String)=when(preference) {
 
 @Composable internal fun InterfaceSizeControl(vm: AppViewModel,settings: Settings) {
     val scale=interfaceScale(settings.values)
-    SettingSlider("UI size",scale,1f..2f,{
-        val next=(kotlin.math.round(it*20)/20f).coerceIn(1f,2f)
-        if(kotlin.math.abs(next-scale)>.001f)vm.option(INTERFACE_SCALE_OPTION,next.toString())
-    },"${kotlin.math.round(scale*100).toInt()}%",increment=.05f)
+    SettingSlider("UI size",scale,interfaceScaleRange,{
+        val next=(kotlin.math.round(it*20)/20f).coerceIn(interfaceScaleRange)
+        vm.option(INTERFACE_SCALE_OPTION,next.toString())
+    },"${kotlin.math.round(scale*100).toInt()}%",increment=.05f,centre=1f)
     if(LocalInterfaceScale.current<scale-.001f)
         Text("Applied ${kotlin.math.round(LocalInterfaceScale.current*100).toInt()}% to keep this small window usable.",color=LocalTokens.current.muted,fontSize=12.sp)
 }
@@ -129,13 +129,13 @@ internal fun displayOrientation(preference: String)=when(preference) {
             Eyebrow("Interface size")
             InterfaceSizeControl(vm,settings)
             FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                listOf(100,125,150,200).forEach {percent ->
+                listOf(75,100,125,150,200).forEach {percent ->
                     val scale=percent/100f
                     ConsoleButton("$percent%",{vm.option(INTERFACE_SCALE_OPTION,scale.toString())},primary=kotlin.math.abs(interfaceScale(settings.values)-scale)<.001f,
                         modifier=Modifier.semanticsLabel("Interface size: $percent%").semantics {this.selected=kotlin.math.abs(interfaceScale(settings.values)-scale)<.001f})
                 }
             }
-            Text("Larger menus, buttons and text on every screen. Games and the HDMI signal keep their own resolution.",color=LocalTokens.current.muted,fontSize=13.sp)
+            Text("100% is the default. Move left for smaller menus, buttons and text, or right for larger ones.",color=LocalTokens.current.muted,fontSize=13.sp)
         }}
         item {Panel(Modifier.fillMaxWidth()) {
             Eyebrow("Output")

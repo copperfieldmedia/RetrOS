@@ -63,10 +63,19 @@ public:
     std::unique_ptr<EmuWindow_LibRetro> emu_window;
     bool game_loaded = false;
     bool first_run_loop = true;
+    bool swap_held = false;
+    bool swap_toggled = false;
     struct retro_hw_render_callback hw_render{};
 };
 
 CitraLibRetro* emu_instance;
+
+static void ApplyScreenSwap() {
+    const bool prefer_bottom = LibRetro::FetchVariable("citra_swap_screen", "Top") == "Bottom";
+    const bool inverted = LibRetro::settings.swap_screen_mode == "Toggle"
+                              ? emu_instance->swap_toggled : emu_instance->swap_held;
+    Settings::values.swap_screen = prefer_bottom != inverted;
+}
 
 // The host mounts per-title mods before opening the game. Use the same loader
 // as emulation so compressed and uncompressed cartridges resolve identically.
@@ -235,6 +244,7 @@ void retro_run() {
     // Check to see if we actually have any config updates to process.
     if (LibRetro::HasUpdatedConfig()) {
         LibRetro::ParseCoreOptions();
+        ApplyScreenSwap();
         Core::System::GetInstance().ApplySettings();
         emu_instance->emu_window->UpdateLayout();
     }
@@ -246,36 +256,15 @@ void retro_run() {
     }
 
     // Check if the screen swap button is pressed
-    static bool screen_swap_button_state = false;
-    static bool screens_swapped = false;
     bool screen_swap_btn =
         !!LibRetro::CheckInput(0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L3);
-    if (screen_swap_btn != screen_swap_button_state) {
-        if (LibRetro::settings.swap_screen_mode == "Toggle") {
-            if (!screen_swap_button_state)
-                screens_swapped = !screens_swapped;
-
-            if (screens_swapped)
-                Settings::values.swap_screen =
-                    LibRetro::FetchVariable("citra_swap_screen", "Top") != "Bottom";
-            else
-                Settings::values.swap_screen =
-                    LibRetro::FetchVariable("citra_swap_screen", "Top") == "Bottom";
-        } else {
-            if (screen_swap_btn)
-                Settings::values.swap_screen =
-                    LibRetro::FetchVariable("citra_swap_screen", "Top") != "Bottom";
-            else
-                Settings::values.swap_screen =
-                    LibRetro::FetchVariable("citra_swap_screen", "Top") == "Bottom";
-        }
-
+    if (screen_swap_btn != emu_instance->swap_held) {
+        emu_instance->swap_held = screen_swap_btn;
+        if (screen_swap_btn && LibRetro::settings.swap_screen_mode == "Toggle")
+            emu_instance->swap_toggled = !emu_instance->swap_toggled;
+        ApplyScreenSwap();
         Core::System::GetInstance().ApplySettings();
-
-        // Update the framebuffer sizing.
         emu_instance->emu_window->UpdateLayout();
-
-        screen_swap_button_state = screen_swap_btn;
     }
 
 #ifdef ENABLE_OPENGL
@@ -522,6 +511,8 @@ void retro_reset() {
  * libretro callback; Called when a game is to be loaded.
  */
 bool retro_load_game(const struct retro_game_info* info) {
+    emu_instance->swap_held = false;
+    emu_instance->swap_toggled = false;
     LOG_INFO(Frontend, "Starting Azahar RetroArch game...");
 
 #if CITRA_ARCH(x86_64) && CITRA_HAS_SSE42

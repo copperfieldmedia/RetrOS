@@ -2,6 +2,8 @@ package org.retros.console.theme
 
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -11,6 +13,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
@@ -26,10 +30,19 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import kotlin.math.*
 
-data class ConsoleTokens(val accent: Color,val secondary: Color,val background: Color,val panel: Color,val elevated: Color,val border: Color,val text: Color,val muted: Color,val radius: Dp,val error: Color=Color(0xFFFF9DAF),val readableSurface: Color=elevated,val focus: Color=if(contrastRatio(accent,readableSurface)>=3f) accent else Color.White) {
+data class ConsoleTokens(val accent: Color,val secondary: Color,val background: Color,val panel: Color,val elevated: Color,val border: Color,val text: Color,val muted: Color,val radius: Dp,val error: Color=Color(0xFFFF9DAF),val readableSurface: Color=elevated,val focus: Color=readableColour(secondary,readableSurface)) {
     val accentText=readableColour(accent,readableSurface)
     val secondaryText=readableColour(secondary,readableSurface)
     val onAccent=contrastingInk(accent,background)
+    val primaryEnd: Color = run {
+        var weight=.5f
+        var candidate=lerp(accent,secondary,weight)
+        while(contrastRatio(candidate,onAccent)<4.5f && weight>.01f) {
+            weight*=.5f
+            candidate=lerp(accent,secondary,weight)
+        }
+        if(contrastRatio(candidate,onAccent)>=4.5f)candidate else accent
+    }
 }
 fun contrastRatio(a: Color,b: Color): Float=(max(a.luminance(),b.luminance())+.05f)/(min(a.luminance(),b.luminance())+.05f)
 fun contrastingInk(surface: Color,dark: Color=Color(0xFF07101A)): Color {
@@ -131,17 +144,30 @@ fun hexColor(hex: String)=Color(android.graphics.Color.parseColor(hex))
     val shape=RoundedCornerShape(t.radius)
     Column(modifier.clip(shape).glassSurface(shape,t.panel).border(1.dp,t.border.copy(alpha=.66f),shape).padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp),content=content)
 }
+/** Paint the fill, border and ripple in one shape, inside the reserved touch target. */
+@Composable internal fun ConsoleActionSurface(onClick: ()->Unit, modifier: Modifier, shape: Shape,
+    primary: Boolean, enabled: Boolean, selected: Boolean=false, minHeight: Dp=48.dp,
+    padding: PaddingValues, gap: Dp=0.dp, content: @Composable RowScope.(Boolean)->Unit) {
+    val t=LocalTokens.current
+    val interaction=remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val ink=when { !enabled->t.muted;primary->t.onAccent;selected->t.secondaryText;else->t.text }
+    val edge=when { !enabled->t.border.copy(alpha=.40f);primary->t.onAccent.copy(alpha=.22f);selected->t.focus.copy(alpha=.65f);else->t.border.copy(alpha=.78f) }
+    val fill=when { !enabled->t.background;selected||focused->t.elevated;else->t.panel }
+    CompositionLocalProvider(LocalContentColor provides ink) {
+        Row(modifier.minimumInteractiveComponentSize().heightIn(min=minHeight).pressResponse(interaction)
+            .consoleFocusOutline(focused && enabled,shape).clip(shape)
+            .then(if(primary && enabled)Modifier.primaryFinish(shape,true) else Modifier.glassSurface(shape,fill))
+            .border(1.dp,edge,shape)
+            .clickable(interaction,LocalIndication.current,enabled,role=Role.Button,onClick=soundedAction(onClick))
+            .padding(padding),horizontalArrangement=Arrangement.spacedBy(gap,Alignment.CenterHorizontally),
+            verticalAlignment=Alignment.CenterVertically) {content(focused)}
+    }
+}
 @Composable fun ConsoleButton(label: String,onClick: ()->Unit,modifier: Modifier=Modifier,primary: Boolean=false,enabled: Boolean=true,swatch: Color?=null,compact: Boolean=false) {
     val t=LocalTokens.current
-    val interaction=remember { MutableInteractionSource() }; val focused by interaction.collectIsFocusedAsState()
-    val shape=RoundedCornerShape(t.radius.coerceAtMost(14.dp))
-    val fill=when {primary->Color.Transparent;focused->t.elevated;else->t.panel}
-    Button(soundedAction(onClick),modifier.pressResponse(interaction).heightIn(min=if(compact)40.dp else 48.dp)
-        .consoleFocusOutline(focused && enabled,shape).primaryFinish(shape,primary && enabled)
-        .then(if(enabled && !primary)Modifier.glassSurface(shape,fill) else Modifier)
-        .border(1.dp,if(primary)t.onAccent.copy(alpha=.14f) else t.border.copy(alpha=.78f),shape),
-        enabled=enabled,shape=shape,colors=ButtonDefaults.buttonColors(containerColor=Color.Transparent,contentColor=if(primary)t.onAccent else t.text),
-        interactionSource=interaction,contentPadding=PaddingValues(horizontal=if(compact)10.dp else 14.dp,vertical=if(compact)4.dp else 7.dp)) {
+    ConsoleActionSurface(onClick,modifier,RoundedCornerShape(t.radius.coerceAtMost(14.dp)),primary,enabled,
+        minHeight=if(compact)40.dp else 48.dp,padding=PaddingValues(horizontal=if(compact)10.dp else 14.dp,vertical=if(compact)4.dp else 7.dp)) {
         if(swatch!=null) {Box(Modifier.size(20.dp).background(swatch,RoundedCornerShape(5.dp)).border(1.dp,t.muted,RoundedCornerShape(5.dp)));Spacer(Modifier.width(9.dp))}
         Text(label,fontWeight=FontWeight.SemiBold,fontSize=14.sp)
     }
@@ -158,4 +184,4 @@ fun hexColor(hex: String)=Color(android.graphics.Color.parseColor(hex))
     val t=LocalTokens.current
     Column(verticalArrangement=Arrangement.spacedBy(6.dp)) { Text(title,color=t.text,fontSize=28.sp,fontWeight=FontWeight.SemiBold,letterSpacing=(-.7).sp); if(subtitle!=null) Text(subtitle,color=t.muted,fontSize=14.sp,lineHeight=21.sp) }
 }
-@Composable fun Eyebrow(text: String) { Text(text.uppercase(),color=LocalTokens.current.accentText,fontSize=11.sp,letterSpacing=2.sp,fontWeight=FontWeight.Bold) }
+@Composable fun Eyebrow(text: String) { Text(text.uppercase(),color=LocalTokens.current.secondaryText,fontSize=11.sp,letterSpacing=2.sp,fontWeight=FontWeight.Bold) }

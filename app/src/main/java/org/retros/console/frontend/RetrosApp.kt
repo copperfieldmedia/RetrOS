@@ -359,11 +359,11 @@ private val mainPages=listOf("Home" to Icons.Outlined.Home,"Library" to Icons.Ou
     Row(Modifier.focusRequester(requester).navigationLight(focused).pressResponse(source)
         .then(if(compact)Modifier else Modifier.fillMaxWidth()).heightIn(min=52.dp)
         .consoleFocusOutline(focused,shape).clip(shape).background(surface)
-        .then(if(selected)Modifier.border(1.dp,t.accent.copy(alpha=.27f),shape) else Modifier)
+        .then(if(selected)Modifier.border(1.dp,t.focus.copy(alpha=.52f),shape) else Modifier)
         .clickable(source,null) {keyboard?.hide();focusManager.clearFocus();requester.requestFocus();navigate()}
         .padding(horizontal=14.dp,vertical=12.dp).semantics {this.selected=selected;contentDescription=name},
         verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-        Icon(icon,null,Modifier.size(21.dp).iconResponse(focused),tint=if(selected || focused)t.accentText else t.muted)
+        Icon(icon,null,Modifier.size(21.dp).iconResponse(focused),tint=if(selected || focused)t.secondaryText else t.muted)
         Text(name,color=if(selected || focused)t.text else t.muted,fontSize=14.sp,
             fontWeight=if(selected || focused)FontWeight.SemiBold else FontWeight.Normal,maxLines=1,overflow=TextOverflow.Ellipsis)
     }

@@ -27,19 +27,10 @@ import org.retros.console.theme.*
     active: Boolean = false, enabled: Boolean = true, iconOnly: Boolean = false
 ) {
     val t = LocalTokens.current
-    val interaction = remember { MutableInteractionSource() }
-    val focused by interaction.collectIsFocusedAsState()
     val shape = RoundedCornerShape(t.radius.coerceAtMost(12.dp))
-    Button(soundedAction(onClick), modifier.pressResponse(interaction).heightIn(min = 48.dp)
-        .consoleFocusOutline(focused && enabled, shape)
-        .then(if(enabled)Modifier.glassSurface(shape,if(active || focused)t.elevated else t.panel) else Modifier)
-        .border(1.dp, if (active) t.accentText.copy(alpha=.66f) else t.border.copy(alpha=.75f), shape)
-        .semantics { contentDescription = label; selected = active },
-        enabled = enabled, shape = shape, interactionSource = interaction,
-        contentPadding = PaddingValues(horizontal = if (iconOnly) 9.dp else 11.dp, vertical = 6.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = androidx.compose.ui.graphics.Color.Transparent,
-            contentColor = if (active) t.accentText else t.text)) {
+    ConsoleActionSurface(onClick,modifier.semantics { contentDescription = label; selected = active },
+        shape,primary=false,enabled=enabled,selected=active,
+        padding=PaddingValues(horizontal=if(iconOnly)9.dp else 11.dp,vertical=6.dp)) {focused->
         Icon(icon, null, Modifier.size(20.dp).iconResponse(focused))
         if (!iconOnly) {
             Spacer(Modifier.width(8.dp))

@@ -22,6 +22,7 @@ open class MainActivity: ComponentActivity(),android.hardware.input.InputManager
     private var pendingHomeGame=false
     val homeRequests=MutableStateFlow(0)
     private val axis=AxisNavigator()
+    internal val colourWheelStick = org.retros.console.input.ColourWheelStick(this)
     private val controllers=mutableSetOf<Int>()
     private val inputManager by lazy {getSystemService(android.hardware.input.InputManager::class.java)}
     internal val controllerFocus by lazy {org.retros.console.display.ControllerFocusRecovery(this)}
@@ -96,8 +97,8 @@ open class MainActivity: ComponentActivity(),android.hardware.input.InputManager
         if(org.retros.console.display.ExternalDisplayManager.from(this)?.returnNativeFromHome()!=true)homeRequests.value++
     }
     override fun onResume() {super.onResume();if(recoveryPending){if(hasWindowFocus())recover();return};if(!frontend)return;controllerFocus.resume();org.retros.console.display.ExternalDisplayManager.from(this)?.foreground(this);vm.libraryMonitor.foreground(true);vm.refreshPlayHistory();vm.refreshEmulators();vm.autoReceive();inputManager.registerInputDeviceListener(this,null);inputRegistered=true;refreshControllers();returnHomeGame()}
-    override fun onPause() {if(frontend)vm.libraryMonitor.foreground(false);org.retros.console.input.ControllerPageScroll.reset();releaseFrontend();super.onPause()}
-    override fun onWindowFocusChanged(hasFocus: Boolean) {super.onWindowFocusChanged(hasFocus);if(!hasFocus)org.retros.console.input.ControllerPageScroll.reset();controllerFocus.windowFocus(hasFocus);if(hasFocus && recoveryPending && lifecycle.currentState==androidx.lifecycle.Lifecycle.State.RESUMED)recover();if(hasFocus)returnHomeGame()}
+    override fun onPause() {if(frontend)vm.libraryMonitor.foreground(false);colourWheelStick.reset();org.retros.console.input.ControllerPageScroll.reset();releaseFrontend();super.onPause()}
+    override fun onWindowFocusChanged(hasFocus: Boolean) {super.onWindowFocusChanged(hasFocus);if(!hasFocus){colourWheelStick.reset();org.retros.console.input.ControllerPageScroll.reset()};controllerFocus.windowFocus(hasFocus);if(hasFocus && recoveryPending && lifecycle.currentState==androidx.lifecycle.Lifecycle.State.RESUMED)recover();if(hasFocus)returnHomeGame()}
     override fun onTopResumedActivityChanged(isTopResumedActivity: Boolean) {super.onTopResumedActivityChanged(isTopResumedActivity);controllerFocus.topResumed(isTopResumedActivity)}
     override fun onUserLeaveHint(){controllerFocus.userLeave();super.onUserLeaveHint()}
     override fun onDestroy(){controllerFocus.destroy();super.onDestroy()}
@@ -107,8 +108,8 @@ open class MainActivity: ComponentActivity(),android.hardware.input.InputManager
         controllers.clear();controllers.addAll(snapshot.keys);vm.connectedControllers.value=snapshot.values.sorted()
     }
     override fun onInputDeviceAdded(id: Int) {refreshControllers();if(id in controllers)controllerFocus.controllerConnected()}
-    override fun onInputDeviceChanged(id: Int) {axis.reset();refreshControllers()}
-    override fun onInputDeviceRemoved(id: Int) {org.retros.console.input.ControllerPageScroll.reset();controllerFocus.cancel();if(id in controllers){axis.reset();vm.input.value="Controller disconnected. Keyboard and touch remain available.";vm.notify("Controller disconnected. Reconnect it, or continue using keyboard or touch.")};refreshControllers()}
+    override fun onInputDeviceChanged(id: Int) {colourWheelStick.reset(id);axis.reset();refreshControllers()}
+    override fun onInputDeviceRemoved(id: Int) {colourWheelStick.reset(id);org.retros.console.input.ControllerPageScroll.reset();controllerFocus.cancel();if(id in controllers){axis.reset();vm.input.value="Controller disconnected. Keyboard and touch remain available.";vm.notify("Controller disconnected. Reconnect it, or continue using keyboard or touch.")};refreshControllers()}
     // Public android.app.Activity callback. androidx.core's inherited RestrictTo
     // annotation incorrectly flags overriding this framework input entry point.
     @android.annotation.SuppressLint("RestrictedApi")
@@ -124,7 +125,16 @@ open class MainActivity: ComponentActivity(),android.hardware.input.InputManager
         return super.dispatchKeyEvent(mapped)
     }
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
-        if(frontend){if(org.retros.console.input.NativePadCapture.motion(event))return true;if(org.retros.console.input.ControllerPageScroll.motion(event,org.retros.console.input.ControllerBindings::stepTab))return true}
+        if(frontend) {
+            if(org.retros.console.input.NativePadCapture.motion(event))return true
+            val wheel = colourWheelStick.motion(event) { code ->
+                for (action in listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP)) {
+                    dispatchKeyEvent(KeyEvent(event.downTime,event.eventTime,action,code,0,0,event.deviceId,0,0,InputDevice.SOURCE_DPAD))
+                }
+            }
+            val page = org.retros.console.input.ControllerPageScroll.motion(event,org.retros.console.input.ControllerBindings::stepTab)
+            if(wheel || page)return true
+        }
         return super.dispatchGenericMotionEvent(event)
     }
     override fun onGenericMotionEvent(event: MotionEvent): Boolean {

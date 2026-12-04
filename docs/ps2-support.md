@@ -24,7 +24,7 @@ The maintainer documents restrictions for newer CHD compression, save-state inco
 
 ## Verification
 
-The exact-version launch contract, URI grants, system isolation, online-system IDs, one installed family provider, absence of a RetroArch fallback, and actual SAF indexing of explicitly selected PS2 folders have regression tests. Physical gameplay and final-build hashes are recorded in the main [verification report](test-report.md) after the device journey completes.
+The exact-version launch contract, URI grants, system isolation, online-system IDs, one installed family provider, absence of a RetroArch fallback, and actual SAF indexing of explicitly selected PS2 folders have regression tests. Physical gameplay and final-build hashes are recorded in the main verification report after the device journey completes.
 
 On 12 November 2026, the installed RetrOS APK SHA-256 was `6EAFB23A5925463428FB03FF8BDAAC675F45CB7315DDA9BDA394F6393F4246B8`. The independent full run passed 114 tests across 20 suites and lint with zero errors/39 warnings. The prior Windows executable was unchanged; the physical transfer helper reused its saved pairing.
 
