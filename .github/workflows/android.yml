@@ -61,10 +61,9 @@ jobs:
         id: inputs
         shell: pwsh
         run: |
-          $objects = git rev-parse HEAD:native HEAD:scripts HEAD:gradle HEAD:app/build.gradle.kts HEAD:gradle.properties HEAD:build.gradle.kts HEAD:settings.gradle.kts HEAD:app/src/main/assets/core-manifest.json HEAD:app/src/main/assets/arcade-catalog.json HEAD:.github/workflows/android.yml
+          $key = python .github/native-cache-key.py
           if ($LASTEXITCODE -ne 0) { throw 'Incomplete native input fingerprint' }
-          $key = [Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($objects -join ",")))
-          "key=$([Convert]::ToHexString($key))" >> $env:GITHUB_OUTPUT
+          "key=$key" >> $env:GITHUB_OUTPUT
       - name: Restore this exact native build
         id: binaries
         uses: actions/cache@v6.1.0
@@ -124,7 +123,9 @@ jobs:
     steps:
       - *exact-checkout
       - *checkout
-      - *java
+      - name: Use Android Studio's JVM for Windows filesystem tests
+        uses: actions/setup-java@v6.3.0
+        with: {distribution: jetbrains, java-version: '21.0.9+1163.94'}
       - *python
       - *python-env
       - *android
@@ -153,6 +154,13 @@ jobs:
           ./gradlew.bat -I scripts/dependency-inventory.gradle assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug writeDebugRuntimeInventory --max-workers=2 --console=plain @prebuilt
       - name: Check packaged libraries against the core manifest
         run: python scripts/ci-native-outputs.py check-apk app/build/outputs/apk/debug/app-debug.apk
+      - name: Keep Android unit-test failures
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: android-unit-test-results
+          path: app/build/test-results/testDebugUnitTest/TEST-*.xml
+          if-no-files-found: ignore
       - name: Prepare matching corresponding source
         run: |
           python scripts/collect-runtime-sources.py --additional-inventory artifacts/runtime-debug-dependencies.json

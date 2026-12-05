@@ -23,6 +23,8 @@ The current manifest lists 23 active providers and the previous SameBoy version.
 
 ### Expanded Windows bootstrap
 
+On Windows, use Android Studio's JetBrains Runtime 21 for the Android JVM tests. Its file replacement behaviour matches the Android filesystem used by save states and backups. CI uses JBR 21.0.9 build 1163.94.
+
 The complete bundle is tested with Windows, JDK 21, Android NDK 28.2.13676358, CMake 3.31.6, Ninja 1.13.2, Python 3.10+, Git for Windows, MSYS GNU Make 4.4.1 and MSVC x64 build tools. In addition to the normal SDK/JDK setup:
 
 1. Install CMake into `local-tools/cmake-python` (`py -3 -m pip install --target local-tools/cmake-python cmake==3.31.6`), or set `RETROS_EDEN_CMAKE` to its executable. Set `RETROS_DOLPHIN_CMAKE` to the same CMake executable.
@@ -107,7 +109,7 @@ python testing/native/generate-diagnostic.py
 
 Use the expanded Windows bootstrap above for this complete bundle. Earlier core build paths also support Linux/macOS, but the new MAME/Eden host bootstrap needs porting before the full APK can build there. A first Gradle build needs public Maven/Gradle repositories or a trusted dependency cache. Emulator libraries compile from supplied source; Eden restores the documented hash-pinned support dependencies. A fully network-isolated toolchain/bootstrap is not claimed.
 
-The full Android CI build uses Windows 2025, JDK 21 and Python 3.10.11 with pinned SDK/NDK/CMake/Ninja/Make inputs and source-built GENie/glslang. A separate Ubuntu emulator job installs those produced debug/test APKs into a disposable x86_64 AVD. It does not rebuild the Windows-only native bootstrap or target a personal device. Source and licence files are protected from Git newline conversion by `.gitattributes`. The workflow prepares matching source alongside its APK; this updated CI configuration still requires a remote qualification run.
+The full Android CI build uses Windows 2025, JDK 21 and Python 3.10.11 with pinned SDK/NDK/CMake/Ninja/Make inputs and source-built GENie/glslang. A separate Ubuntu emulator job installs those produced debug/test APKs into a disposable x86_64 AVD. It does not rebuild the Windows-only native bootstrap or target a personal device. Source and licence files are protected from Git newline conversion by `.gitattributes`. The workflow prepares matching source alongside its APK; the [Android build history](https://github.com/copperfieldmedia/RetrOS/actions/workflows/android.yml) records the result for each commit.
 
 Android API 26 is the native minimum. The six original cores build for arm64-v8a and x86_64. The current app also builds current SameBoy and the host for its two configured 32-bit ABIs; expansion cores and the previous SameBoy package are guarded to the two 64-bit ABIs. The N64, PS1 and dedicated Dolphin targets currently build for ARM64 only; they are not advertised on x86 or 32-bit devices. CPU DSL generation for BlastEm uses the pinned portable C implementations and deterministic Python hash ordering. The exact local deviations and firmware exclusions appear in each provenance file.
 
